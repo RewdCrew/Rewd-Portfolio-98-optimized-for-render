@@ -32,9 +32,9 @@ export default function PortfolioSection() {
       title: "Full Performance"
     },
     {
-      src: rewdPortrait,
-      alt: "Rewd artistic portrait",
-      title: "Portrait"
+      src: rewdStudio,
+      alt: "Rewd behind the scenes",
+      title: "Behind the Scenes"
     }
   ];
 
