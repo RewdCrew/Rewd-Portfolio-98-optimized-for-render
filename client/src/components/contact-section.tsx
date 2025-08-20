@@ -1,4 +1,5 @@
 import { Mail, Phone } from "lucide-react";
+import contactImage from "@assets/rewd-3 (1)_1755701492531.jpg";
 
 export default function ContactSection() {
   return (
@@ -62,7 +63,7 @@ export default function ContactSection() {
           
           <div className="relative">
             <img 
-              src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+              src={contactImage}
               alt="Contact Rewd for bookings" 
               className="rounded-2xl shadow-2xl w-full h-auto"
               data-testid="contact-image"

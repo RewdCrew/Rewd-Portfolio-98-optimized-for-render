@@ -1,34 +1,40 @@
+import rewdPortrait from "@assets/rewd-1_1755701488976.jpg";
+import rewdStudio from "@assets/rewd-3 (1)_1755701492531.jpg";
+import rewdCompetition from "@assets/DSC_6158_1755701501054.jpg";
+import rewdPerformance from "@assets/_DSC8111_WEBB_1755701524770.jpg";
+import rewdStage from "@assets/DSC_6541_WEBB (1)_1755701556126.jpg";
+
 export default function PortfolioSection() {
   const portfolioImages = [
     {
-      src: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
-      alt: "Live performance",
+      src: rewdPortrait,
+      alt: "Rewd live performance with dramatic lighting",
       title: "Live Performance"
     },
     {
-      src: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
-      alt: "Studio recording",
+      src: rewdStudio,
+      alt: "Rewd in studio recording session",
       title: "Studio Session"
     },
     {
-      src: "https://images.unsplash.com/photo-1506157786151-b8491531f063?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
-      alt: "Concert crowd",
-      title: "Festival Performance"
-    },
-    {
-      src: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
-      alt: "Professional portrait",
-      title: "Portrait Session"
-    },
-    {
-      src: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
-      alt: "Behind the scenes",
-      title: "Behind the Scenes"
-    },
-    {
-      src: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
-      alt: "Competition stage",
+      src: rewdCompetition,
+      alt: "Rewd at beatbox competition",
       title: "Competition"
+    },
+    {
+      src: rewdPerformance,
+      alt: "Rewd performing on stage",
+      title: "Stage Performance"
+    },
+    {
+      src: rewdStage,
+      alt: "Rewd full stage performance",
+      title: "Full Performance"
+    },
+    {
+      src: rewdPortrait,
+      alt: "Rewd artistic portrait",
+      title: "Portrait"
     }
   ];
 
