@@ -79,7 +79,7 @@ export default function ReviewsSection() {
     <section id="reviews" className="py-20 bg-gray-50">
       <div className="container mx-auto px-4 max-w-6xl">
         <h2 className="text-5xl font-black mb-4 text-center" data-testid="reviews-title">
-          Fan <span className="text-rewd-red">Reviews</span>
+          Reviews
         </h2>
         <p className="text-xl text-gray-600 text-center mb-12" data-testid="reviews-subtitle">What people are saying about my performances</p>
         
