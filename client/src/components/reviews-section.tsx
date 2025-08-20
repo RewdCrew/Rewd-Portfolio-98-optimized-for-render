@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,7 +6,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Star } from "lucide-react";
+import { Star, ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
+import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import type { Review, InsertReview } from "@shared/schema";
 
 export default function ReviewsSection() {
@@ -16,12 +17,40 @@ export default function ReviewsSection() {
     comment: ""
   });
 
+  // Carousel state
+  const [currentReview, setCurrentReview] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const { ref, hasBeenVisible } = useIntersectionObserver();
+
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const { data: reviews = [], isLoading } = useQuery<Review[]>({
     queryKey: ["/api/reviews"],
   });
+
+  // Auto-rotate carousel
+  useEffect(() => {
+    if (!isPlaying || reviews.length <= 1) return;
+    
+    const interval = setInterval(() => {
+      setCurrentReview((prev) => (prev + 1) % reviews.length);
+    }, 4000); // Change every 4 seconds
+
+    return () => clearInterval(interval);
+  }, [isPlaying, reviews.length]);
+
+  const goToPrevious = () => {
+    setCurrentReview((prev) => (prev - 1 + reviews.length) % reviews.length);
+  };
+
+  const goToNext = () => {
+    setCurrentReview((prev) => (prev + 1) % reviews.length);
+  };
+
+  const togglePlayPause = () => {
+    setIsPlaying(!isPlaying);
+  };
 
   const createReviewMutation = useMutation({
     mutationFn: async (reviewData: InsertReview) => {
@@ -147,21 +176,19 @@ export default function ReviewsSection() {
             </CardContent>
           </Card>
           
-          {/* Existing Reviews */}
+          {/* Reviews Carousel */}
           <div className="space-y-6">
             <h3 className="text-2xl font-bold" data-testid="recent-reviews-title">Recent Reviews</h3>
             
             {isLoading ? (
               <div className="space-y-4" data-testid="reviews-loading">
-                {[1, 2, 3].map((i) => (
-                  <Card key={i} className="animate-pulse">
-                    <CardContent className="p-6">
-                      <div className="h-4 bg-gray-200 rounded mb-4"></div>
-                      <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
-                      <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-                    </CardContent>
-                  </Card>
-                ))}
+                <Card className="animate-pulse">
+                  <CardContent className="p-6">
+                    <div className="h-4 bg-gray-200 rounded mb-4"></div>
+                    <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
+                    <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+                  </CardContent>
+                </Card>
               </div>
             ) : reviews.length === 0 ? (
               <Card data-testid="no-reviews">
@@ -170,33 +197,86 @@ export default function ReviewsSection() {
                 </CardContent>
               </Card>
             ) : (
-              reviews.map((review) => (
-                <Card 
-                  key={review.id} 
-                  className="shadow-lg hover-shadow transition-all duration-300"
-                  data-testid={`review-${review.id}`}
-                >
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <h4 className="font-bold text-lg" data-testid={`review-name-${review.id}`}>{review.name}</h4>
-                      <div className="flex" data-testid={`review-rating-${review.id}`}>
-                        {[1, 2, 3, 4, 5].map((star) => (
-                          <Star
-                            key={star}
-                            className={`w-4 h-4 ${
-                              star <= review.rating ? "text-rewd-red fill-current" : "text-gray-300"
-                            }`}
-                          />
-                        ))}
+              <div className="relative">
+                {/* Carousel Controls */}
+                <div className="flex justify-between items-center mb-6">
+                  <button
+                    onClick={goToPrevious}
+                    className="p-2 bg-rewd-red text-white rounded-full hover:bg-rewd-red/80 transition-all duration-300"
+                    data-testid="carousel-prev"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  
+                  <div className="flex items-center space-x-4">
+                    <span className="text-sm text-gray-500">
+                      {currentReview + 1} / {reviews.length}
+                    </span>
+                    <button
+                      onClick={togglePlayPause}
+                      className="p-2 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition-all duration-300"
+                      data-testid="carousel-play-pause"
+                    >
+                      {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                    </button>
+                  </div>
+                  
+                  <button
+                    onClick={goToNext}
+                    className="p-2 bg-rewd-red text-white rounded-full hover:bg-rewd-red/80 transition-all duration-300"
+                    data-testid="carousel-next"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Current Review Card */}
+                <div className="relative min-h-[200px]">
+                  <Card 
+                    key={reviews[currentReview]?.id} 
+                    className="shadow-lg hover-shadow transition-all duration-500 transform"
+                    data-testid={`carousel-review-${currentReview}`}
+                  >
+                    <CardContent className="p-6">
+                      <div className="flex items-center justify-between mb-4">
+                        <h4 className="font-bold text-lg" data-testid={`carousel-review-name-${currentReview}`}>
+                          {reviews[currentReview]?.name}
+                        </h4>
+                        <div className="flex" data-testid={`carousel-review-rating-${currentReview}`}>
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <Star
+                              key={star}
+                              className={`w-4 h-4 ${
+                                star <= (reviews[currentReview]?.rating || 0) ? "text-rewd-red fill-current" : "text-gray-300"
+                              }`}
+                            />
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                    <p className="text-gray-600 mb-4" data-testid={`review-comment-${review.id}`}>{review.comment}</p>
-                    <p className="text-sm text-gray-400" data-testid={`review-date-${review.id}`}>
-                      {formatDate(review.createdAt)}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))
+                      <p className="text-gray-600 mb-4" data-testid={`carousel-review-comment-${currentReview}`}>
+                        {reviews[currentReview]?.comment}
+                      </p>
+                      <p className="text-sm text-gray-400" data-testid={`carousel-review-date-${currentReview}`}>
+                        {reviews[currentReview]?.createdAt && formatDate(reviews[currentReview].createdAt)}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Dots Indicator */}
+                <div className="flex justify-center mt-6 space-x-2">
+                  {reviews.map((_, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setCurrentReview(index)}
+                      className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                        index === currentReview ? 'bg-rewd-red w-6' : 'bg-gray-300'
+                      }`}
+                      data-testid={`carousel-dot-${index}`}
+                    />
+                  ))}
+                </div>
+              </div>
             )}
           </div>
         </div>
