@@ -11,7 +11,7 @@ export default function AboutSection() {
               About Me
             </h2>
             <div className="text-lg leading-relaxed space-y-6" data-testid="about-content">
-              <p>Hi, my name is <strong>Vincent Söder Willhans</strong>, better known as <strong className="text-rewd-red">Rewd</strong>, one of Sweden's top beatboxers. I've gathered millions of views across social media, especially on TikTok.</p>
+              <p>Hi, my name is <strong>Vincent Söder Willhans</strong>, better known as <strong className="text-rewd-red">Rewd</strong>, one of Sweden's top beatboxers. I've gathered millions of views across social media.</p>
               
               <p>For the past 7 years, I've been performing live on stage, sharing the spotlight as a support act for <strong>Dogge Doggelito</strong> and performing with <strong>Trainspotters</strong>.</p>
               
