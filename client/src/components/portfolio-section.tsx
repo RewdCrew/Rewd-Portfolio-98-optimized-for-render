@@ -1,5 +1,5 @@
 import React from "react";
-import { X } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import rewdPortrait from "@assets/rewd-1_1755701488976.jpg";
 import rewdStudio from "@assets/rewd-3 (1)_1755701492531.jpg";
 import rewdCompetition from "@assets/DSC_6158_1755701501054.jpg";
@@ -64,6 +64,24 @@ export default function PortfolioSection() {
     setSelectedImage(null);
   };
 
+  const goToPrevious = () => {
+    setSelectedImage((prev) => 
+      prev === null ? null : (prev === 0 ? portfolioImages.length - 1 : prev - 1)
+    );
+  };
+
+  const goToNext = () => {
+    setSelectedImage((prev) => 
+      prev === null ? null : (prev === portfolioImages.length - 1 ? 0 : prev + 1)
+    );
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') goToPrevious();
+    if (e.key === 'ArrowRight') goToNext();
+  };
+
   return (
     <section id="portfolio" className="py-20 bg-rewd-black">
       <div className="container mx-auto px-4 max-w-6xl">
@@ -102,8 +120,34 @@ export default function PortfolioSection() {
           <div 
             className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
             onClick={closeModal}
+            onKeyDown={handleKeyPress}
+            tabIndex={0}
             data-testid="portfolio-modal"
           >
+            {/* Previous Arrow */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                goToPrevious();
+              }}
+              className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-rewd-red/80 hover:bg-rewd-red text-white p-3 rounded-full transition-all duration-300 z-10"
+              data-testid="modal-prev-button"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+
+            {/* Next Arrow */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                goToNext();
+              }}
+              className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-rewd-red/80 hover:bg-rewd-red text-white p-3 rounded-full transition-all duration-300 z-10"
+              data-testid="modal-next-button"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+
             <div 
               className="relative max-w-4xl max-h-[90vh] bg-white rounded-lg overflow-hidden"
               onClick={(e) => e.stopPropagation()}
@@ -115,6 +159,11 @@ export default function PortfolioSection() {
               >
                 <X className="w-6 h-6" />
               </button>
+              
+              {/* Image counter */}
+              <div className="absolute top-4 left-4 z-10 bg-black/70 text-white px-3 py-1 rounded-full text-sm">
+                {selectedImage + 1} / {portfolioImages.length}
+              </div>
               
               <img 
                 src={portfolioImages[selectedImage].src}

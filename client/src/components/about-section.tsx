@@ -1,11 +1,19 @@
 import aboutImage from "@assets/rewd-1_1755701488976.jpg";
 import rewdLogo from "@assets/Rewd logo_1755702000922.png";
+import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 
 export default function AboutSection() {
+  const { ref, hasBeenVisible } = useIntersectionObserver();
+
   return (
     <section id="about" className="py-20 bg-rewd-white">
       <div className="container mx-auto px-4 max-w-6xl">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div 
+          ref={ref}
+          className={`grid md:grid-cols-2 gap-12 items-center transition-all duration-1000 ${
+            hasBeenVisible ? 'animate-fade-in-up' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <div>
             <h2 className="text-5xl font-black mb-8" data-testid="about-title">
               About Me
