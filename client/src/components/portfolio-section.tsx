@@ -3,6 +3,7 @@ import rewdStudio from "@assets/rewd-3 (1)_1755701492531.jpg";
 import rewdCompetition from "@assets/DSC_6158_1755701501054.jpg";
 import rewdPerformance from "@assets/_DSC8111_WEBB_1755701524770.jpg";
 import rewdStage from "@assets/DSC_6541_WEBB (1)_1755701556126.jpg";
+import rewdNew from "@assets/IMG_4690_1755701829353.jpeg";
 
 export default function PortfolioSection() {
   const portfolioImages = [
@@ -32,9 +33,9 @@ export default function PortfolioSection() {
       title: "Full Performance"
     },
     {
-      src: rewdStudio,
-      alt: "Rewd behind the scenes",
-      title: "Behind the Scenes"
+      src: rewdNew,
+      alt: "Rewd latest performance",
+      title: "Latest Performance"
     }
   ];
 
