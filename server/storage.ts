@@ -1,0 +1,88 @@
+import { type User, type InsertUser, type Review, type InsertReview, type MerchSignup, type InsertMerchSignup } from "@shared/schema";
+import { randomUUID } from "crypto";
+
+export interface IStorage {
+  getUser(id: string): Promise<User | undefined>;
+  getUserByUsername(username: string): Promise<User | undefined>;
+  createUser(user: InsertUser): Promise<User>;
+  
+  // Review methods
+  getReviews(): Promise<Review[]>;
+  createReview(review: InsertReview): Promise<Review>;
+  
+  // Merch signup methods
+  getMerchSignups(): Promise<MerchSignup[]>;
+  createMerchSignup(signup: InsertMerchSignup): Promise<MerchSignup>;
+}
+
+export class MemStorage implements IStorage {
+  private users: Map<string, User>;
+  private reviews: Map<string, Review>;
+  private merchSignups: Map<string, MerchSignup>;
+
+  constructor() {
+    this.users = new Map();
+    this.reviews = new Map();
+    this.merchSignups = new Map();
+  }
+
+  async getUser(id: string): Promise<User | undefined> {
+    return this.users.get(id);
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(
+      (user) => user.username === username,
+    );
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const id = randomUUID();
+    const user: User = { ...insertUser, id };
+    this.users.set(id, user);
+    return user;
+  }
+
+  async getReviews(): Promise<Review[]> {
+    return Array.from(this.reviews.values()).sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+  }
+
+  async createReview(insertReview: InsertReview): Promise<Review> {
+    const id = randomUUID();
+    const review: Review = {
+      ...insertReview,
+      id,
+      createdAt: new Date(),
+    };
+    this.reviews.set(id, review);
+    return review;
+  }
+
+  async getMerchSignups(): Promise<MerchSignup[]> {
+    return Array.from(this.merchSignups.values());
+  }
+
+  async createMerchSignup(insertSignup: InsertMerchSignup): Promise<MerchSignup> {
+    // Check if email already exists
+    const existing = Array.from(this.merchSignups.values()).find(
+      signup => signup.email === insertSignup.email
+    );
+    
+    if (existing) {
+      throw new Error("Email already signed up");
+    }
+
+    const id = randomUUID();
+    const signup: MerchSignup = {
+      ...insertSignup,
+      id,
+      createdAt: new Date(),
+    };
+    this.merchSignups.set(id, signup);
+    return signup;
+  }
+}
+
+export const storage = new MemStorage();

@@ -1,0 +1,206 @@
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+import { Star } from "lucide-react";
+import type { Review, InsertReview } from "@shared/schema";
+
+export default function ReviewsSection() {
+  const [formData, setFormData] = useState<InsertReview>({
+    name: "",
+    rating: 5,
+    comment: ""
+  });
+
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const { data: reviews = [], isLoading } = useQuery<Review[]>({
+    queryKey: ["/api/reviews"],
+  });
+
+  const createReviewMutation = useMutation({
+    mutationFn: async (reviewData: InsertReview) => {
+      const response = await apiRequest("POST", "/api/reviews", reviewData);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/reviews"] });
+      setFormData({ name: "", rating: 5, comment: "" });
+      toast({
+        title: "Review submitted!",
+        description: "Thank you for your feedback!",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to submit review",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name.trim() || !formData.comment.trim()) {
+      toast({
+        title: "Error",
+        description: "Please fill in all fields",
+        variant: "destructive",
+      });
+      return;
+    }
+    createReviewMutation.mutate(formData);
+  };
+
+  const setRating = (rating: number) => {
+    setFormData({ ...formData, rating });
+  };
+
+  const formatDate = (date: Date | string) => {
+    const dateObj = typeof date === 'string' ? new Date(date) : date;
+    const now = new Date();
+    const diffInDays = Math.floor((now.getTime() - dateObj.getTime()) / (1000 * 60 * 60 * 24));
+    
+    if (diffInDays === 0) return "Today";
+    if (diffInDays === 1) return "1 day ago";
+    if (diffInDays < 7) return `${diffInDays} days ago`;
+    if (diffInDays < 14) return "1 week ago";
+    if (diffInDays < 30) return `${Math.floor(diffInDays / 7)} weeks ago`;
+    return dateObj.toLocaleDateString();
+  };
+
+  return (
+    <section id="reviews" className="py-20 bg-gray-50">
+      <div className="container mx-auto px-4 max-w-6xl">
+        <h2 className="text-5xl font-black mb-4 text-center" data-testid="reviews-title">
+          Fan <span className="text-rewd-red">Reviews</span>
+        </h2>
+        <p className="text-xl text-gray-600 text-center mb-12" data-testid="reviews-subtitle">What people are saying about my performances</p>
+        
+        <div className="grid lg:grid-cols-2 gap-12">
+          
+          {/* Review Form */}
+          <Card className="shadow-lg" data-testid="review-form-card">
+            <CardHeader>
+              <h3 className="text-2xl font-bold" data-testid="review-form-title">Leave a Review</h3>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium mb-2">Your Name</label>
+                  <Input
+                    type="text"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="Enter your name"
+                    required
+                    data-testid="input-review-name"
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-sm font-medium mb-2">Rating</label>
+                  <div className="flex space-x-2" data-testid="rating-stars">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        key={star}
+                        type="button"
+                        onClick={() => setRating(star)}
+                        className={`text-3xl transition-all duration-300 ${
+                          star <= formData.rating ? "text-rewd-red" : "text-gray-300"
+                        } hover:text-rewd-red`}
+                        data-testid={`rating-star-${star}`}
+                      >
+                        ★
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                
+                <div>
+                  <label className="block text-sm font-medium mb-2">Your Review</label>
+                  <Textarea
+                    rows={4}
+                    value={formData.comment}
+                    onChange={(e) => setFormData({ ...formData, comment: e.target.value })}
+                    placeholder="Share your experience..."
+                    required
+                    data-testid="textarea-review-comment"
+                  />
+                </div>
+                
+                <Button 
+                  type="submit" 
+                  className="w-full bg-rewd-red hover:bg-red-700 text-rewd-white font-bold hover-scale transition-all duration-300"
+                  disabled={createReviewMutation.isPending}
+                  data-testid="button-submit-review"
+                >
+                  {createReviewMutation.isPending ? "Submitting..." : "Submit Review"}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+          
+          {/* Existing Reviews */}
+          <div className="space-y-6">
+            <h3 className="text-2xl font-bold" data-testid="recent-reviews-title">Recent Reviews</h3>
+            
+            {isLoading ? (
+              <div className="space-y-4" data-testid="reviews-loading">
+                {[1, 2, 3].map((i) => (
+                  <Card key={i} className="animate-pulse">
+                    <CardContent className="p-6">
+                      <div className="h-4 bg-gray-200 rounded mb-4"></div>
+                      <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
+                      <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            ) : reviews.length === 0 ? (
+              <Card data-testid="no-reviews">
+                <CardContent className="p-6 text-center text-gray-500">
+                  No reviews yet. Be the first to leave a review!
+                </CardContent>
+              </Card>
+            ) : (
+              reviews.map((review) => (
+                <Card 
+                  key={review.id} 
+                  className="shadow-lg hover-shadow transition-all duration-300"
+                  data-testid={`review-${review.id}`}
+                >
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h4 className="font-bold text-lg" data-testid={`review-name-${review.id}`}>{review.name}</h4>
+                      <div className="flex" data-testid={`review-rating-${review.id}`}>
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <Star
+                            key={star}
+                            className={`w-4 h-4 ${
+                              star <= review.rating ? "text-rewd-red fill-current" : "text-gray-300"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-gray-600 mb-4" data-testid={`review-comment-${review.id}`}>{review.comment}</p>
+                    <p className="text-sm text-gray-400" data-testid={`review-date-${review.id}`}>
+                      {formatDate(review.createdAt)}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
