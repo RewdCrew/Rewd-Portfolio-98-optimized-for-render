@@ -10,32 +10,38 @@ export default function PortfolioSection() {
     {
       src: rewdPortrait,
       alt: "Rewd live performance with dramatic lighting",
-      title: "Live Performance"
+      title: "Live Performance",
+      photographer: "Jens Rydén"
     },
     {
       src: rewdStudio,
       alt: "Rewd in studio recording session",
-      title: "Studio Session"
+      title: "Studio Session",
+      photographer: "Jens Rydén"
     },
     {
       src: rewdCompetition,
       alt: "Rewd at beatbox competition",
-      title: "Competition"
+      title: "Competition",
+      photographer: "Chrestian Willhans"
     },
     {
       src: rewdPerformance,
       alt: "Rewd performing on stage",
-      title: "Stage Performance"
+      title: "Stage Performance",
+      photographer: null
     },
     {
       src: rewdStage,
       alt: "Rewd full stage performance",
-      title: "Full Performance"
+      title: "Full Performance",
+      photographer: "Maria G Nilsson"
     },
     {
       src: rewdNew,
       alt: "Rewd latest performance",
-      title: "Latest Performance"
+      title: "Latest Performance",
+      photographer: "Yanal"
     }
   ];
 
@@ -62,6 +68,11 @@ export default function PortfolioSection() {
               <div className="absolute inset-0 bg-rewd-red/80 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
                 <p className="text-rewd-white font-bold text-lg" data-testid={`portfolio-title-${index}`}>{image.title}</p>
               </div>
+              {image.photographer && (
+                <div className="absolute top-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none">
+                  Photo: {image.photographer}
+                </div>
+              )}
             </div>
           ))}
         </div>
