@@ -1,4 +1,4 @@
-import { Mail, Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 import contactImage from "@assets/rewd-3 (1)_1755701492531.jpg";
 
 export default function ContactSection() {
@@ -23,27 +23,11 @@ export default function ContactSection() {
                 <div>
                   <p className="text-gray-300">Email</p>
                   <a 
-                    href="mailto:Vincent_willhans@hotmail.com" 
+                    href="mailto:Vincent.willhans@gmail.com" 
                     className="text-rewd-white font-bold text-lg hover:text-rewd-red transition-all duration-300"
                     data-testid="link-email"
                   >
-                    Vincent_willhans@hotmail.com
-                  </a>
-                </div>
-              </div>
-              
-              <div className="flex items-center justify-center md:justify-start space-x-4" data-testid="contact-phone">
-                <div className="bg-rewd-red p-3 rounded-full">
-                  <Phone className="w-6 h-6 text-rewd-white" />
-                </div>
-                <div>
-                  <p className="text-gray-300">Phone</p>
-                  <a 
-                    href="tel:070-225 90 61" 
-                    className="text-rewd-white font-bold text-lg hover:text-rewd-red transition-all duration-300"
-                    data-testid="link-phone"
-                  >
-                    070-225 90 61
+                    Vincent.willhans@gmail.com
                   </a>
                 </div>
               </div>
