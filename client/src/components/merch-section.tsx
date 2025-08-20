@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { InsertMerchSignup } from "@shared/schema";
+import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 
 export default function MerchSection() {
   const [email, setEmail] = useState("");
@@ -48,9 +49,10 @@ export default function MerchSection() {
   return (
     <section id="merch" className="py-20 bg-rewd-white">
       <div className="container mx-auto px-4 max-w-6xl text-center">
-        <h2 className="text-5xl font-black mb-4" data-testid="merch-title">
-          <span className="text-rewd-red">REWD</span> Merch
-        </h2>
+        <div className="mb-4 flex justify-center items-center flex-wrap gap-4" data-testid="merch-title">
+          <img src={rewdLogo} alt="REWD" className="h-12 w-auto" />
+          <h2 className="text-5xl font-black">Merch</h2>
+        </div>
         <p className="text-xl text-gray-600 mb-12" data-testid="merch-subtitle">Official merchandise coming soon</p>
         
         <Card className="bg-gray-100 shadow-lg max-w-4xl mx-auto" data-testid="merch-coming-soon-card">

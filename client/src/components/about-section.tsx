@@ -1,4 +1,5 @@
 import aboutImage from "@assets/rewd-1_1755701488976.jpg";
+import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 
 export default function AboutSection() {
   return (
@@ -6,9 +7,10 @@ export default function AboutSection() {
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 className="text-5xl font-black mb-8" data-testid="about-title">
-              About <span className="text-rewd-red">REWD</span>
-            </h2>
+            <div className="mb-8 flex items-center flex-wrap gap-4" data-testid="about-title">
+              <h2 className="text-5xl font-black">About</h2>
+              <img src={rewdLogo} alt="REWD" className="h-12 w-auto" />
+            </div>
             <div className="text-lg leading-relaxed space-y-6" data-testid="about-content">
               <p>Hi, my name is <strong>Vincent Söder Willhans</strong>, better known as <strong className="text-rewd-red">Rewd</strong>, one of Sweden's top beatboxers. I've gathered millions of views across social media, especially on TikTok.</p>
               

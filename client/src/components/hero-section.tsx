@@ -1,4 +1,5 @@
 import heroImage from "@assets/_DSC1805_WEBB_1755701336935.jpg";
+import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 
 export default function HeroSection() {
   return (
@@ -12,9 +13,9 @@ export default function HeroSection() {
       ></div>
       
       <div className="relative z-10 text-center text-rewd-white px-4">
-        <h1 className="text-6xl md:text-8xl font-black mb-6 text-shadow" data-testid="hero-title">
-          <span className="text-rewd-red">REWD</span>
-        </h1>
+        <div className="mb-6 flex justify-center" data-testid="hero-title">
+          <img src={rewdLogo} alt="REWD" className="h-24 md:h-32 w-auto filter drop-shadow-lg" />
+        </div>
         <h2 className="text-2xl md:text-4xl font-bold mb-4 text-shadow" data-testid="hero-subtitle">Vincent Söder Willhans</h2>
         <p className="text-xl md:text-2xl mb-8 text-shadow" data-testid="hero-description">Sweden's Top Beatboxer | Vice-Champion 2024</p>
         <a 

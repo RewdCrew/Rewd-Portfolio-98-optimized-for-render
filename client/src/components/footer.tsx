@@ -1,10 +1,12 @@
+import rewdLogo from "@assets/Rewd logo_1755702000922.png";
+
 export default function Footer() {
   return (
     <footer className="bg-rewd-black text-rewd-white py-12">
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="text-center">
-          <div className="text-4xl font-black mb-6" data-testid="footer-logo">
-            <span className="text-rewd-red">REWD</span>
+          <div className="mb-6 flex justify-center" data-testid="footer-logo">
+            <img src={rewdLogo} alt="REWD" className="h-12 w-auto" />
           </div>
           <p className="text-gray-300 mb-8" data-testid="footer-tagline">Vincent Söder Willhans | Sweden's Top Beatboxer</p>
           

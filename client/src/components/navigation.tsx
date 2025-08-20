@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 
 export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -16,8 +17,8 @@ export default function Navigation() {
     <nav className="fixed top-0 left-0 right-0 bg-rewd-black/95 backdrop-blur-sm z-50 shadow-lg">
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
-          <div className="text-rewd-white font-bold text-2xl">
-            <span className="text-rewd-red">REWD</span>
+          <div className="flex items-center">
+            <img src={rewdLogo} alt="REWD Logo" className="h-8 w-auto" data-testid="nav-logo" />
           </div>
           
           <div className="hidden md:flex space-x-8">
