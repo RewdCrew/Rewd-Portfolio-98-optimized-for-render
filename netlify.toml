@@ -1,0 +1,15 @@
+[build]
+  # This build command will only work if we convert to static site
+  command = "npm run build:static"
+  publish = "dist/public"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Note: This project currently requires a backend server
+# and won't work on Netlify without modifications
