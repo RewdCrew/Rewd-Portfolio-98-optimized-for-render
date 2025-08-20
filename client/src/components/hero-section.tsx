@@ -1,11 +1,13 @@
+import heroImage from "@assets/_DSC1805_WEBB_1755701336935.jpg";
+
 export default function HeroSection() {
   return (
     <section className="min-h-screen flex items-center justify-center bg-rewd-black relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-overlay"></div>
       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-30"
+        className="absolute inset-0 bg-cover bg-center opacity-40"
         style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080')"
+          backgroundImage: `url(${heroImage})`
         }}
       ></div>
       
