@@ -55,7 +55,7 @@ export default function PortfolioSection() {
     }
   ];
 
-  const handleRightClick = (e: React.MouseEvent, index: number) => {
+  const handleClick = (e: React.MouseEvent, index: number) => {
     e.preventDefault();
     setSelectedImage(index);
   };
@@ -78,7 +78,7 @@ export default function PortfolioSection() {
               key={index}
               className="relative group overflow-hidden rounded-2xl hover-scale transition-all duration-300 cursor-pointer"
               data-testid={`portfolio-item-${index}`}
-              onContextMenu={(e) => handleRightClick(e, index)}
+              onClick={(e) => handleClick(e, index)}
             >
               <img 
                 src={image.src} 
