@@ -82,16 +82,13 @@
   position: relative;
 }
 
-.rewd-loader::before {
-  content: 'R';
+.rewd-loader-logo {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-family: 'Inter', sans-serif;
-  font-weight: 900;
-  font-size: 32px;
-  color: #c20e1a;
+  width: 40px;
+  height: 40px;
   animation: pulse 1.5s ease-in-out infinite;
 }
 

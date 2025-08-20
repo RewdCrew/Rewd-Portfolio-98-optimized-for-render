@@ -26,12 +26,11 @@ export default function LoadingScreen({ onLoadingComplete }: LoadingScreenProps)
       <div className="flex flex-col items-center justify-center space-y-8">
         {/* Custom Rewd Logo Loader */}
         <div className="relative">
-          <div className="rewd-loader"></div>
-          <div className="absolute inset-0 flex items-center justify-center">
+          <div className="rewd-loader">
             <img 
               src={rewdLogo} 
               alt="Rewd Logo" 
-              className="w-12 h-12 object-contain animate-pulse"
+              className="rewd-loader-logo object-contain"
             />
           </div>
         </div>
