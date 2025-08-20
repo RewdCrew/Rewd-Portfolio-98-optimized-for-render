@@ -1,3 +1,5 @@
+import React from "react";
+import { X } from "lucide-react";
 import rewdPortrait from "@assets/rewd-1_1755701488976.jpg";
 import rewdStudio from "@assets/rewd-3 (1)_1755701492531.jpg";
 import rewdCompetition from "@assets/DSC_6158_1755701501054.jpg";
@@ -6,44 +8,61 @@ import rewdStage from "@assets/DSC_6541_WEBB (1)_1755701556126.jpg";
 import rewdNew from "@assets/IMG_4690_1755701829353.jpeg";
 
 export default function PortfolioSection() {
+  const [selectedImage, setSelectedImage] = React.useState<number | null>(null);
+
   const portfolioImages = [
     {
       src: rewdPortrait,
       alt: "Rewd live performance with dramatic lighting",
       title: "Live Performance",
-      photographer: "Jens Rydén"
+      photographer: "Jens Rydén",
+      location: "Taken at Imagine Sweden 2025, Falun."
     },
     {
       src: rewdStudio,
       alt: "Rewd in studio recording session",
       title: "Studio Session",
-      photographer: "Jens Rydén"
+      photographer: "Jens Rydén",
+      location: "Taken at Imagine Sweden 2024, Falun."
     },
     {
       src: rewdCompetition,
       alt: "Rewd at beatbox competition",
       title: "Competition",
-      photographer: "Chrestian Willhans"
+      photographer: "Chrestian Willhans",
+      location: "Taken at The Swedish Beatbox Championship 2025, Borlänge."
     },
     {
       src: rewdPerformance,
       alt: "Rewd performing on stage",
       title: "Stage Performance",
-      photographer: null
+      photographer: null,
+      location: "Taken at Imagine Sweden 2025, Sandviken."
     },
     {
       src: rewdStage,
       alt: "Rewd full stage performance",
       title: "Full Performance",
-      photographer: "Maria G Nilsson"
+      photographer: "Maria G Nilsson",
+      location: "Taken at Imagine Sweden, Falun."
     },
     {
       src: rewdNew,
       alt: "Rewd latest performance",
       title: "Latest Performance",
-      photographer: "Yanal"
+      photographer: "Yanal",
+      location: "Taken at Broken Dreams performing with Trainspotters 2025, Borlänge."
     }
   ];
+
+  const handleRightClick = (e: React.MouseEvent, index: number) => {
+    e.preventDefault();
+    setSelectedImage(index);
+  };
+
+  const closeModal = () => {
+    setSelectedImage(null);
+  };
 
   return (
     <section id="portfolio" className="py-20 bg-rewd-black">
@@ -59,6 +78,7 @@ export default function PortfolioSection() {
               key={index}
               className="relative group overflow-hidden rounded-2xl hover-scale transition-all duration-300 cursor-pointer"
               data-testid={`portfolio-item-${index}`}
+              onContextMenu={(e) => handleRightClick(e, index)}
             >
               <img 
                 src={image.src} 
@@ -76,6 +96,49 @@ export default function PortfolioSection() {
             </div>
           ))}
         </div>
+
+        {/* Image Modal */}
+        {selectedImage !== null && (
+          <div 
+            className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+            onClick={closeModal}
+            data-testid="portfolio-modal"
+          >
+            <div 
+              className="relative max-w-4xl max-h-[90vh] bg-white rounded-lg overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={closeModal}
+                className="absolute top-4 right-4 z-10 bg-rewd-red text-white p-2 rounded-full hover:bg-rewd-red/80 transition-all duration-300"
+                data-testid="modal-close-button"
+              >
+                <X className="w-6 h-6" />
+              </button>
+              
+              <img 
+                src={portfolioImages[selectedImage].src}
+                alt={portfolioImages[selectedImage].alt}
+                className="w-full h-auto max-h-[70vh] object-contain"
+                data-testid="modal-image"
+              />
+              
+              <div className="p-6 bg-white">
+                <h3 className="text-2xl font-bold text-rewd-black mb-2" data-testid="modal-title">
+                  {portfolioImages[selectedImage].title}
+                </h3>
+                <p className="text-gray-600 mb-2" data-testid="modal-location">
+                  {portfolioImages[selectedImage].location}
+                </p>
+                {portfolioImages[selectedImage].photographer && (
+                  <p className="text-sm text-gray-500" data-testid="modal-photographer">
+                    Photo by: {portfolioImages[selectedImage].photographer}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
