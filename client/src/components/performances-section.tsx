@@ -1,4 +1,8 @@
+import React, { useState } from "react";
+
 export default function PerformancesSection() {
+  const [hoveredVideo, setHoveredVideo] = useState<string | null>(null);
+  
   const musicVideos = [
     {
       id: "mcz21B1MCrw",
@@ -50,11 +54,13 @@ export default function PerformancesSection() {
                   key={index}
                   className="bg-gray-900 rounded-xl p-6 hover-scale transition-all duration-300"
                   data-testid={`music-video-${index}`}
+                  onMouseEnter={() => setHoveredVideo(video.id)}
+                  onMouseLeave={() => setHoveredVideo(null)}
                 >
                   <h4 className="text-rewd-red font-bold mb-4" data-testid={`music-video-title-${index}`}>{video.title}</h4>
                   <div className="video-container rounded-lg overflow-hidden">
                     <iframe 
-                      src={`https://www.youtube-nocookie.com/embed/${video.id}`} 
+                      src={`https://www.youtube-nocookie.com/embed/${video.id}${hoveredVideo === video.id ? '?autoplay=1&mute=1' : ''}`} 
                       title={video.title} 
                       frameBorder="0" 
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
