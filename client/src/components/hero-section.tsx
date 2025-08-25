@@ -23,7 +23,7 @@ export default function HeroSection() {
           className="inline-block bg-rewd-red text-rewd-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-red-700 transition-all duration-300 hover-scale shadow-lg"
           data-testid="button-discover-journey"
         >
-          Discover Rewd's Journey
+          Discover His Journey
         </a>
       </div>
     </section>
