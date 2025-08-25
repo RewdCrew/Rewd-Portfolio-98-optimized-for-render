@@ -18,7 +18,8 @@ async function runMigrations() {
     console.log('Migrations completed successfully');
   } catch (error) {
     console.error('Migration failed:', error);
-    process.exit(1);
+    console.log('App will start with memory storage as fallback');
+    // Don't exit - let the app start with memory storage
   }
 }
 
