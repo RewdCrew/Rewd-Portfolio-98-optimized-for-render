@@ -110,7 +110,7 @@ export default function ReviewsSection() {
         <h2 className="text-5xl font-black mb-4 text-center" data-testid="reviews-title">
           Reviews
         </h2>
-        <p className="text-xl text-gray-600 text-center mb-12" data-testid="reviews-subtitle">What people are saying about my performances</p>
+        <p className="text-xl text-gray-600 text-center mb-12" data-testid="reviews-subtitle">What people are saying about his performances</p>
         
         <div className="grid lg:grid-cols-2 gap-12">
           

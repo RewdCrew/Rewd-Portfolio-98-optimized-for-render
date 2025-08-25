@@ -19,11 +19,11 @@ export default function AboutSection() {
               About Me
             </h2>
             <div className="text-lg leading-relaxed space-y-6" data-testid="about-content">
-              <p>Hi, my name is <strong>Vincent Söder Willhans</strong>, better known as <strong className="text-rewd-red">Rewd</strong>, one of Sweden's top beatboxers. I've gathered millions of views across social media.</p>
+              <p><strong className="text-rewd-red">Rewd</strong> is one of Sweden's top beatboxers. He has gathered millions of views across social media.</p>
               
-              <p>For the past 7 years, I've been performing live on stage, sharing the spotlight as a support act for <strong>Dogge Doggelito</strong> and performing with <strong>Trainspotters</strong>.</p>
+              <p>For the past 7 years, he has been performing live on stage, sharing the spotlight as a support act for <strong>Dogge Doggelito</strong> and performing with <strong>Trainspotters</strong>.</p>
               
-              <p>In 2024, I earned the <strong className="text-rewd-red">Vice-Champion title</strong> at the Swedish Beatbox Championships. Over the past 5 years alone, I've taken part in about <strong>50 events</strong>, including a special performance for <strong>Tyler1 at DreamHack</strong>.</p>
+              <p>In 2024, he earned the <strong className="text-rewd-red">Vice-Champion title</strong> at the Swedish Beatbox Championships. Over the past 5 years alone, he has taken part in about <strong>50 events</strong>, including a special performance for <strong>Tyler1 at DreamHack</strong>.</p>
             </div>
             
             <div className="grid grid-cols-3 gap-6 mt-8" data-testid="about-stats">

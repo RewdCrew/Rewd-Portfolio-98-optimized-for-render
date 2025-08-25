@@ -24,7 +24,7 @@ export default function PerformancesSection() {
         <h2 className="text-5xl font-black mb-4 text-center" data-testid="performances-title">
           Featured <span className="text-rewd-red">Performances</span>
         </h2>
-        <p className="text-xl text-gray-600 text-center mb-12" data-testid="performances-subtitle">Watch my most memorable performances and music videos</p>
+        <p className="text-xl text-gray-600 text-center mb-12" data-testid="performances-subtitle">Watch his most memorable performances and music videos</p>
         
         <div className="space-y-12">
           

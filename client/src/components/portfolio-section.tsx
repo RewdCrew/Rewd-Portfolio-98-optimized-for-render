@@ -135,9 +135,9 @@ export default function PortfolioSection() {
     <section id="portfolio" className="py-20 bg-rewd-black">
       <div className="container mx-auto px-4 max-w-6xl">
         <h2 className="text-5xl font-black text-rewd-white mb-4 text-center" data-testid="portfolio-title">
-          My <span className="text-rewd-red">Portfolio</span>
+          <span className="text-rewd-red">Portfolio</span>
         </h2>
-        <p className="text-xl text-gray-300 text-center mb-12" data-testid="portfolio-subtitle">A collection of my best performances and moments</p>
+        <p className="text-xl text-gray-300 text-center mb-12" data-testid="portfolio-subtitle">A collection of his best performances and moments</p>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" data-testid="portfolio-grid">
           {portfolioImages.map((image, index) => (
