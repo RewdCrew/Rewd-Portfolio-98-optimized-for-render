@@ -1,4 +1,4 @@
-import heroImage from "@assets/_DSC1805_WEBB_1755701336935.jpg";
+import heroImage from "@assets/DSC_6557_WEBB_1756159207751.jpg";
 import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 
 export default function HeroSection() {
