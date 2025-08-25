@@ -16,7 +16,7 @@ export default function AboutSection() {
         >
           <div>
             <h2 className="text-5xl font-black mb-8" data-testid="about-title">
-              About Me
+              About
             </h2>
             <div className="text-lg leading-relaxed space-y-6" data-testid="about-content">
               <p><strong className="text-rewd-red">Rewd</strong> is one of Sweden's top beatboxers. He has gathered millions of views across social media.</p>
