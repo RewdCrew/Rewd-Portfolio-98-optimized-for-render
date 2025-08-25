@@ -14,13 +14,6 @@ export default function PortfolioSection() {
 
   const portfolioImages = [
     {
-      src: rewdPortrait,
-      alt: "Rewd live performance with dramatic lighting",
-      title: "Live Performance",
-      photographer: "Jens Rydén",
-      location: "Taken at Imagine Sweden 2025, Falun."
-    },
-    {
       src: rewdStudio,
       alt: "Rewd in studio recording session",
       title: "Studio Session",
@@ -35,6 +28,20 @@ export default function PortfolioSection() {
       location: "Taken at The Swedish Beatbox Championship 2025, Borlänge."
     },
     {
+      src: rewdPortrait,
+      alt: "Rewd live performance with dramatic lighting",
+      title: "Live Performance",
+      photographer: "Jens Rydén",
+      location: "Taken at Imagine Sweden 2025, Falun."
+    },
+    {
+      src: rewdNew,
+      alt: "Rewd latest performance",
+      title: "Latest Performance",
+      photographer: "Yanal",
+      location: "Taken at Broken Dreams performing with Trainspotters 2025, Borlänge."
+    },
+    {
       src: rewdPerformance,
       alt: "Rewd performing on stage",
       title: "Stage Performance",
@@ -47,13 +54,6 @@ export default function PortfolioSection() {
       title: "Full Performance",
       photographer: "Maria G Nilsson",
       location: "Taken at Imagine Sweden, Falun."
-    },
-    {
-      src: rewdNew,
-      alt: "Rewd latest performance",
-      title: "Latest Performance",
-      photographer: "Yanal",
-      location: "Taken at Broken Dreams performing with Trainspotters 2025, Borlänge."
     }
   ];
 
