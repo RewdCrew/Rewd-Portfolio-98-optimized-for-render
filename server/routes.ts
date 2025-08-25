@@ -29,6 +29,46 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin: Get pending reviews
+  app.get("/api/admin/reviews/pending", async (req, res) => {
+    try {
+      const pendingReviews = await storage.getPendingReviews();
+      res.json(pendingReviews);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch pending reviews" });
+    }
+  });
+
+  // Admin: Approve a review
+  app.post("/api/admin/reviews/:id/approve", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const approvedReview = await storage.approveReview(id);
+      if (approvedReview) {
+        res.json({ message: "Review approved successfully", review: approvedReview });
+      } else {
+        res.status(404).json({ message: "Review not found" });
+      }
+    } catch (error) {
+      res.status(500).json({ message: "Failed to approve review" });
+    }
+  });
+
+  // Admin: Delete a review
+  app.delete("/api/admin/reviews/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteReview(id);
+      if (deleted) {
+        res.json({ message: "Review deleted successfully" });
+      } else {
+        res.status(404).json({ message: "Review not found" });
+      }
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete review" });
+    }
+  });
+
   // Create merch signup
   app.post("/api/merch-signup", async (req, res) => {
     try {

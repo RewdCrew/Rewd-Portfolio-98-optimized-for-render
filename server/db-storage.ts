@@ -32,12 +32,35 @@ export class DbStorage implements IStorage {
   }
 
   async getReviews(): Promise<Review[]> {
-    return await this.db.select().from(reviews).orderBy(reviews.createdAt);
+    return await this.db.select().from(reviews)
+      .where(eq(reviews.approved, true))
+      .orderBy(reviews.createdAt);
+  }
+
+  async getPendingReviews(): Promise<Review[]> {
+    return await this.db.select().from(reviews)
+      .where(eq(reviews.approved, false))
+      .orderBy(reviews.createdAt);
   }
 
   async createReview(review: InsertReview): Promise<Review> {
     const result = await this.db.insert(reviews).values(review).returning();
     return result[0];
+  }
+
+  async approveReview(id: string): Promise<Review | undefined> {
+    const result = await this.db.update(reviews)
+      .set({ approved: true })
+      .where(eq(reviews.id, id))
+      .returning();
+    return result[0];
+  }
+
+  async deleteReview(id: string): Promise<boolean> {
+    const result = await this.db.delete(reviews)
+      .where(eq(reviews.id, id))
+      .returning();
+    return result.length > 0;
   }
 
   async getMerchSignups(): Promise<MerchSignup[]> {

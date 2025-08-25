@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, timestamp, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -8,6 +8,7 @@ export const reviews = pgTable("reviews", {
   name: text("name").notNull(),
   rating: integer("rating").notNull(),
   comment: text("comment").notNull(),
+  approved: boolean("approved").default(false).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -19,6 +20,7 @@ export const merchSignups = pgTable("merch_signups", {
 
 export const insertReviewSchema = createInsertSchema(reviews).omit({
   id: true,
+  approved: true,
   createdAt: true,
 });
 

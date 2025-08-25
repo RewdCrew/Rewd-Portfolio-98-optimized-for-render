@@ -8,7 +8,10 @@ export interface IStorage {
   
   // Review methods
   getReviews(): Promise<Review[]>;
+  getPendingReviews(): Promise<Review[]>;
   createReview(review: InsertReview): Promise<Review>;
+  approveReview(id: string): Promise<Review | undefined>;
+  deleteReview(id: string): Promise<boolean>;
   
   // Merch signup methods
   getMerchSignups(): Promise<MerchSignup[]>;
@@ -44,9 +47,19 @@ export class MemStorage implements IStorage {
   }
 
   async getReviews(): Promise<Review[]> {
-    return Array.from(this.reviews.values()).sort(
-      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    );
+    return Array.from(this.reviews.values())
+      .filter(review => review.approved)
+      .sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
+  }
+
+  async getPendingReviews(): Promise<Review[]> {
+    return Array.from(this.reviews.values())
+      .filter(review => !review.approved)
+      .sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
   }
 
   async createReview(insertReview: InsertReview): Promise<Review> {
@@ -54,10 +67,25 @@ export class MemStorage implements IStorage {
     const review: Review = {
       ...insertReview,
       id,
+      approved: false,
       createdAt: new Date(),
     };
     this.reviews.set(id, review);
     return review;
+  }
+
+  async approveReview(id: string): Promise<Review | undefined> {
+    const review = this.reviews.get(id);
+    if (review) {
+      const approvedReview = { ...review, approved: true };
+      this.reviews.set(id, approvedReview);
+      return approvedReview;
+    }
+    return undefined;
+  }
+
+  async deleteReview(id: string): Promise<boolean> {
+    return this.reviews.delete(id);
   }
 
   async getMerchSignups(): Promise<MerchSignup[]> {
