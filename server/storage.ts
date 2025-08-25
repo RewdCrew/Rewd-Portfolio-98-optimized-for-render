@@ -85,9 +85,9 @@ export class MemStorage implements IStorage {
   }
 }
 
-// Use database storage in production, memory storage in development
+// Use database storage in production if DATABASE_URL is available, otherwise use memory storage
 import { DbStorage } from './db-storage';
 
-export const storage = process.env.NODE_ENV === 'production' 
+export const storage = (process.env.NODE_ENV === 'production' && process.env.DATABASE_URL) 
   ? new DbStorage() 
   : new MemStorage();
