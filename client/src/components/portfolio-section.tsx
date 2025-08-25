@@ -9,6 +9,8 @@ import rewdNew from "@assets/IMG_4690_1755701829353.jpeg";
 
 export default function PortfolioSection() {
   const [selectedImage, setSelectedImage] = React.useState<number | null>(null);
+  const [touchStart, setTouchStart] = React.useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = React.useState<number | null>(null);
 
   const portfolioImages = [
     {
@@ -82,6 +84,53 @@ export default function PortfolioSection() {
     if (e.key === 'ArrowRight') goToNext();
   };
 
+  // Global keyboard navigation
+  React.useEffect(() => {
+    const handleGlobalKeyPress = (e: KeyboardEvent) => {
+      if (selectedImage !== null) {
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToPrevious();
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goToNext();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleGlobalKeyPress);
+    return () => window.removeEventListener('keydown', handleGlobalKeyPress);
+  }, [selectedImage]);
+
+  // Touch/swipe detection
+  const minSwipeDistance = 50;
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe && selectedImage !== null) {
+      goToNext();
+    }
+    if (isRightSwipe && selectedImage !== null) {
+      goToPrevious();
+    }
+  };
+
   return (
     <section id="portfolio" className="py-20 bg-rewd-black">
       <div className="container mx-auto px-4 max-w-6xl">
@@ -121,6 +170,9 @@ export default function PortfolioSection() {
             className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
             onClick={closeModal}
             onKeyDown={handleKeyPress}
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
             tabIndex={0}
             data-testid="portfolio-modal"
           >
@@ -168,8 +220,9 @@ export default function PortfolioSection() {
               <img 
                 src={portfolioImages[selectedImage].src}
                 alt={portfolioImages[selectedImage].alt}
-                className="w-full h-auto max-h-[70vh] object-contain"
+                className="w-full h-auto max-h-[70vh] object-contain select-none"
                 data-testid="modal-image"
+                draggable={false}
               />
               
               <div className="p-6 bg-white">
