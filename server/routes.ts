@@ -72,15 +72,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create merch signup
   app.post("/api/merch-signup", async (req, res) => {
     try {
+      console.log("Backend: Received request body:", req.body);
       const signupData = insertMerchSignupSchema.parse(req.body);
+      console.log("Backend: Parsed signup data:", signupData);
       const signup = await storage.createMerchSignup(signupData);
+      console.log("Backend: Created signup:", signup);
       res.status(201).json({ message: "Successfully signed up for merch notifications" });
     } catch (error: any) {
+      console.error("Backend: Error occurred:", error);
       if (error.message === "Email already signed up") {
         res.status(400).json({ message: "This email is already signed up for notifications" });
       } else if (error.name === "ZodError") {
         res.status(400).json({ message: "Invalid email format", errors: error.errors });
       } else {
+        console.error("Backend: Unexpected error:", error);
         res.status(500).json({ message: "Failed to sign up for merch notifications" });
       }
     }

@@ -14,10 +14,20 @@ export default function MerchSection() {
 
   const merchSignupMutation = useMutation({
     mutationFn: async (signupData: InsertMerchSignup) => {
-      const response = await apiRequest("POST", "/api/merch-signup", signupData);
-      return response.json();
+      console.log("Frontend: About to call API with:", signupData);
+      try {
+        const response = await apiRequest("POST", "/api/merch-signup", signupData);
+        console.log("Frontend: Got response status:", response.status);
+        const result = await response.json();
+        console.log("Frontend: Response data:", result);
+        return result;
+      } catch (error) {
+        console.error("Frontend: API call failed:", error);
+        throw error;
+      }
     },
     onSuccess: () => {
+      console.log("Frontend: Success callback triggered");
       setEmail("");
       toast({
         title: "Success!",
@@ -25,6 +35,7 @@ export default function MerchSection() {
       });
     },
     onError: (error: any) => {
+      console.error("Frontend: Error callback triggered with:", error);
       toast({
         title: "Error",
         description: error.message || "Failed to sign up for notifications",
