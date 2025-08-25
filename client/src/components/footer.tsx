@@ -1,4 +1,5 @@
 import rewdLogo from "@assets/Rewd logo_1755702000922.png";
+import { SiTiktok, SiInstagram, SiYoutube } from "react-icons/si";
 
 export default function Footer() {
   return (
@@ -16,6 +17,39 @@ export default function Footer() {
             <a href="#performances" className="text-gray-300 hover:text-rewd-red transition-all duration-300" data-testid="footer-nav-performances">Performances</a>
             <a href="#reviews" className="text-gray-300 hover:text-rewd-red transition-all duration-300" data-testid="footer-nav-reviews">Reviews</a>
             <a href="#contact" className="text-gray-300 hover:text-rewd-red transition-all duration-300" data-testid="footer-nav-contact">Contact</a>
+          </div>
+          
+          <div className="flex justify-center space-x-6 mb-8" data-testid="footer-social">
+            <a 
+              href="https://www.tiktok.com/@rewd_beatbox" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-gray-300 hover:text-rewd-red transition-all duration-300 transform hover:scale-110" 
+              data-testid="social-tiktok"
+              aria-label="Follow REWD on TikTok"
+            >
+              <SiTiktok className="w-6 h-6" />
+            </a>
+            <a 
+              href="https://www.instagram.com/rewd_beatbox/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-gray-300 hover:text-rewd-red transition-all duration-300 transform hover:scale-110" 
+              data-testid="social-instagram"
+              aria-label="Follow REWD on Instagram"
+            >
+              <SiInstagram className="w-6 h-6" />
+            </a>
+            <a 
+              href="https://www.youtube.com/@RewdCrew/featured" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-gray-300 hover:text-rewd-red transition-all duration-300 transform hover:scale-110" 
+              data-testid="social-youtube"
+              aria-label="Subscribe to REWD on YouTube"
+            >
+              <SiYoutube className="w-6 h-6" />
+            </a>
           </div>
           
           <div className="border-t border-gray-800 pt-8">
