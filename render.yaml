@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: vincent-portfolio
+    env: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vincent-portfolio-db
+          property: connectionString
+
+databases:
+  - name: vincent-portfolio-db
+    databaseName: vincent_portfolio
+    plan: free

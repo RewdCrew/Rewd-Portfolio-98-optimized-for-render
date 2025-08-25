@@ -1,0 +1,58 @@
+import { drizzle } from 'drizzle-orm/neon-http';
+import { neon } from '@neondatabase/serverless';
+import { eq } from 'drizzle-orm';
+import { users, reviews, merchSignups, type User, type InsertUser, type Review, type InsertReview, type MerchSignup, type InsertMerchSignup } from "@shared/schema";
+import { IStorage } from './storage';
+
+export class DbStorage implements IStorage {
+  private db;
+
+  constructor() {
+    if (!process.env.DATABASE_URL) {
+      throw new Error("DATABASE_URL environment variable is required");
+    }
+    
+    const sql = neon(process.env.DATABASE_URL);
+    this.db = drizzle(sql);
+  }
+
+  async getUser(id: string): Promise<User | undefined> {
+    const result = await this.db.select().from(users).where(eq(users.id, id)).limit(1);
+    return result[0];
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const result = await this.db.select().from(users).where(eq(users.username, username)).limit(1);
+    return result[0];
+  }
+
+  async createUser(user: InsertUser): Promise<User> {
+    const result = await this.db.insert(users).values(user).returning();
+    return result[0];
+  }
+
+  async getReviews(): Promise<Review[]> {
+    return await this.db.select().from(reviews).orderBy(reviews.createdAt);
+  }
+
+  async createReview(review: InsertReview): Promise<Review> {
+    const result = await this.db.insert(reviews).values(review).returning();
+    return result[0];
+  }
+
+  async getMerchSignups(): Promise<MerchSignup[]> {
+    return await this.db.select().from(merchSignups).orderBy(merchSignups.createdAt);
+  }
+
+  async createMerchSignup(signup: InsertMerchSignup): Promise<MerchSignup> {
+    try {
+      const result = await this.db.insert(merchSignups).values(signup).returning();
+      return result[0];
+    } catch (error: any) {
+      if (error.code === '23505') { // PostgreSQL unique violation
+        throw new Error("Email already signed up");
+      }
+      throw error;
+    }
+  }
+}
