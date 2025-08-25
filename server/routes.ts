@@ -7,9 +7,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all reviews
   app.get("/api/reviews", async (req, res) => {
     try {
-      console.log('Attempting to fetch reviews...');
       const reviews = await storage.getReviews();
-      console.log('Reviews fetched successfully:', reviews.length, 'items');
       res.json(reviews);
     } catch (error) {
       console.error('Error fetching reviews:', error);
@@ -75,11 +73,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create merch signup
   app.post("/api/merch-signup", async (req, res) => {
     try {
-      console.log('Attempting to create merch signup with:', req.body);
       const signupData = insertMerchSignupSchema.parse(req.body);
-      console.log('Parsed signup data:', signupData);
       const signup = await storage.createMerchSignup(signupData);
-      console.log('Signup created successfully:', signup);
       res.status(201).json({ message: "Successfully signed up for merch notifications" });
     } catch (error: any) {
       console.error('Error creating merch signup:', error);
