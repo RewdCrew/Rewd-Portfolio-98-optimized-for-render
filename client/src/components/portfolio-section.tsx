@@ -144,14 +144,14 @@ export default function PortfolioSection() {
           {portfolioImages.map((image, index) => (
             <div 
               key={index}
-              className="relative group overflow-hidden rounded-2xl hover-scale transition-all duration-300 cursor-pointer"
+              className="relative group overflow-hidden rounded-2xl hover-scale transition-all duration-300 cursor-pointer aspect-[4/3]"
               data-testid={`portfolio-item-${index}`}
               onClick={(e) => handleClick(e, index)}
             >
               <OptimizedImage
                 src={image.src}
                 alt={image.alt}
-                className="w-full h-64 object-cover"
+                className="w-full h-full object-cover"
                 loading="lazy"
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
