@@ -6,7 +6,14 @@ import { initializeDatabase } from "./initialize-db";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize database tables on startup
-  await initializeDatabase();
+  console.log('=== Starting database initialization ===');
+  const dbConnected = await initializeDatabase();
+  
+  if (dbConnected) {
+    console.log('✅ Database connected - using PostgreSQL storage');
+  } else {
+    console.log('⚠️ Database failed - using memory storage fallback');
+  }
   // Get all reviews
   app.get("/api/reviews", async (req, res) => {
     try {

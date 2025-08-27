@@ -27,6 +27,7 @@ export class MemStorage implements IStorage {
     this.users = new Map();
     this.reviews = new Map();
     this.merchSignups = new Map();
+    console.log('📦 Memory storage initialized - data will persist during app runtime');
   }
 
   async getUser(id: string): Promise<User | undefined> {
