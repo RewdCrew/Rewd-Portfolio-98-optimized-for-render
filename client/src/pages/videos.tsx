@@ -91,19 +91,19 @@ export default function VideosPage() {
         <section className="relative py-32 overflow-hidden">
           {/* Hero Background with Movement */}
           <div className="absolute inset-0 bg-gradient-to-r from-rewd-black/90 via-gray-900/80 to-black/90"></div>
-          <div className="absolute inset-0">
-            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-rewd-red/20 via-transparent to-red-900/20 animate-pulse"></div>
-          </div>
           
           <div className="container mx-auto px-4 text-center relative z-10">
             {/* Main Title with Epic Styling */}
-            <div className="mb-8">
-              <h1 className="text-8xl md:text-9xl font-black mb-4 relative">
+            <div className="mb-8 relative">
+              {/* Positioned Glow Effect */}
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-r from-rewd-red/30 to-red-700/30 rounded-full blur-3xl animate-pulse"></div>
+              
+              <h1 className="text-8xl md:text-9xl font-black mb-4 relative z-10">
                 <span className="bg-gradient-to-r from-red-500 via-rewd-red to-red-700 bg-clip-text text-transparent drop-shadow-2xl">
                   {t({ en: 'MUSIC', sv: 'MUSIK' })}
                 </span>
               </h1>
-              <h1 className="text-6xl md:text-7xl font-black relative -mt-4">
+              <h1 className="text-6xl md:text-7xl font-black relative -mt-4 z-10">
                 <span className="text-white drop-shadow-2xl">
                   {t({ en: 'VIDEOS', sv: 'VIDEOR' })}
                 </span>
