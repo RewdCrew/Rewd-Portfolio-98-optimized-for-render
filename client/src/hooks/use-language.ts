@@ -1,35 +1,35 @@
-import { useState, useEffect } from 'react';
+// Re-export from the new language context for backwards compatibility
+export { useLanguage, type Language } from '@/contexts/language-context';
 
-export type Language = 'en' | 'sv';
-
+// Legacy translation interface for backwards compatibility
 export interface Translation {
   en: string;
   sv: string;
+  es?: string;
+  fr?: string;
+  de?: string;
+  pt?: string;
+  ja?: string;
+  ru?: string;
+  zh?: string;
 }
 
-export function useLanguage() {
-  const [language, setLanguage] = useState<Language>('en');
-
-  useEffect(() => {
-    // Check localStorage for saved language preference
-    const savedLanguage = localStorage.getItem('language') as Language;
-    if (savedLanguage) {
-      setLanguage(savedLanguage);
+// Legacy helper function for components still using the old pattern
+export function useLegacyTranslation() {
+  const { language, setLanguage, t } = useLanguage();
+  
+  const legacyT = (translation: Translation): string => {
+    // If the language exists in the translation object, use it
+    if (translation[language]) {
+      return translation[language];
     }
-  }, []);
-
-  const changeLanguage = (newLanguage: Language) => {
-    setLanguage(newLanguage);
-    localStorage.setItem('language', newLanguage);
-  };
-
-  const t = (translation: Translation): string => {
-    return translation[language] || translation.en;
+    // Fall back to English
+    return translation.en || '';
   };
 
   return {
     language,
-    changeLanguage,
-    t,
+    changeLanguage: setLanguage,
+    t: legacyT,
   };
 }

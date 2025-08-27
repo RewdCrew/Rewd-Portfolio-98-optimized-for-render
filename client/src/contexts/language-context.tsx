@@ -1,0 +1,873 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+
+export type Language = 'en' | 'sv' | 'es' | 'fr' | 'de' | 'pt' | 'ja' | 'ru' | 'zh';
+
+interface LanguageContextType {
+  language: Language;
+  setLanguage: (lang: Language) => void;
+  t: (key: string) => string;
+}
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+export function useLanguage() {
+  const context = useContext(LanguageContext);
+  if (!context) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
+}
+
+interface LanguageProviderProps {
+  children: React.ReactNode;
+}
+
+export function LanguageProvider({ children }: LanguageProviderProps) {
+  const [language, setLanguageState] = useState<Language>('en');
+
+  useEffect(() => {
+    // Load saved language from localStorage
+    const savedLang = localStorage.getItem('rewd-language') as Language;
+    if (savedLang && ['en', 'sv', 'es', 'fr', 'de', 'pt', 'ja', 'ru', 'zh'].includes(savedLang)) {
+      setLanguageState(savedLang);
+    } else {
+      // Detect browser language
+      const browserLang = navigator.language.split('-')[0] as Language;
+      if (['en', 'sv', 'es', 'fr', 'de', 'pt', 'ja', 'ru', 'zh'].includes(browserLang)) {
+        setLanguageState(browserLang);
+      }
+    }
+  }, []);
+
+  const setLanguage = (lang: Language) => {
+    setLanguageState(lang);
+    localStorage.setItem('rewd-language', lang);
+  };
+
+  const t = (key: string): string => {
+    return getTranslation(key, language);
+  };
+
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+// Translation data
+const translations: Record<Language, Record<string, string>> = {
+  en: {
+    // Navigation
+    'nav.home': 'Home',
+    'nav.portfolio': 'Portfolio',
+    'nav.videos': 'Videos',
+    'nav.presskit': 'Press Kit',
+    'nav.merch': 'Merch',
+    'nav.booking': 'Booking',
+    
+    // Hero Section
+    'hero.title': "Sweden's #1 Beatboxer",
+    'hero.subtitle': 'World-class beatboxing performances that captivate audiences worldwide',
+    'hero.cta': 'Book Performance',
+    
+    // About Section
+    'about.title': 'About REWD',
+    'about.subtitle': 'The Voice Behind the Beat',
+    'about.content': 'Vincent Söder Willhans, known as REWD, is Sweden\'s premier beatboxer and a rising star in the international beatboxing scene. With his unique style and incredible vocal range, REWD has captivated audiences across Europe and beyond.',
+    'about.achievements.title': 'Achievements',
+    'about.achievements.1': 'Swedish Beatbox Champion',
+    'about.achievements.2': 'European Championship Finalist',
+    'about.achievements.3': 'International Competition Winner',
+    
+    // Portfolio Section
+    'portfolio.title': 'Portfolio',
+    'portfolio.subtitle': 'A collection of his best performances and moments',
+    
+    // Reviews Section
+    'reviews.title': 'What People Say',
+    'reviews.subtitle': 'Reviews from audiences and event organizers',
+    'reviews.cta': 'Leave a Review',
+    'reviews.form.name': 'Your Name',
+    'reviews.form.rating': 'Rating',
+    'reviews.form.comment': 'Your Review',
+    'reviews.form.submit': 'Submit Review',
+    'reviews.form.success': 'Thank you for your review!',
+    
+    // Merch Section
+    'merch.title': 'Official Merchandise',
+    'merch.subtitle': 'Get notified when new merch drops',
+    'merch.email.placeholder': 'Enter your email',
+    'merch.email.submit': 'Notify Me',
+    'merch.email.success': 'Thanks! We\'ll notify you about new merchandise.',
+    
+    // Booking Section
+    'booking.title': 'Book REWD',
+    'booking.subtitle': 'Bring world-class beatboxing to your event',
+    'booking.form.name': 'Full Name',
+    'booking.form.email': 'Email Address',
+    'booking.form.phone': 'Phone Number',
+    'booking.form.eventType': 'Event Type',
+    'booking.form.eventDate': 'Event Date',
+    'booking.form.location': 'Event Location',
+    'booking.form.duration': 'Performance Duration (minutes)',
+    'booking.form.budget': 'Budget (SEK)',
+    'booking.form.description': 'Event Description',
+    'booking.form.submit': 'Send Booking Request',
+    'booking.form.success': 'Booking request sent! We\'ll get back to you soon.',
+    
+    // Event Types
+    'event.private': 'Private Event',
+    'event.corporate': 'Corporate Event',
+    'event.festival': 'Festival/Concert',
+    'event.competition': 'Competition/Battle',
+    'event.workshop': 'Workshop/Masterclass',
+    
+    // Press Kit
+    'presskit.title': 'Press Kit',
+    'presskit.subtitle': 'Media resources and information',
+    'presskit.bio.title': 'Biography',
+    'presskit.photos.title': 'Press Photos',
+    'presskit.contact.title': 'Media Contact',
+    
+    // Videos
+    'videos.title': 'Performance Videos',
+    'videos.subtitle': 'Watch REWD in action',
+    
+    // Footer
+    'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. All rights reserved.',
+    'footer.credit': 'Press photos require attribution when used.',
+    
+    // Common
+    'common.loading': 'Loading...',
+    'common.error': 'An error occurred',
+    'common.retry': 'Try Again',
+    'common.close': 'Close',
+    'common.next': 'Next',
+    'common.previous': 'Previous',
+  },
+  
+  sv: {
+    // Navigation
+    'nav.home': 'Hem',
+    'nav.portfolio': 'Portfolio',
+    'nav.videos': 'Videos',
+    'nav.presskit': 'Presskit',
+    'nav.merch': 'Merch',
+    'nav.booking': 'Bokning',
+    
+    // Hero Section
+    'hero.title': 'Sveriges #1 Beatboxer',
+    'hero.subtitle': 'Världsklass beatboxing-föreställningar som fascinerar publiken världen över',
+    'hero.cta': 'Boka Uppträdande',
+    
+    // About Section
+    'about.title': 'Om REWD',
+    'about.subtitle': 'Rösten Bakom Beaten',
+    'about.content': 'Vincent Söder Willhans, känd som REWD, är Sveriges främsta beatboxer och en stigande stjärna i den internationella beatboxing-scenen. Med sin unika stil och otroliga röstomfång har REWD fascinerat publiken över hela Europa och bortom.',
+    'about.achievements.title': 'Prestationer',
+    'about.achievements.1': 'Svensk Beatbox-mästare',
+    'about.achievements.2': 'Europamästerskaps-finalist',
+    'about.achievements.3': 'Internationell tävlingsvinnare',
+    
+    // Portfolio Section
+    'portfolio.title': 'Portfolio',
+    'portfolio.subtitle': 'En samling av hans bästa uppträdanden och ögonblick',
+    
+    // Reviews Section
+    'reviews.title': 'Vad Folk Säger',
+    'reviews.subtitle': 'Recensioner från publiken och eventarrangörer',
+    'reviews.cta': 'Lämna en Recension',
+    'reviews.form.name': 'Ditt Namn',
+    'reviews.form.rating': 'Betyg',
+    'reviews.form.comment': 'Din Recension',
+    'reviews.form.submit': 'Skicka Recension',
+    'reviews.form.success': 'Tack för din recension!',
+    
+    // Merch Section
+    'merch.title': 'Officiell Merchandise',
+    'merch.subtitle': 'Få notifiering när ny merch släpps',
+    'merch.email.placeholder': 'Ange din e-post',
+    'merch.email.submit': 'Meddela Mig',
+    'merch.email.success': 'Tack! Vi meddelar dig om ny merchandise.',
+    
+    // Booking Section
+    'booking.title': 'Boka REWD',
+    'booking.subtitle': 'Ta med världsklass beatboxing till ditt event',
+    'booking.form.name': 'Fullständigt Namn',
+    'booking.form.email': 'E-postadress',
+    'booking.form.phone': 'Telefonnummer',
+    'booking.form.eventType': 'Eventtyp',
+    'booking.form.eventDate': 'Eventdatum',
+    'booking.form.location': 'Eventplats',
+    'booking.form.duration': 'Uppträdandets Längd (minuter)',
+    'booking.form.budget': 'Budget (SEK)',
+    'booking.form.description': 'Eventbeskrivning',
+    'booking.form.submit': 'Skicka Bokningsförfrågan',
+    'booking.form.success': 'Bokningsförfrågan skickad! Vi återkommer snart.',
+    
+    // Event Types
+    'event.private': 'Privat Event',
+    'event.corporate': 'Företagsevent',
+    'event.festival': 'Festival/Konsert',
+    'event.competition': 'Tävling/Battle',
+    'event.workshop': 'Workshop/Masterclass',
+    
+    // Press Kit
+    'presskit.title': 'Presskit',
+    'presskit.subtitle': 'Medieresurser och information',
+    'presskit.bio.title': 'Biografi',
+    'presskit.photos.title': 'Pressfoton',
+    'presskit.contact.title': 'Mediekontakt',
+    
+    // Videos
+    'videos.title': 'Uppträdande-videos',
+    'videos.subtitle': 'Se REWD i aktion',
+    
+    // Footer
+    'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. Alla rättigheter förbehållna.',
+    'footer.credit': 'Pressfoton kräver attribution vid användning.',
+    
+    // Common
+    'common.loading': 'Laddar...',
+    'common.error': 'Ett fel uppstod',
+    'common.retry': 'Försök Igen',
+    'common.close': 'Stäng',
+    'common.next': 'Nästa',
+    'common.previous': 'Föregående',
+  },
+  
+  es: {
+    // Navigation
+    'nav.home': 'Inicio',
+    'nav.portfolio': 'Portfolio',
+    'nav.videos': 'Videos',
+    'nav.presskit': 'Kit de Prensa',
+    'nav.merch': 'Merch',
+    'nav.booking': 'Reservas',
+    
+    // Hero Section
+    'hero.title': 'El Beatboxer #1 de Suecia',
+    'hero.subtitle': 'Actuaciones de beatboxing de clase mundial que cautivan audiencias en todo el mundo',
+    'hero.cta': 'Reservar Actuación',
+    
+    // About Section
+    'about.title': 'Sobre REWD',
+    'about.subtitle': 'La Voz Detrás del Ritmo',
+    'about.content': 'Vincent Söder Willhans, conocido como REWD, es el principal beatboxer de Suecia y una estrella en ascenso en la escena internacional del beatboxing. Con su estilo único e increíble rango vocal, REWD ha cautivado audiencias por toda Europa y más allá.',
+    'about.achievements.title': 'Logros',
+    'about.achievements.1': 'Campeón Sueco de Beatbox',
+    'about.achievements.2': 'Finalista del Campeonato Europeo',
+    'about.achievements.3': 'Ganador de Competencia Internacional',
+    
+    // Portfolio Section
+    'portfolio.title': 'Portfolio',
+    'portfolio.subtitle': 'Una colección de sus mejores actuaciones y momentos',
+    
+    // Reviews Section
+    'reviews.title': 'Lo Que Dice la Gente',
+    'reviews.subtitle': 'Reseñas de audiencias y organizadores de eventos',
+    'reviews.cta': 'Dejar una Reseña',
+    'reviews.form.name': 'Tu Nombre',
+    'reviews.form.rating': 'Calificación',
+    'reviews.form.comment': 'Tu Reseña',
+    'reviews.form.submit': 'Enviar Reseña',
+    'reviews.form.success': '¡Gracias por tu reseña!',
+    
+    // Merch Section
+    'merch.title': 'Merchandising Oficial',
+    'merch.subtitle': 'Recibe notificaciones cuando llegue nuevo merch',
+    'merch.email.placeholder': 'Ingresa tu email',
+    'merch.email.submit': 'Notificarme',
+    'merch.email.success': '¡Gracias! Te notificaremos sobre nueva mercancía.',
+    
+    // Booking Section
+    'booking.title': 'Reservar REWD',
+    'booking.subtitle': 'Trae beatboxing de clase mundial a tu evento',
+    'booking.form.name': 'Nombre Completo',
+    'booking.form.email': 'Dirección de Email',
+    'booking.form.phone': 'Número de Teléfono',
+    'booking.form.eventType': 'Tipo de Evento',
+    'booking.form.eventDate': 'Fecha del Evento',
+    'booking.form.location': 'Ubicación del Evento',
+    'booking.form.duration': 'Duración de la Actuación (minutos)',
+    'booking.form.budget': 'Presupuesto (SEK)',
+    'booking.form.description': 'Descripción del Evento',
+    'booking.form.submit': 'Enviar Solicitud de Reserva',
+    'booking.form.success': '¡Solicitud de reserva enviada! Te contactaremos pronto.',
+    
+    // Event Types
+    'event.private': 'Evento Privado',
+    'event.corporate': 'Evento Corporativo',
+    'event.festival': 'Festival/Concierto',
+    'event.competition': 'Competencia/Battle',
+    'event.workshop': 'Taller/Masterclass',
+    
+    // Press Kit
+    'presskit.title': 'Kit de Prensa',
+    'presskit.subtitle': 'Recursos mediáticos e información',
+    'presskit.bio.title': 'Biografía',
+    'presskit.photos.title': 'Fotos de Prensa',
+    'presskit.contact.title': 'Contacto de Medios',
+    
+    // Videos
+    'videos.title': 'Videos de Actuaciones',
+    'videos.subtitle': 'Mira a REWD en acción',
+    
+    // Footer
+    'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. Todos los derechos reservados.',
+    'footer.credit': 'Las fotos de prensa requieren atribución al ser utilizadas.',
+    
+    // Common
+    'common.loading': 'Cargando...',
+    'common.error': 'Ocurrió un error',
+    'common.retry': 'Intentar de Nuevo',
+    'common.close': 'Cerrar',
+    'common.next': 'Siguiente',
+    'common.previous': 'Anterior',
+  },
+  
+  fr: {
+    // Navigation
+    'nav.home': 'Accueil',
+    'nav.portfolio': 'Portfolio',
+    'nav.videos': 'Vidéos',
+    'nav.presskit': 'Dossier de Presse',
+    'nav.merch': 'Merch',
+    'nav.booking': 'Réservation',
+    
+    // Hero Section
+    'hero.title': 'Le Beatboxer #1 de Suède',
+    'hero.subtitle': 'Performances de beatboxing de classe mondiale qui captivent les audiences du monde entier',
+    'hero.cta': 'Réserver Performance',
+    
+    // About Section
+    'about.title': 'À Propos de REWD',
+    'about.subtitle': 'La Voix Derrière le Beat',
+    'about.content': 'Vincent Söder Willhans, connu sous le nom de REWD, est le premier beatboxer de Suède et une étoile montante de la scène internationale du beatboxing. Avec son style unique et son incroyable gamme vocale, REWD a captivé les audiences à travers l\'Europe et au-delà.',
+    'about.achievements.title': 'Réalisations',
+    'about.achievements.1': 'Champion Suédois de Beatbox',
+    'about.achievements.2': 'Finaliste du Championnat Européen',
+    'about.achievements.3': 'Gagnant de Compétition Internationale',
+    
+    // Portfolio Section
+    'portfolio.title': 'Portfolio',
+    'portfolio.subtitle': 'Une collection de ses meilleures performances et moments',
+    
+    // Reviews Section
+    'reviews.title': 'Ce Que Disent les Gens',
+    'reviews.subtitle': 'Avis des audiences et organisateurs d\'événements',
+    'reviews.cta': 'Laisser un Avis',
+    'reviews.form.name': 'Votre Nom',
+    'reviews.form.rating': 'Note',
+    'reviews.form.comment': 'Votre Avis',
+    'reviews.form.submit': 'Soumettre l\'Avis',
+    'reviews.form.success': 'Merci pour votre avis!',
+    
+    // Merch Section
+    'merch.title': 'Marchandise Officielle',
+    'merch.subtitle': 'Soyez notifié quand nouveau merch arrive',
+    'merch.email.placeholder': 'Entrez votre email',
+    'merch.email.submit': 'Me Notifier',
+    'merch.email.success': 'Merci! Nous vous notifierons de la nouvelle marchandise.',
+    
+    // Booking Section
+    'booking.title': 'Réserver REWD',
+    'booking.subtitle': 'Amenez du beatboxing de classe mondiale à votre événement',
+    'booking.form.name': 'Nom Complet',
+    'booking.form.email': 'Adresse Email',
+    'booking.form.phone': 'Numéro de Téléphone',
+    'booking.form.eventType': 'Type d\'Événement',
+    'booking.form.eventDate': 'Date de l\'Événement',
+    'booking.form.location': 'Lieu de l\'Événement',
+    'booking.form.duration': 'Durée de Performance (minutes)',
+    'booking.form.budget': 'Budget (SEK)',
+    'booking.form.description': 'Description de l\'Événement',
+    'booking.form.submit': 'Envoyer Demande de Réservation',
+    'booking.form.success': 'Demande de réservation envoyée! Nous vous recontacterons bientôt.',
+    
+    // Event Types
+    'event.private': 'Événement Privé',
+    'event.corporate': 'Événement Corporate',
+    'event.festival': 'Festival/Concert',
+    'event.competition': 'Compétition/Battle',
+    'event.workshop': 'Atelier/Masterclass',
+    
+    // Press Kit
+    'presskit.title': 'Dossier de Presse',
+    'presskit.subtitle': 'Ressources médiatiques et informations',
+    'presskit.bio.title': 'Biographie',
+    'presskit.photos.title': 'Photos de Presse',
+    'presskit.contact.title': 'Contact Média',
+    
+    // Videos
+    'videos.title': 'Vidéos de Performance',
+    'videos.subtitle': 'Regardez REWD en action',
+    
+    // Footer
+    'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. Tous droits réservés.',
+    'footer.credit': 'Les photos de presse nécessitent une attribution lors de l\'utilisation.',
+    
+    // Common
+    'common.loading': 'Chargement...',
+    'common.error': 'Une erreur s\'est produite',
+    'common.retry': 'Réessayer',
+    'common.close': 'Fermer',
+    'common.next': 'Suivant',
+    'common.previous': 'Précédent',
+  },
+  
+  de: {
+    // Navigation
+    'nav.home': 'Startseite',
+    'nav.portfolio': 'Portfolio',
+    'nav.videos': 'Videos',
+    'nav.presskit': 'Pressekit',
+    'nav.merch': 'Merch',
+    'nav.booking': 'Buchung',
+    
+    // Hero Section
+    'hero.title': 'Schwedens #1 Beatboxer',
+    'hero.subtitle': 'Weltklasse-Beatboxing-Auftritte, die Publikum weltweit fesseln',
+    'hero.cta': 'Auftritt Buchen',
+    
+    // About Section
+    'about.title': 'Über REWD',
+    'about.subtitle': 'Die Stimme Hinter dem Beat',
+    'about.content': 'Vincent Söder Willhans, bekannt als REWD, ist Schwedens führender Beatboxer und ein aufsteigender Stern in der internationalen Beatboxing-Szene. Mit seinem einzigartigen Stil und unglaublichen Stimmumfang hat REWD Publikum in ganz Europa und darüber hinaus fasziniert.',
+    'about.achievements.title': 'Erfolge',
+    'about.achievements.1': 'Schwedischer Beatbox-Champion',
+    'about.achievements.2': 'Europameisterschafts-Finalist',
+    'about.achievements.3': 'Internationaler Wettbewerbs-Gewinner',
+    
+    // Portfolio Section
+    'portfolio.title': 'Portfolio',
+    'portfolio.subtitle': 'Eine Sammlung seiner besten Auftritte und Momente',
+    
+    // Reviews Section
+    'reviews.title': 'Was Leute Sagen',
+    'reviews.subtitle': 'Bewertungen von Publikum und Veranstaltern',
+    'reviews.cta': 'Bewertung Hinterlassen',
+    'reviews.form.name': 'Ihr Name',
+    'reviews.form.rating': 'Bewertung',
+    'reviews.form.comment': 'Ihre Bewertung',
+    'reviews.form.submit': 'Bewertung Absenden',
+    'reviews.form.success': 'Vielen Dank für Ihre Bewertung!',
+    
+    // Merch Section
+    'merch.title': 'Offizieller Merchandise',
+    'merch.subtitle': 'Benachrichtigung erhalten wenn neue Merch verfügbar ist',
+    'merch.email.placeholder': 'E-Mail eingeben',
+    'merch.email.submit': 'Benachrichtigen',
+    'merch.email.success': 'Danke! Wir benachrichtigen Sie über neue Merchandise.',
+    
+    // Booking Section
+    'booking.title': 'REWD Buchen',
+    'booking.subtitle': 'Bringen Sie Weltklasse-Beatboxing zu Ihrer Veranstaltung',
+    'booking.form.name': 'Vollständiger Name',
+    'booking.form.email': 'E-Mail-Adresse',
+    'booking.form.phone': 'Telefonnummer',
+    'booking.form.eventType': 'Veranstaltungstyp',
+    'booking.form.eventDate': 'Veranstaltungsdatum',
+    'booking.form.location': 'Veranstaltungsort',
+    'booking.form.duration': 'Auftritts-Dauer (Minuten)',
+    'booking.form.budget': 'Budget (SEK)',
+    'booking.form.description': 'Veranstaltungsbeschreibung',
+    'booking.form.submit': 'Buchungsanfrage Senden',
+    'booking.form.success': 'Buchungsanfrage gesendet! Wir melden uns bald.',
+    
+    // Event Types
+    'event.private': 'Private Veranstaltung',
+    'event.corporate': 'Firmenveranstaltung',
+    'event.festival': 'Festival/Konzert',
+    'event.competition': 'Wettbewerb/Battle',
+    'event.workshop': 'Workshop/Masterclass',
+    
+    // Press Kit
+    'presskit.title': 'Pressekit',
+    'presskit.subtitle': 'Medienressourcen und Informationen',
+    'presskit.bio.title': 'Biografie',
+    'presskit.photos.title': 'Pressefotos',
+    'presskit.contact.title': 'Medienkontakt',
+    
+    // Videos
+    'videos.title': 'Auftritts-Videos',
+    'videos.subtitle': 'Sehen Sie REWD in Aktion',
+    
+    // Footer
+    'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. Alle Rechte vorbehalten.',
+    'footer.credit': 'Pressefotos erfordern Namensnennung bei Verwendung.',
+    
+    // Common
+    'common.loading': 'Lädt...',
+    'common.error': 'Ein Fehler ist aufgetreten',
+    'common.retry': 'Erneut Versuchen',
+    'common.close': 'Schließen',
+    'common.next': 'Weiter',
+    'common.previous': 'Zurück',
+  },
+  
+  pt: {
+    // Navigation
+    'nav.home': 'Início',
+    'nav.portfolio': 'Portfolio',
+    'nav.videos': 'Vídeos',
+    'nav.presskit': 'Kit de Imprensa',
+    'nav.merch': 'Merch',
+    'nav.booking': 'Reservas',
+    
+    // Hero Section
+    'hero.title': 'O Beatboxer #1 da Suécia',
+    'hero.subtitle': 'Performances de beatboxing de classe mundial que cativam audiências ao redor do mundo',
+    'hero.cta': 'Reservar Performance',
+    
+    // About Section
+    'about.title': 'Sobre REWD',
+    'about.subtitle': 'A Voz Por Trás da Batida',
+    'about.content': 'Vincent Söder Willhans, conhecido como REWD, é o principal beatboxer da Suécia e uma estrela em ascensão na cena internacional do beatboxing. Com seu estilo único e incrível alcance vocal, REWD cativou audiências por toda a Europa e além.',
+    'about.achievements.title': 'Conquistas',
+    'about.achievements.1': 'Campeão Sueco de Beatbox',
+    'about.achievements.2': 'Finalista do Campeonato Europeu',
+    'about.achievements.3': 'Vencedor de Competição Internacional',
+    
+    // Portfolio Section
+    'portfolio.title': 'Portfolio',
+    'portfolio.subtitle': 'Uma coleção de suas melhores performances e momentos',
+    
+    // Reviews Section
+    'reviews.title': 'O Que as Pessoas Dizem',
+    'reviews.subtitle': 'Avaliações de audiências e organizadores de eventos',
+    'reviews.cta': 'Deixar uma Avaliação',
+    'reviews.form.name': 'Seu Nome',
+    'reviews.form.rating': 'Avaliação',
+    'reviews.form.comment': 'Sua Avaliação',
+    'reviews.form.submit': 'Enviar Avaliação',
+    'reviews.form.success': 'Obrigado pela sua avaliação!',
+    
+    // Merch Section
+    'merch.title': 'Merchandise Oficial',
+    'merch.subtitle': 'Seja notificado quando novos produtos chegarem',
+    'merch.email.placeholder': 'Digite seu email',
+    'merch.email.submit': 'Me Notificar',
+    'merch.email.success': 'Obrigado! Notificaremos você sobre nova mercadoria.',
+    
+    // Booking Section
+    'booking.title': 'Reservar REWD',
+    'booking.subtitle': 'Traga beatboxing de classe mundial para seu evento',
+    'booking.form.name': 'Nome Completo',
+    'booking.form.email': 'Endereço de Email',
+    'booking.form.phone': 'Número de Telefone',
+    'booking.form.eventType': 'Tipo de Evento',
+    'booking.form.eventDate': 'Data do Evento',
+    'booking.form.location': 'Local do Evento',
+    'booking.form.duration': 'Duração da Performance (minutos)',
+    'booking.form.budget': 'Orçamento (SEK)',
+    'booking.form.description': 'Descrição do Evento',
+    'booking.form.submit': 'Enviar Solicitação de Reserva',
+    'booking.form.success': 'Solicitação de reserva enviada! Entraremos em contato em breve.',
+    
+    // Event Types
+    'event.private': 'Evento Privado',
+    'event.corporate': 'Evento Corporativo',
+    'event.festival': 'Festival/Concerto',
+    'event.competition': 'Competição/Battle',
+    'event.workshop': 'Workshop/Masterclass',
+    
+    // Press Kit
+    'presskit.title': 'Kit de Imprensa',
+    'presskit.subtitle': 'Recursos de mídia e informações',
+    'presskit.bio.title': 'Biografia',
+    'presskit.photos.title': 'Fotos de Imprensa',
+    'presskit.contact.title': 'Contato de Mídia',
+    
+    // Videos
+    'videos.title': 'Vídeos de Performance',
+    'videos.subtitle': 'Veja REWD em ação',
+    
+    // Footer
+    'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. Todos os direitos reservados.',
+    'footer.credit': 'Fotos de imprensa requerem atribuição quando utilizadas.',
+    
+    // Common
+    'common.loading': 'Carregando...',
+    'common.error': 'Ocorreu um erro',
+    'common.retry': 'Tentar Novamente',
+    'common.close': 'Fechar',
+    'common.next': 'Próximo',
+    'common.previous': 'Anterior',
+  },
+  
+  ja: {
+    // Navigation
+    'nav.home': 'ホーム',
+    'nav.portfolio': 'ポートフォリオ',
+    'nav.videos': '動画',
+    'nav.presskit': 'プレスキット',
+    'nav.merch': 'グッズ',
+    'nav.booking': '予約',
+    
+    // Hero Section
+    'hero.title': 'スウェーデン#1ビートボクサー',
+    'hero.subtitle': '世界中の観客を魅了する世界クラスのビートボクシングパフォーマンス',
+    'hero.cta': 'パフォーマンス予約',
+    
+    // About Section
+    'about.title': 'REWDについて',
+    'about.subtitle': 'ビートの背後にある声',
+    'about.content': 'REWDとして知られるVincent Söder Willhansは、スウェーデンの主要なビートボクサーであり、国際的なビートボクシングシーンで注目されるライジングスターです。彼のユニークなスタイルと驚異的な音域で、REWDはヨーロッパ全土そしてその先の観客を魅了しています。',
+    'about.achievements.title': '実績',
+    'about.achievements.1': 'スウェーデンビートボクシングチャンピオン',
+    'about.achievements.2': 'ヨーロッパ選手権ファイナリスト',
+    'about.achievements.3': '国際大会優勝者',
+    
+    // Portfolio Section
+    'portfolio.title': 'ポートフォリオ',
+    'portfolio.subtitle': '彼の最高のパフォーマンスと瞬間のコレクション',
+    
+    // Reviews Section
+    'reviews.title': '人々の声',
+    'reviews.subtitle': '観客とイベント主催者からのレビュー',
+    'reviews.cta': 'レビューを残す',
+    'reviews.form.name': 'お名前',
+    'reviews.form.rating': '評価',
+    'reviews.form.comment': 'あなたのレビュー',
+    'reviews.form.submit': 'レビューを送信',
+    'reviews.form.success': 'レビューありがとうございます！',
+    
+    // Merch Section
+    'merch.title': '公式グッズ',
+    'merch.subtitle': '新しいグッズの発売を通知する',
+    'merch.email.placeholder': 'メールアドレスを入力',
+    'merch.email.submit': '通知を受け取る',
+    'merch.email.success': 'ありがとうございます！新しいグッズについてお知らせします。',
+    
+    // Booking Section
+    'booking.title': 'REWDを予約',
+    'booking.subtitle': 'あなたのイベントに世界クラスのビートボクシングを',
+    'booking.form.name': 'フルネーム',
+    'booking.form.email': 'メールアドレス',
+    'booking.form.phone': '電話番号',
+    'booking.form.eventType': 'イベントタイプ',
+    'booking.form.eventDate': 'イベント日',
+    'booking.form.location': 'イベント場所',
+    'booking.form.duration': 'パフォーマンス時間（分）',
+    'booking.form.budget': '予算（SEK）',
+    'booking.form.description': 'イベント説明',
+    'booking.form.submit': '予約リクエストを送信',
+    'booking.form.success': '予約リクエストを送信しました！すぐにご連絡いたします。',
+    
+    // Event Types
+    'event.private': 'プライベートイベント',
+    'event.corporate': '企業イベント',
+    'event.festival': 'フェスティバル/コンサート',
+    'event.competition': 'コンペティション/バトル',
+    'event.workshop': 'ワークショップ/マスタークラス',
+    
+    // Press Kit
+    'presskit.title': 'プレスキット',
+    'presskit.subtitle': 'メディアリソースと情報',
+    'presskit.bio.title': '経歴',
+    'presskit.photos.title': 'プレス写真',
+    'presskit.contact.title': 'メディア連絡先',
+    
+    // Videos
+    'videos.title': 'パフォーマンス動画',
+    'videos.subtitle': 'REWDの活動を見る',
+    
+    // Footer
+    'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. 全著作権所有。',
+    'footer.credit': 'プレス写真の使用時には帰属表示が必要です。',
+    
+    // Common
+    'common.loading': '読み込み中...',
+    'common.error': 'エラーが発生しました',
+    'common.retry': '再試行',
+    'common.close': '閉じる',
+    'common.next': '次へ',
+    'common.previous': '前へ',
+  },
+  
+  ru: {
+    // Navigation
+    'nav.home': 'Главная',
+    'nav.portfolio': 'Портфолио',
+    'nav.videos': 'Видео',
+    'nav.presskit': 'Пресс-кит',
+    'nav.merch': 'Мерч',
+    'nav.booking': 'Бронирование',
+    
+    // Hero Section
+    'hero.title': 'Битбоксер #1 Швеции',
+    'hero.subtitle': 'Битбоксинг-выступления мирового класса, которые завораживают аудиторию по всему миру',
+    'hero.cta': 'Забронировать Выступление',
+    
+    // About Section
+    'about.title': 'О REWD',
+    'about.subtitle': 'Голос За Битом',
+    'about.content': 'Винсент Седер Виллханс, известный как REWD, является ведущим битбоксером Швеции и восходящей звездой международной битбоксинг-сцены. Со своим уникальным стилем и невероятным диапазоном голоса, REWD завораживает аудиторию по всей Европе и за её пределами.',
+    'about.achievements.title': 'Достижения',
+    'about.achievements.1': 'Чемпион Швеции по Битбоксингу',
+    'about.achievements.2': 'Финалист Чемпионата Европы',
+    'about.achievements.3': 'Победитель Международного Конкурса',
+    
+    // Portfolio Section
+    'portfolio.title': 'Портфолио',
+    'portfolio.subtitle': 'Коллекция его лучших выступлений и моментов',
+    
+    // Reviews Section
+    'reviews.title': 'Что Говорят Люди',
+    'reviews.subtitle': 'Отзывы от аудитории и организаторов мероприятий',
+    'reviews.cta': 'Оставить Отзыв',
+    'reviews.form.name': 'Ваше Имя',
+    'reviews.form.rating': 'Оценка',
+    'reviews.form.comment': 'Ваш Отзыв',
+    'reviews.form.submit': 'Отправить Отзыв',
+    'reviews.form.success': 'Спасибо за ваш отзыв!',
+    
+    // Merch Section
+    'merch.title': 'Официальный Мерчандайз',
+    'merch.subtitle': 'Получайте уведомления о новом мерче',
+    'merch.email.placeholder': 'Введите ваш email',
+    'merch.email.submit': 'Уведомить Меня',
+    'merch.email.success': 'Спасибо! Мы уведомим вас о новом мерчандайзе.',
+    
+    // Booking Section
+    'booking.title': 'Забронировать REWD',
+    'booking.subtitle': 'Привезите битбоксинг мирового класса на ваше мероприятие',
+    'booking.form.name': 'Полное Имя',
+    'booking.form.email': 'Адрес Электронной Почты',
+    'booking.form.phone': 'Номер Телефона',
+    'booking.form.eventType': 'Тип Мероприятия',
+    'booking.form.eventDate': 'Дата Мероприятия',
+    'booking.form.location': 'Место Мероприятия',
+    'booking.form.duration': 'Продолжительность Выступления (минуты)',
+    'booking.form.budget': 'Бюджет (SEK)',
+    'booking.form.description': 'Описание Мероприятия',
+    'booking.form.submit': 'Отправить Запрос на Бронирование',
+    'booking.form.success': 'Запрос на бронирование отправлен! Мы свяжемся с вами в ближайшее время.',
+    
+    // Event Types
+    'event.private': 'Частное Мероприятие',
+    'event.corporate': 'Корпоративное Мероприятие',
+    'event.festival': 'Фестиваль/Концерт',
+    'event.competition': 'Соревнование/Батл',
+    'event.workshop': 'Мастер-класс',
+    
+    // Press Kit
+    'presskit.title': 'Пресс-кит',
+    'presskit.subtitle': 'Медиа-ресурсы и информация',
+    'presskit.bio.title': 'Биография',
+    'presskit.photos.title': 'Пресс-фото',
+    'presskit.contact.title': 'Медиа-контакт',
+    
+    // Videos
+    'videos.title': 'Видео Выступлений',
+    'videos.subtitle': 'Смотрите REWD в действии',
+    
+    // Footer
+    'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. Все права защищены.',
+    'footer.credit': 'Пресс-фото требуют указания авторства при использовании.',
+    
+    // Common
+    'common.loading': 'Загрузка...',
+    'common.error': 'Произошла ошибка',
+    'common.retry': 'Попробовать Снова',
+    'common.close': 'Закрыть',
+    'common.next': 'Далее',
+    'common.previous': 'Назад',
+  },
+  
+  zh: {
+    // Navigation
+    'nav.home': '首页',
+    'nav.portfolio': '作品集',
+    'nav.videos': '视频',
+    'nav.presskit': '媒体资料',
+    'nav.merch': '商品',
+    'nav.booking': '预订',
+    
+    // Hero Section
+    'hero.title': '瑞典#1口技表演者',
+    'hero.subtitle': '世界级口技表演，征服全球观众',
+    'hero.cta': '预订表演',
+    
+    // About Section
+    'about.title': '关于REWD',
+    'about.subtitle': '节拍背后的声音',
+    'about.content': 'Vincent Söder Willhans，艺名REWD，是瑞典顶尖的口技表演者，也是国际口技界的新星。凭借其独特的风格和令人难以置信的音域，REWD征服了整个欧洲乃至全世界的观众。',
+    'about.achievements.title': '成就',
+    'about.achievements.1': '瑞典口技冠军',
+    'about.achievements.2': '欧洲锦标赛决赛选手',
+    'about.achievements.3': '国际比赛获胜者',
+    
+    // Portfolio Section
+    'portfolio.title': '作品集',
+    'portfolio.subtitle': '他最佳表演和精彩瞬间的集合',
+    
+    // Reviews Section
+    'reviews.title': '大家怎么说',
+    'reviews.subtitle': '来自观众和活动组织者的评价',
+    'reviews.cta': '留下评价',
+    'reviews.form.name': '您的姓名',
+    'reviews.form.rating': '评分',
+    'reviews.form.comment': '您的评价',
+    'reviews.form.submit': '提交评价',
+    'reviews.form.success': '感谢您的评价！',
+    
+    // Merch Section
+    'merch.title': '官方商品',
+    'merch.subtitle': '新商品上架时获得通知',
+    'merch.email.placeholder': '输入您的邮箱',
+    'merch.email.submit': '通知我',
+    'merch.email.success': '谢谢！我们会通知您有关新商品的信息。',
+    
+    // Booking Section
+    'booking.title': '预订REWD',
+    'booking.subtitle': '为您的活动带来世界级口技表演',
+    'booking.form.name': '全名',
+    'booking.form.email': '邮箱地址',
+    'booking.form.phone': '电话号码',
+    'booking.form.eventType': '活动类型',
+    'booking.form.eventDate': '活动日期',
+    'booking.form.location': '活动地点',
+    'booking.form.duration': '表演时长（分钟）',
+    'booking.form.budget': '预算（SEK）',
+    'booking.form.description': '活动描述',
+    'booking.form.submit': '发送预订请求',
+    'booking.form.success': '预订请求已发送！我们会尽快与您联系。',
+    
+    // Event Types
+    'event.private': '私人活动',
+    'event.corporate': '企业活动',
+    'event.festival': '音乐节/演唱会',
+    'event.competition': '比赛/对战',
+    'event.workshop': '工作坊/大师班',
+    
+    // Press Kit
+    'presskit.title': '媒体资料',
+    'presskit.subtitle': '媒体资源和信息',
+    'presskit.bio.title': '传记',
+    'presskit.photos.title': '媒体照片',
+    'presskit.contact.title': '媒体联系',
+    
+    // Videos
+    'videos.title': '表演视频',
+    'videos.subtitle': '观看REWD的精彩表演',
+    
+    // Footer
+    'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. 版权所有。',
+    'footer.credit': '使用媒体照片时需要注明出处。',
+    
+    // Common
+    'common.loading': '加载中...',
+    'common.error': '发生错误',
+    'common.retry': '重试',
+    'common.close': '关闭',
+    'common.next': '下一个',
+    'common.previous': '上一个',
+  },
+};
+
+function getTranslation(key: string, language: Language): string {
+  return translations[language]?.[key] || translations.en[key] || key;
+}
