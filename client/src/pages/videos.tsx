@@ -63,7 +63,20 @@ export default function VideosPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-rewd-black relative overflow-hidden">
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-10 left-10 w-32 h-32 bg-rewd-red rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute top-1/4 right-20 w-48 h-48 bg-red-600 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute bottom-20 left-1/4 w-40 h-40 bg-rewd-red rounded-full blur-3xl animate-pulse delay-2000"></div>
+        <div className="absolute bottom-1/3 right-10 w-36 h-36 bg-red-700 rounded-full blur-3xl animate-pulse delay-3000"></div>
+      </div>
+      
+      {/* Geometric Pattern Overlay */}
+      <div className="absolute inset-0 opacity-5" style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ff0000' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+      }}></div>
+      
       <SEOHead 
         title={t({ en: 'Music Videos - REWD Beatboxing Performances', sv: 'Musikvideor - REWD Beatbox-föreställningar' })}
         description={t({ 
@@ -73,41 +86,92 @@ export default function VideosPage() {
       />
       <Navigation />
       
-      <main className="pt-20">
+      <main className="pt-20 relative z-10">
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-rewd-black to-gray-900 text-white py-20">
-          <div className="container mx-auto px-4 text-center">
-            <h1 className="text-5xl font-bold mb-6">
-              {t({ en: 'Music Videos', sv: 'Musikvideor' })}
-            </h1>
-            <p className="text-xl max-w-3xl mx-auto">
+        <section className="relative py-32 overflow-hidden">
+          {/* Hero Background with Movement */}
+          <div className="absolute inset-0 bg-gradient-to-r from-rewd-black/90 via-gray-900/80 to-black/90"></div>
+          <div className="absolute inset-0">
+            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-rewd-red/20 via-transparent to-red-900/20 animate-pulse"></div>
+          </div>
+          
+          <div className="container mx-auto px-4 text-center relative z-10">
+            {/* Main Title with Epic Styling */}
+            <div className="mb-8">
+              <h1 className="text-8xl md:text-9xl font-black mb-4 relative">
+                <span className="bg-gradient-to-r from-red-500 via-rewd-red to-red-700 bg-clip-text text-transparent drop-shadow-2xl">
+                  {t({ en: 'MUSIC', sv: 'MUSIK' })}
+                </span>
+              </h1>
+              <h1 className="text-6xl md:text-7xl font-black relative -mt-4">
+                <span className="text-white drop-shadow-2xl">
+                  {t({ en: 'VIDEOS', sv: 'VIDEOR' })}
+                </span>
+              </h1>
+              
+              {/* Accent Lines */}
+              <div className="flex justify-center items-center gap-4 mt-8">
+                <div className="w-16 h-1 bg-gradient-to-r from-transparent to-rewd-red"></div>
+                <div className="w-4 h-4 bg-rewd-red rotate-45"></div>
+                <div className="w-32 h-1 bg-gradient-to-r from-rewd-red to-red-700"></div>
+                <div className="w-4 h-4 bg-red-700 rotate-45"></div>
+                <div className="w-16 h-1 bg-gradient-to-r from-red-700 to-transparent"></div>
+              </div>
+            </div>
+            
+            <p className="text-2xl max-w-4xl mx-auto text-gray-300 font-light leading-relaxed">
               {t({ 
                 en: 'Watch REWD\'s most powerful beatbox performances and competitions.',
                 sv: 'Titta på REWDs mest kraftfulla beatbox-framträdanden och tävlingar.'
               })}
             </p>
+            
+            {/* Stats or Call to Action */}
+            <div className="flex justify-center gap-8 mt-12">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-rewd-red">{allVideos.length}</div>
+                <div className="text-gray-400 text-sm uppercase tracking-wider">
+                  {t({ en: 'Videos', sv: 'Videor' })}
+                </div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-rewd-red">2024</div>
+                <div className="text-gray-400 text-sm uppercase tracking-wider">
+                  {t({ en: 'Champion', sv: 'Mästare' })}
+                </div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-rewd-red">50+</div>
+                <div className="text-gray-400 text-sm uppercase tracking-wider">
+                  {t({ en: 'Shows', sv: 'Shower' })}
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Controls */}
-        <section className="py-8 bg-gray-50 border-b">
-          <div className="container mx-auto px-4">
-            <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <Filter className="w-5 h-5 text-gray-600" />
-                  <span className="font-medium text-gray-700">
-                    {t({ en: 'Category:', sv: 'Kategori:' })}
+        <section className="py-12 relative">
+          <div className="absolute inset-0 bg-gradient-to-r from-gray-900/80 to-black/60 backdrop-blur-sm"></div>
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="flex flex-col md:flex-row gap-6 items-center justify-between bg-black/40 backdrop-blur-lg rounded-2xl p-6 border border-rewd-red/20">
+              <div className="flex items-center gap-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-gradient-to-r from-rewd-red to-red-700 rounded-full flex items-center justify-center">
+                    <Filter className="w-5 h-5 text-white" />
+                  </div>
+                  <span className="font-bold text-white text-lg">
+                    {t({ en: 'Filter:', sv: 'Filtrera:' })}
                   </span>
                 </div>
                 
                 <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                  <SelectTrigger className="w-[200px]" data-testid="select-category">
+                  <SelectTrigger className="w-[220px] bg-gray-800/50 border-rewd-red/30 text-white backdrop-blur-sm" data-testid="select-category">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="bg-gray-900 border-rewd-red/30">
                     {categories.map((category) => (
-                      <SelectItem key={category.value} value={category.value}>
+                      <SelectItem key={category.value} value={category.value} className="text-white hover:bg-rewd-red/20">
                         {t(category.label)}
                       </SelectItem>
                     ))}
@@ -115,26 +179,30 @@ export default function VideosPage() {
                 </Select>
               </div>
               
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-600">
-                  {t({ en: 'View:', sv: 'Vy:' })}
+              <div className="flex items-center gap-4">
+                <span className="text-gray-300 font-medium">
+                  {t({ en: 'View Mode:', sv: 'Visningsläge:' })}
                 </span>
-                <Button
-                  variant={viewMode === 'grid' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setViewMode('grid')}
-                  data-testid="button-grid-view"
-                >
-                  <Grid className="w-4 h-4" />
-                </Button>
-                <Button
-                  variant={viewMode === 'list' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setViewMode('list')}
-                  data-testid="button-list-view"
-                >
-                  <List className="w-4 h-4" />
-                </Button>
+                <div className="flex bg-gray-800/50 rounded-lg p-1">
+                  <Button
+                    variant={viewMode === 'grid' ? 'default' : 'ghost'}
+                    size="sm"
+                    onClick={() => setViewMode('grid')}
+                    className={`${viewMode === 'grid' ? 'bg-rewd-red hover:bg-red-700' : 'text-gray-300 hover:text-white hover:bg-gray-700/50'}`}
+                    data-testid="button-grid-view"
+                  >
+                    <Grid className="w-4 h-4" />
+                  </Button>
+                  <Button
+                    variant={viewMode === 'list' ? 'default' : 'ghost'}
+                    size="sm"
+                    onClick={() => setViewMode('list')}
+                    className={`${viewMode === 'list' ? 'bg-rewd-red hover:bg-red-700' : 'text-gray-300 hover:text-white hover:bg-gray-700/50'}`}
+                    data-testid="button-list-view"
+                  >
+                    <List className="w-4 h-4" />
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
@@ -142,14 +210,32 @@ export default function VideosPage() {
 
 
         {/* Video Gallery */}
-        <section className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-100">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <div className="inline-block">
-                <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-rewd-red to-rewd-black bg-clip-text text-transparent">
-                  {t({ en: 'Videos', sv: 'Videor' })}
-                </h2>
-                <div className="w-24 h-1 bg-gradient-to-r from-rewd-red to-rewd-black mx-auto rounded-full"></div>
+        <section className="py-24 relative">
+          {/* Section Background */}
+          <div className="absolute inset-0 bg-gradient-to-br from-gray-900/90 via-black/80 to-rewd-black/90"></div>
+          
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="text-center mb-20">
+              <div className="inline-block relative">
+                {/* Glowing Background Effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-rewd-red/20 to-red-700/20 blur-3xl scale-150"></div>
+                
+                <div className="relative">
+                  <h2 className="text-6xl font-black mb-6 relative">
+                    <span className="bg-gradient-to-r from-white via-gray-200 to-gray-300 bg-clip-text text-transparent drop-shadow-2xl">
+                      {t({ en: 'THE COLLECTION', sv: 'SAMLINGEN' })}
+                    </span>
+                  </h2>
+                  
+                  {/* Stylized Underline */}
+                  <div className="flex justify-center items-center gap-2">
+                    <div className="w-12 h-0.5 bg-gradient-to-r from-transparent to-rewd-red"></div>
+                    <div className="w-3 h-3 bg-rewd-red rotate-45"></div>
+                    <div className="w-24 h-0.5 bg-gradient-to-r from-rewd-red to-red-700"></div>
+                    <div className="w-3 h-3 bg-red-700 rotate-45"></div>
+                    <div className="w-12 h-0.5 bg-gradient-to-r from-red-700 to-transparent"></div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -275,7 +361,9 @@ export default function VideosPage() {
       </Dialog>
 
       <BackToTop />
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }
