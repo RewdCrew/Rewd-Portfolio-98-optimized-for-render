@@ -7,6 +7,7 @@ import ReviewsSection from "@/components/reviews-section";
 import ContactSection from "@/components/contact-section";
 import MerchSection from "@/components/merch-section";
 import Footer from "@/components/footer";
+import StickyBookButton from "@/components/sticky-book-button";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       <ContactSection />
       <MerchSection />
       <Footer />
+      <StickyBookButton />
     </div>
   );
 }
