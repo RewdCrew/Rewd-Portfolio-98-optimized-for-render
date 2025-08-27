@@ -1,0 +1,82 @@
+==> Cloning from https://github.com/RewdCrew/Rewd-Portfolio-18-optimized-for-render-
+==> Checking out commit 5a5dd97602cc3613bb6fbf19c5948fa607b357d2 in branch main
+==> Downloading cache...
+==> Transferred 217MB in 8s. Extraction took 8s.
+==> Using Node.js version 22.16.0 (default)
+==> Docs on specifying a Node.js version: https://render.com/docs/node-version
+==> Running build command 'npm ci && vite build && esbuild server/index.ts server/migrate.ts --platform=node --packages=external --bundle --format=esm --outdir=dist'...
+added 500 packages, and audited 501 packages in 10s
+68 packages are looking for funding
+  run `npm fund` for details
+11 vulnerabilities (3 low, 8 moderate)
+To address issues that do not require attention, run:
+  npm audit fix
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+Run `npm audit` for details.
+vite v5.4.19 building for production...
+transforming...
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 1692 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist/public/index.html                                                2.38 kB │ gzip:   0.90 kB
+../dist/public/assets/Rewd logo_1755702000922-CY8avENV.png             154.97 kB
+../dist/public/assets/_DSC8111_WEBB_1755701524770-HO6_YzZK.jpg         218.68 kB
+../dist/public/assets/DSC_6557_WEBB_1756159207751-KVtAPnso.jpg       2,118.87 kB
+../dist/public/assets/DSC_6541_WEBB (1)_1755701556126-_CXAnYa5.jpg   2,383.01 kB
+../dist/public/assets/rewd-3 (1)_1755701492531-DlgGDwU6.jpg          3,252.33 kB
+../dist/public/assets/IMG_4690_1755701829353-MLB-s3Zp.jpeg           3,567.44 kB
+../dist/public/assets/rewd-1_1755701488976-h1x1BpVW.jpg              7,745.31 kB
+../dist/public/assets/DSC_6158_1755701501054-D-terPMR.jpg           27,572.36 kB
+../dist/public/assets/index-CevCgMWn.css                                63.90 kB │ gzip:  11.42 kB
+../dist/public/assets/index-lgij9LNX.js                                322.77 kB │ gzip: 101.49 kB
+✓ built in 3.87s
+  dist/index.js    16.0kb
+  dist/migrate.js   172b 
+⚡ Done in 5ms
+==> Uploading build...
+==> Uploaded in 11.0s. Compression took 4.0s
+==> Build successful 🎉
+==> Deploying...
+==> Running 'node dist/migrate.js && NODE_ENV=production node dist/index.js'
+Skipping migrations - using automatic table creation
+Tables will be created automatically when needed
+=== Starting database initialization ===
+Initializing database tables...
+Using HTTP-based connection for production...
+NODE_ENV: production
+Database URL format: postgresql://rewd_db_33s5_user:****@dpg-d2j4t12li9vc73evfeh0-a.frankfurt-postgres.render.com/rewd_db_33s5
+URL starts with postgresql: true
+URL contains frankfurt: true
+Creating Neon client...
+Creating Drizzle instance...
+Testing database connection...
+==> No open ports detected, continuing to scan...
+==> Docs on specifying a port: https://render.com/docs/web-services#port-binding
+==> Your service is live 🎉
+==> 
+==> ///////////////////////////////////////////////////////////
+==> 
+==> Available at your primary URL https://www.rewd.se + 2 more domains
+==> 
+==> ///////////////////////////////////////////////////////////
+Database initialization failed - Full error details:
+Error type: object
+Error constructor: NeonDbError
+Error message: Error connecting to database: fetch failed
+Error stack: NeonDbError: Error connecting to database: fetch failed
+    at execute (file:///opt/render/project/src/node_modules/@neondatabase/serverless/index.mjs:1549:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async initializeDatabase (file:///opt/render/project/src/dist/index.js:216:24)
+    at async registerRoutes (file:///opt/render/project/src/dist/index.js:269:23)
+    at async file:///opt/render/project/src/dist/index.js:488:18
+Full error object: {
+  "name": "NeonDbError",
+  "sourceError": {}
+}
+Falling back to memory storage
+⚠️ Database failed - using memory storage fallback
+10:39:36 AM [express] serving on port 10000
