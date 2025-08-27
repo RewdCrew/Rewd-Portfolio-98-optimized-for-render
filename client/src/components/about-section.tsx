@@ -7,7 +7,7 @@ export default function AboutSection() {
   const { ref, hasBeenVisible } = useIntersectionObserver();
 
   return (
-    <section id="about" className="pt-32 pb-20 bg-rewd-white">
+    <section id="about" className="pt-40 pb-20 bg-rewd-white">
       <div className="container mx-auto px-4 max-w-6xl">
         <div 
           ref={ref}
