@@ -171,36 +171,6 @@ export default function CompetitionsPage() {
           </div>
         </section>
 
-        {/* Call to Action */}
-        <section className="py-24 relative">
-          {/* Background */}
-          <div className="absolute inset-0 bg-gradient-to-r from-rewd-black/95 via-gray-900/90 to-black/95"></div>
-          <div className="absolute inset-0">
-            <div className="absolute top-10 left-10 w-32 h-32 bg-yellow-500/20 rounded-full blur-3xl animate-pulse"></div>
-            <div className="absolute bottom-10 right-10 w-40 h-40 bg-rewd-red/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
-          </div>
-          
-          <div className="container mx-auto px-4 text-center relative z-10">
-            <h2 className="text-5xl font-black mb-8">
-              <span className="bg-gradient-to-r from-yellow-400 to-rewd-red bg-clip-text text-transparent">
-                {t({ en: 'CHALLENGE THE CHAMPION', sv: 'UTMANA MÄSTAREN' })}
-              </span>
-            </h2>
-            <p className="text-2xl mb-12 max-w-3xl mx-auto text-gray-300 leading-relaxed">
-              {t({ 
-                en: 'Book REWD for your next beatbox battle, competition, or event and experience championship-level performance.',
-                sv: 'Boka REWD för din nästa beatbox-battle, tävling eller evenemang och upplev prestationer på mästarskapsnivå.'
-              })}
-            </p>
-            <Button 
-              onClick={() => window.location.href = '/booking'}
-              className="bg-gradient-to-r from-yellow-500 to-rewd-red hover:from-yellow-600 hover:to-red-700 text-white px-12 py-4 text-xl font-bold rounded-xl shadow-2xl transform hover:scale-105 transition-all duration-300 border-0"
-              data-testid="button-book-rewd"
-            >
-              {t({ en: 'BOOK REWD NOW', sv: 'BOKA REWD NU' })}
-            </Button>
-          </div>
-        </section>
       </main>
 
       <BackToTop />
