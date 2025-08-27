@@ -79,7 +79,8 @@ export default function PressKitPage() {
       description: { en: 'Professional studio portrait for media use', sv: 'Professionell studioporträtt för mediaanvändning' },
       url: new URL('@assets/_DSC1805_WEBB_1755701336935.jpg', import.meta.url).href,
       resolution: 'High-res',
-      format: 'JPG'
+      format: 'JPG',
+      photographer: null
     },
     {
       id: 2,
@@ -87,7 +88,8 @@ export default function PressKitPage() {
       description: { en: 'Dynamic performance photography', sv: 'Dynamisk föreställningsfotografering' },
       url: new URL('@assets/_DSC8111_WEBB_1755701524770.jpg', import.meta.url).href,
       resolution: 'High-res',
-      format: 'JPG'
+      format: 'JPG',
+      photographer: null
     },
     {
       id: 3,
@@ -95,7 +97,8 @@ export default function PressKitPage() {
       description: { en: 'Beatboxing in action - stage performance', sv: 'Beatboxing i aktion - scenföreställning' },
       url: new URL('@assets/DSC_6158_1755701501054.jpg', import.meta.url).href,
       resolution: 'High-res',
-      format: 'JPG'
+      format: 'JPG',
+      photographer: 'Chrestian Willhans'
     },
     {
       id: 4,
@@ -103,7 +106,8 @@ export default function PressKitPage() {
       description: { en: 'Live performance capture', sv: 'Live-föreställningsfoto' },
       url: new URL('@assets/DSC_6541_WEBB (1)_1755701556126.jpg', import.meta.url).href,
       resolution: 'High-res',
-      format: 'JPG'
+      format: 'JPG',
+      photographer: 'Maria G Nilsson'
     },
     {
       id: 5,
@@ -111,7 +115,8 @@ export default function PressKitPage() {
       description: { en: 'Commanding stage presence during performance', sv: 'Kommenderande scennärvaro under föreställning' },
       url: new URL('@assets/DSC_6557_WEBB_1756159207751.jpg', import.meta.url).href,
       resolution: 'High-res',
-      format: 'JPG'
+      format: 'JPG',
+      photographer: null
     },
     {
       id: 6,
@@ -119,7 +124,8 @@ export default function PressKitPage() {
       description: { en: 'Artistic photography for promotional use', sv: 'Konstnärlig fotografering för marknadsföringsändamål' },
       url: new URL('@assets/AfterlightImage_1755701546458.jpeg', import.meta.url).href,
       resolution: 'High-res',
-      format: 'JPEG'
+      format: 'JPEG',
+      photographer: null
     },
     {
       id: 7,
@@ -127,7 +133,8 @@ export default function PressKitPage() {
       description: { en: 'Competition performance photography', sv: 'Tävlingsföreställningsfotografering' },
       url: new URL('@assets/rewd-1_1755701488976.jpg', import.meta.url).href,
       resolution: 'High-res',
-      format: 'JPG'
+      format: 'JPG',
+      photographer: 'Jens Rydén'
     },
     {
       id: 8,
@@ -135,7 +142,8 @@ export default function PressKitPage() {
       description: { en: 'Championship tournament photography', sv: 'Mästerskapsturnering fotografering' },
       url: new URL('@assets/rewd-3 (1)_1755701492531.jpg', import.meta.url).href,
       resolution: 'High-res',
-      format: 'JPG'
+      format: 'JPG',
+      photographer: 'Jens Rydén'
     },
     {
       id: 9,
@@ -143,7 +151,8 @@ export default function PressKitPage() {
       description: { en: 'Behind-the-scenes photography', sv: 'Bakom kulisserna-fotografering' },
       url: new URL('@assets/IMG_4690_1755701829353.jpeg', import.meta.url).href,
       resolution: 'High-res',
-      format: 'JPEG'
+      format: 'JPEG',
+      photographer: 'Yanal'
     }
   ];
 
@@ -302,6 +311,11 @@ export default function PressKitPage() {
                       <CardContent className="p-6">
                         <h4 className="font-bold mb-2">{t(photo.title)}</h4>
                         <p className="text-gray-600 text-sm mb-4">{t(photo.description)}</p>
+                        {photo.photographer && (
+                          <p className="text-xs text-gray-500 mb-3">
+                            {t({ en: 'Photo by:', sv: 'Foto av:' })} {photo.photographer}
+                          </p>
+                        )}
                         <div className="flex justify-between items-center mb-4">
                           <Badge variant="outline">{photo.resolution}</Badge>
                           <Badge variant="outline">{photo.format}</Badge>
