@@ -35,17 +35,17 @@ export default function PressKitPage() {
 
   const achievements = [
     { 
-      title: { en: 'Coming soon', sv: 'Kommer snart' },
+      title: 'presskit.achievements.comingSoon',
       year: '',
-      category: { en: '', sv: '' }
+      category: 'presskit.achievements.comingSoon'
     }
   ];
 
   const technicalRequirements = [
     {
-      category: { en: 'Technical Requirements', sv: 'Tekniska Krav' },
+      category: 'presskit.technical.categoryTitle',
       requirements: [
-        { en: 'Coming soon', sv: 'Kommer snart' }
+        'presskit.technical.comingSoon'
       ]
     }
   ];
@@ -53,8 +53,8 @@ export default function PressKitPage() {
   const pressPhotos = [
     {
       id: 1,
-      title: { en: 'REWD Professional Portrait', sv: 'REWD Professionell Porträtt' },
-      description: { en: 'Professional studio portrait for media use', sv: 'Professionell studioporträtt för mediaanvändning' },
+      title: 'presskit.photos.photo1.title',
+      description: 'presskit.photos.photo1.description',
       url: new URL('@assets/_DSC1805_WEBB_1755701336935.jpg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPG',
@@ -62,8 +62,8 @@ export default function PressKitPage() {
     },
     {
       id: 2,
-      title: { en: 'REWD Performance Shot', sv: 'REWD Föreställningsbild' },
-      description: { en: 'Dynamic performance photography', sv: 'Dynamisk föreställningsfotografering' },
+      title: 'presskit.photos.photo2.title',
+      description: 'presskit.photos.photo2.description',
       url: new URL('@assets/_DSC8111_WEBB_1755701524770.jpg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPG',
@@ -71,8 +71,8 @@ export default function PressKitPage() {
     },
     {
       id: 3,
-      title: { en: 'REWD Action Shot', sv: 'REWD Actionbild' },
-      description: { en: 'Beatboxing in action - stage performance', sv: 'Beatboxing i aktion - scenföreställning' },
+      title: 'presskit.photos.photo3.title',
+      description: 'presskit.photos.photo3.description',
       url: new URL('@assets/DSC_6158_1755701501054.jpg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPG',
@@ -80,8 +80,8 @@ export default function PressKitPage() {
     },
     {
       id: 4,
-      title: { en: 'REWD Live Performance', sv: 'REWD Live-föreställning' },
-      description: { en: 'Live performance capture', sv: 'Live-föreställningsfoto' },
+      title: 'presskit.photos.photo4.title',
+      description: 'presskit.photos.photo4.description',
       url: new URL('@assets/DSC_6541_WEBB (1)_1755701556126.jpg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPG',
@@ -89,8 +89,8 @@ export default function PressKitPage() {
     },
     {
       id: 5,
-      title: { en: 'REWD Stage Presence', sv: 'REWD Scennärvaro' },
-      description: { en: 'Commanding stage presence during performance', sv: 'Kommenderande scennärvaro under föreställning' },
+      title: 'presskit.photos.photo5.title',
+      description: 'presskit.photos.photo5.description',
       url: new URL('@assets/DSC_6557_WEBB_1756159207751.jpg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPG',
@@ -98,8 +98,8 @@ export default function PressKitPage() {
     },
     {
       id: 6,
-      title: { en: 'REWD Artistic Shot', sv: 'REWD Konstnärlig Bild' },
-      description: { en: 'Artistic photography for promotional use', sv: 'Konstnärlig fotografering för marknadsföringsändamål' },
+      title: 'presskit.photos.photo6.title',
+      description: 'presskit.photos.photo6.description',
       url: new URL('@assets/AfterlightImage_1755701546458.jpeg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPEG',
@@ -107,8 +107,8 @@ export default function PressKitPage() {
     },
     {
       id: 7,
-      title: { en: 'REWD Competition Photo', sv: 'REWD Tävlingsfoto' },
-      description: { en: 'Competition performance photography', sv: 'Tävlingsföreställningsfotografering' },
+      title: 'presskit.photos.photo7.title',
+      description: 'presskit.photos.photo7.description',
       url: new URL('@assets/rewd-1_1755701488976.jpg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPG',
@@ -116,8 +116,8 @@ export default function PressKitPage() {
     },
     {
       id: 8,
-      title: { en: 'REWD Championship Shot', sv: 'REWD Mästerskapsbild' },
-      description: { en: 'Championship tournament photography', sv: 'Mästerskapsturnering fotografering' },
+      title: 'presskit.photos.photo8.title',
+      description: 'presskit.photos.photo8.description',
       url: new URL('@assets/rewd-3 (1)_1755701492531.jpg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPG',
@@ -125,8 +125,8 @@ export default function PressKitPage() {
     },
     {
       id: 9,
-      title: { en: 'REWD Backstage', sv: 'REWD Backstage' },
-      description: { en: 'Behind-the-scenes photography', sv: 'Bakom kulisserna-fotografering' },
+      title: 'presskit.photos.photo9.title',
+      description: 'presskit.photos.photo9.description',
       url: new URL('@assets/IMG_4690_1755701829353.jpeg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPEG',
@@ -136,36 +136,24 @@ export default function PressKitPage() {
 
   const bioVersions = [
     {
-      type: { en: 'Short Bio (50 words)', sv: 'Kort Bio (50 ord)' },
-      content: {
-        en: 'Coming soon',
-        sv: 'Kommer snart'
-      }
+      type: 'presskit.bio.short',
+      content: 'presskit.bio.comingSoon'
     },
     {
-      type: { en: 'Medium Bio (150 words)', sv: 'Medellång Bio (150 ord)' },
-      content: {
-        en: 'Coming soon',
-        sv: 'Kommer snart'
-      }
+      type: 'presskit.bio.medium',
+      content: 'presskit.bio.comingSoon'
     },
     {
-      type: { en: 'Long Bio (300+ words)', sv: 'Lång Bio (300+ ord)' },
-      content: {
-        en: 'Coming soon',
-        sv: 'Kommer snart'
-      }
+      type: 'presskit.bio.long',
+      content: 'presskit.bio.comingSoon'
     }
   ];
 
   return (
     <div className="min-h-screen bg-white">
       <SEOHead 
-        title={t({ en: 'Press Kit - REWD Professional Beatboxer', sv: 'Presskit - REWD Professionell Beatboxer' })}
-        description={t({ 
-          en: 'Download high-resolution photos, biographies, and technical requirements for REWD, Sweden\'s premier beatboxer. Complete press materials for media and event organizers.',
-          sv: 'Ladda ner högupplösta foton, biografier och tekniska krav för REWD, Sveriges främsta beatboxer. Komplett pressmaterial för media och eventarrangörer.'
-        })}
+        title={t('presskit.title')}
+        description={t('presskit.subtitle')}
       />
       <Navigation />
       
@@ -174,13 +162,10 @@ export default function PressKitPage() {
         <section className="bg-gradient-to-r from-rewd-black to-gray-900 text-white py-20">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-5xl font-bold mb-6">
-              {t({ en: 'Press Kit', sv: 'Presskit' })}
+              {t('presskit.heading')}
             </h1>
             <p className="text-xl max-w-3xl mx-auto">
-              {t({ 
-                en: 'Professional media resources for journalists, event organizers, and industry professionals.',
-                sv: 'Professionella medieresurser för journalister, eventarrangörer och branschfolk.'
-              })}
+              {t('presskit.description')}
             </p>
           </div>
         </section>
@@ -190,7 +175,7 @@ export default function PressKitPage() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold mb-6">
-                {t({ en: 'Quick Facts', sv: 'Snabba Fakta' })}
+                {t('presskit.quickFacts')}
               </h2>
             </div>
 
@@ -198,29 +183,29 @@ export default function PressKitPage() {
               {[
                 {
                   icon: <Award className="w-8 h-8" />,
-                  title: { en: 'Vice Champion', sv: 'Vice Mästare' },
+                  title: 'presskit.facts.viceChampion',
                   value: '2024',
                 },
                 {
                   icon: <Users className="w-8 h-8" />,
-                  title: { en: 'Performances', sv: 'Föreställningar' },
+                  title: 'presskit.facts.performances',
                   value: '50+',
                 },
                 {
                   icon: <Calendar className="w-8 h-8" />,
-                  title: { en: 'Years Professional', sv: 'År Professionell' },
+                  title: 'presskit.facts.yearsProfessional',
                   value: '7',
                 },
                 {
                   icon: <Music className="w-8 h-8" />,
-                  title: { en: 'Style', sv: 'Stil' },
-                  value: t({ en: 'Hip-Hop / EDM', sv: 'Hip-Hop / EDM' }),
+                  title: 'presskit.facts.style',
+                  value: t('presskit.facts.styleValue'),
                 },
               ].map((fact, index) => (
                 <Card key={index} className="text-center shadow-lg">
                   <CardContent className="p-6">
                     <div className="text-rewd-red mb-4 flex justify-center">{fact.icon}</div>
-                    <h3 className="text-lg font-bold mb-2">{t(fact.title)}</h3>
+                    <h3 className="text-lg font-bold mb-2">{typeof fact.title === 'string' ? t(fact.title) : t(fact.title)}</h3>
                     <p className="text-2xl font-bold text-rewd-red">{fact.value}</p>
                   </CardContent>
                 </Card>
@@ -236,19 +221,19 @@ export default function PressKitPage() {
               <TabsList className="grid w-full grid-cols-1 md:grid-cols-4 gap-2">
                 <TabsTrigger value="photos" className="flex items-center gap-2" data-testid="tab-photos">
                   <Camera className="w-4 h-4" />
-                  {t({ en: 'Photos', sv: 'Foton' })}
+                  {t('presskit.tabs.photos')}
                 </TabsTrigger>
                 <TabsTrigger value="bio" className="flex items-center gap-2" data-testid="tab-bio">
                   <FileText className="w-4 h-4" />
-                  {t({ en: 'Biography', sv: 'Biografi' })}
+                  {t('presskit.tabs.biography')}
                 </TabsTrigger>
                 <TabsTrigger value="achievements" className="flex items-center gap-2" data-testid="tab-achievements">
                   <Award className="w-4 h-4" />
-                  {t({ en: 'Achievements', sv: 'Prestationer' })}
+                  {t('presskit.tabs.achievements')}
                 </TabsTrigger>
                 <TabsTrigger value="technical" className="flex items-center gap-2" data-testid="tab-technical">
                   <Music className="w-4 h-4" />
-                  {t({ en: 'Technical', sv: 'Tekniskt' })}
+                  {t('presskit.tabs.technical')}
                 </TabsTrigger>
               </TabsList>
 
@@ -256,22 +241,16 @@ export default function PressKitPage() {
               <TabsContent value="photos" className="space-y-8">
                 <div className="text-center mb-8">
                   <h3 className="text-2xl font-bold mb-4">
-                    {t({ en: 'Press Photos', sv: 'Pressfoton' })}
+                    {t('presskit.photos.title')}
                   </h3>
                   <p className="text-gray-600 mb-4">
-                    {t({ 
-                      en: 'High-resolution photos available for download. All photos are available for editorial use.',
-                      sv: 'Högupplösta foton tillgängliga för nedladdning. Alla foton är tillgängliga för redaktionell användning.'
-                    })}
+                    {t('presskit.photos.description')}
                   </p>
                   <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-left max-w-2xl mx-auto">
                     <p className="text-sm text-gray-700">
-                      <strong>{t({ en: 'Photo Credit Required:', sv: 'Fotokreditering Krävs:' })}</strong>
+                      <strong>{t('presskit.photos.creditRequired')}</strong>
                       <br />
-                      {t({ 
-                        en: 'When using these photos, please credit the photographer. Photo credits help support the professional photographers who capture these moments.',
-                        sv: 'När du använder dessa foton, vänligen kreditera fotografen. Fotokrediteringar hjälper till att stödja de professionella fotografer som fångar dessa ögonblick.'
-                      })}
+                      {t('presskit.photos.creditDescription')}
                     </p>
                   </div>
                 </div>
@@ -287,11 +266,11 @@ export default function PressKitPage() {
                         />
                       </div>
                       <CardContent className="p-6">
-                        <h4 className="font-bold mb-2">{t(photo.title)}</h4>
-                        <p className="text-gray-600 text-sm mb-4">{t(photo.description)}</p>
+                        <h4 className="font-bold mb-2">{t(`presskit.photos.photo${photo.id}.title`)}</h4>
+                        <p className="text-gray-600 text-sm mb-4">{t(`presskit.photos.photo${photo.id}.description`)}</p>
                         {photo.photographer && (
                           <p className="text-xs text-gray-500 mb-3">
-                            {t({ en: 'Photo by:', sv: 'Foto av:' })} {photo.photographer}
+                            {t('presskit.photos.photoBy')} {photo.photographer}
                           </p>
                         )}
                         <div className="flex justify-between items-center mb-4">
@@ -306,8 +285,8 @@ export default function PressKitPage() {
                         >
                           <Download className="w-4 h-4 mr-2" />
                           {downloadingAsset === `REWD_${photo.id}.jpg` 
-                            ? t({ en: 'Downloading...', sv: 'Laddar ner...' })
-                            : t({ en: 'Download', sv: 'Ladda ner' })
+                            ? t('common.loading')
+                            : t('presskit.photos.download')
                           }
                         </Button>
                       </CardContent>
@@ -320,13 +299,10 @@ export default function PressKitPage() {
               <TabsContent value="bio" className="space-y-8">
                 <div className="text-center mb-8">
                   <h3 className="text-2xl font-bold mb-4">
-                    {t({ en: 'Biography Versions', sv: 'Biografiversioner' })}
+                    {t('presskit.bio.title')}
                   </h3>
                   <p className="text-gray-600">
-                    {t({ 
-                      en: 'Choose from different length biographies depending on your needs.',
-                      sv: 'Välj mellan biografier av olika längd beroende på dina behov.'
-                    })}
+                    {t('presskit.bio.description')}
                   </p>
                 </div>
 
@@ -335,7 +311,7 @@ export default function PressKitPage() {
                     <Card key={index} className="shadow-lg">
                       <CardHeader>
                         <CardTitle className="flex justify-between items-center">
-                          {t(bio.type)}
+                          {index === 0 ? t('presskit.bio.short') : index === 1 ? t('presskit.bio.medium') : t('presskit.bio.long')}
                           <Button 
                             variant="outline"
                             onClick={() => {
@@ -343,13 +319,13 @@ export default function PressKitPage() {
                             }}
                             data-testid={`button-copy-bio-${index}`}
                           >
-                            {t({ en: 'Copy Text', sv: 'Kopiera Text' })}
+                            {t('presskit.bio.copyText')}
                           </Button>
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
                         <p className="whitespace-pre-line text-gray-700 leading-relaxed">
-                          {t(bio.content)}
+                          {t('presskit.bio.comingSoon')}
                         </p>
                       </CardContent>
                     </Card>
@@ -361,7 +337,7 @@ export default function PressKitPage() {
               <TabsContent value="achievements" className="space-y-8">
                 <div className="text-center mb-8">
                   <h3 className="text-2xl font-bold mb-4">
-                    {t({ en: 'Competition Results & Awards', sv: 'Tävlingsresultat & Utmärkelser' })}
+                    {t('presskit.achievements.title')}
                   </h3>
                 </div>
 
@@ -372,9 +348,9 @@ export default function PressKitPage() {
                         <div className="flex items-center justify-between">
                           <div>
                             <h4 className="text-xl font-bold text-rewd-red mb-2">
-                              {t(achievement.title)}
+                              {t('presskit.achievements.comingSoon')}
                             </h4>
-                            <p className="text-gray-600">{t(achievement.category)}</p>
+                            <p className="text-gray-600">{t('presskit.achievements.comingSoon')}</p>
                           </div>
                           <div className="text-right">
                             <p className="text-2xl font-bold">{achievement.year}</p>
@@ -390,13 +366,10 @@ export default function PressKitPage() {
               <TabsContent value="technical" className="space-y-8">
                 <div className="text-center mb-8">
                   <h3 className="text-2xl font-bold mb-4">
-                    {t({ en: 'Technical Requirements', sv: 'Tekniska Krav' })}
+                    {t('presskit.technical.title')}
                   </h3>
                   <p className="text-gray-600">
-                    {t({ 
-                      en: 'Event organizers can use this information to ensure optimal performance conditions.',
-                      sv: 'Eventarrangörer kan använda denna information för att säkerställa optimala föreställningsförhållanden.'
-                    })}
+                    {t('presskit.technical.description')}
                   </p>
                 </div>
 
@@ -404,14 +377,14 @@ export default function PressKitPage() {
                   {technicalRequirements.map((category, index) => (
                     <Card key={index} className="shadow-lg">
                       <CardHeader>
-                        <CardTitle>{t(category.category)}</CardTitle>
+                        <CardTitle>{t('presskit.technical.categoryTitle')}</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <ul className="space-y-3">
                           {category.requirements.map((requirement, reqIndex) => (
                             <li key={reqIndex} className="flex items-start">
                               <span className="text-rewd-red mr-3 mt-1">•</span>
-                              <span>{t(requirement)}</span>
+                              <span>{t('presskit.technical.comingSoon')}</span>
                             </li>
                           ))}
                         </ul>
@@ -423,22 +396,19 @@ export default function PressKitPage() {
                 <Card className="shadow-lg bg-gray-50">
                   <CardHeader>
                     <CardTitle className="text-rewd-red">
-                      {t({ en: 'Contact for Technical Consultation', sv: 'Kontakt för Teknisk Konsultation' })}
+                      {t('presskit.technical.contactTitle')}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
                     <p className="mb-4">
-                      {t({ 
-                        en: 'For venues with specific technical limitations or questions about equipment, please contact us at least 48 hours before the event.',
-                        sv: 'För lokaler med specifika tekniska begränsningar eller frågor om utrustning, vänligen kontakta oss minst 48 timmar före evenemanget.'
-                      })}
+                      {t('presskit.technical.contactDescription')}
                     </p>
                     <Button 
                       onClick={() => window.location.href = '/#contact'}
                       className="bg-rewd-red hover:bg-red-700"
                       data-testid="button-contact-technical"
                     >
-                      {t({ en: 'Contact Technical Team', sv: 'Kontakta Tekniskt Team' })}
+                      {t('presskit.technical.contactButton')}
                     </Button>
                   </CardContent>
                 </Card>
