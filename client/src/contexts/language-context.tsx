@@ -191,6 +191,20 @@ const translations: Record<Language, Record<string, string>> = {
     'videos.viceChampion': 'Vice-Champion',
     'videos.shows': 'Shows',
     
+    // Competitions
+    'competitions.title': 'Competition Timeline - REWD\'s Achievements',
+    'competitions.subtitle': 'Explore REWD\'s competition journey and achievements in beatboxing. From national championships to international competitions.',
+    'competitions.champion': 'CHAMPION',
+    'competitions.timeline': 'TIMELINE',
+    'competitions.yearsPro': 'Years Pro',
+    'competitions.viceChampion': 'Vice-Champion',
+    'competitions.competitions': 'Competitions',
+    'competitions.battleHistory': 'BATTLE HISTORY',
+    'competitions.archiveComingSoon': 'Competition Archive Coming Soon',
+    'competitions.archiveDescription': 'REWD\'s complete competition timeline is being prepared. From local battles to international championships, witness the journey of Sweden\'s top beatboxer.',
+    'competitions.yearsExperience': 'Years Experience',
+    'competitions.stayTuned': 'Stay tuned for the complete timeline...',
+    
     // Footer
     'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. All rights reserved.',
     'footer.credit': 'Press photos require attribution when used.',
@@ -337,6 +351,20 @@ const translations: Record<Language, Record<string, string>> = {
     'videos.count': 'Videor',
     'videos.viceChampion': 'Vice-mästare',
     'videos.shows': 'Shower',
+    
+    // Competitions
+    'competitions.title': 'Tävlingstidslinje - REWDs Prestationer',
+    'competitions.subtitle': 'Utforska REWDs tävlingsresa och prestationer inom beatboxing. Från nationella mästerskap till internationella tävlingar.',
+    'competitions.champion': 'MÄSTARE',
+    'competitions.timeline': 'TIDSLINJE',
+    'competitions.yearsPro': 'År Proffs',
+    'competitions.viceChampion': 'Vice-Mästare',
+    'competitions.competitions': 'Tävlingar',
+    'competitions.battleHistory': 'BATTLE-HISTORIK',
+    'competitions.archiveComingSoon': 'Tävlingsarkiv Kommer Snart',
+    'competitions.archiveDescription': 'REWDs kompletta tävlingstidslinje förbereds. Från lokala battles till internationella mästerskap, bevittna resan för Sveriges främsta beatboxer.',
+    'competitions.yearsExperience': 'Års Erfarenhet',
+    'competitions.stayTuned': 'Håll utkik efter den kompletta tidslinjen...',
     
     // Footer
     'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. Alla rättigheter förbehållna.',

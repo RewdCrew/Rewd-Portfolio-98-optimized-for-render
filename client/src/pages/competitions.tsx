@@ -25,11 +25,8 @@ export default function CompetitionsPage() {
       }}></div>
       
       <SEOHead 
-        title={t({ en: 'Competition Timeline - REWD\'s Achievements', sv: 'Tävlingstidslinje - REWDs Prestationer' })}
-        description={t({ 
-          en: 'Explore REWD\'s competition journey and achievements in beatboxing. From national championships to international competitions.',
-          sv: 'Utforska REWDs tävlingsresa och prestationer inom beatboxing. Från nationella mästerskap till internationella tävlingar.'
-        })}
+        title={t('competitions.title')}
+        description={t('competitions.subtitle')}
       />
       <Navigation />
       
@@ -47,12 +44,12 @@ export default function CompetitionsPage() {
               
               <h1 className="text-8xl md:text-9xl font-black mb-4 relative z-10">
                 <span className="bg-gradient-to-r from-yellow-500 via-yellow-400 to-rewd-red bg-clip-text text-transparent drop-shadow-2xl">
-                  {t({ en: 'CHAMPION', sv: 'MÄSTARE' })}
+                  {t('competitions.champion')}
                 </span>
               </h1>
               <h1 className="text-6xl md:text-7xl font-black relative -mt-4 z-10">
                 <span className="text-white drop-shadow-2xl">
-                  {t({ en: 'TIMELINE', sv: 'TIDSLINJE' })}
+                  {t('competitions.timeline')}
                 </span>
               </h1>
               
@@ -71,19 +68,19 @@ export default function CompetitionsPage() {
               <div className="text-center">
                 <div className="text-3xl font-bold text-yellow-500">7</div>
                 <div className="text-gray-400 text-sm uppercase tracking-wider">
-                  {t({ en: 'Years Pro', sv: 'År Proffs' })}
+                  {t('competitions.yearsPro')}
                 </div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-yellow-500">2024</div>
                 <div className="text-gray-400 text-sm uppercase tracking-wider">
-                  {t({ en: 'Vice-Champion', sv: 'Vice-Mästare' })}
+                  {t('competitions.viceChampion')}
                 </div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-yellow-500">15+</div>
                 <div className="text-gray-400 text-sm uppercase tracking-wider">
-                  {t({ en: 'Competitions', sv: 'Tävlingar' })}
+                  {t('competitions.competitions')}
                 </div>
               </div>
             </div>
@@ -107,7 +104,7 @@ export default function CompetitionsPage() {
                   
                   <h2 className="text-6xl font-black mb-6 relative z-10">
                     <span className="bg-gradient-to-r from-yellow-400 via-yellow-300 to-white bg-clip-text text-transparent drop-shadow-2xl">
-                      {t({ en: 'BATTLE HISTORY', sv: 'BATTLE-HISTORIK' })}
+                      {t('competitions.battleHistory')}
                     </span>
                   </h2>
                   
@@ -130,14 +127,11 @@ export default function CompetitionsPage() {
                   </div>
                   
                   <h3 className="text-3xl font-bold text-white mb-4">
-                    {t({ en: 'Competition Archive Coming Soon', sv: 'Tävlingsarkiv Kommer Snart' })}
+                    {t('competitions.archiveComingSoon')}
                   </h3>
                   
                   <p className="text-xl text-gray-300 leading-relaxed">
-                    {t({ 
-                      en: 'REWD\'s complete competition timeline is being prepared. From local battles to international championships, witness the journey of Sweden\'s top beatboxer.',
-                      sv: 'REWDs kompletta tävlingstidslinje förbereds. Från lokala battles till internationella mästerskap, bevittna resan för Sveriges främsta beatboxer.'
-                    })}
+                    {t('competitions.archiveDescription')}
                   </p>
                 </div>
                 
@@ -146,25 +140,25 @@ export default function CompetitionsPage() {
                   <div className="text-center p-6 bg-gray-800/30 rounded-xl border border-yellow-500/20">
                     <div className="text-2xl font-bold text-yellow-500 mb-2">2024</div>
                     <div className="text-gray-300 text-sm">
-                      {t({ en: 'Vice-Champion', sv: 'Vice-Mästare' })}
+                      {t('competitions.viceChampion')}
                     </div>
                   </div>
                   <div className="text-center p-6 bg-gray-800/30 rounded-xl border border-yellow-500/20">
                     <div className="text-2xl font-bold text-yellow-500 mb-2">15+</div>
                     <div className="text-gray-300 text-sm">
-                      {t({ en: 'Competitions', sv: 'Tävlingar' })}
+                      {t('competitions.competitions')}
                     </div>
                   </div>
                   <div className="text-center p-6 bg-gray-800/30 rounded-xl border border-yellow-500/20">
                     <div className="text-2xl font-bold text-yellow-500 mb-2">7</div>
                     <div className="text-gray-300 text-sm">
-                      {t({ en: 'Years Experience', sv: 'Års Erfarenhet' })}
+                      {t('competitions.yearsExperience')}
                     </div>
                   </div>
                 </div>
                 
                 <div className="text-gray-400 text-sm">
-                  {t({ en: 'Stay tuned for the complete timeline...', sv: 'Håll utkik efter den kompletta tidslinjen...' })}
+                  {t('competitions.stayTuned')}
                 </div>
               </div>
             </div>
