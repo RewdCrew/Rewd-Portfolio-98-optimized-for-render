@@ -169,6 +169,28 @@ export default function AdminPage() {
     },
   });
 
+  const updateProductMutation = useMutation({
+    mutationFn: async ({ productId, productData }: { productId: string; productData: InsertProduct }) => {
+      const response = await apiRequest("PUT", `/api/admin/products/${productId}`, productData);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/products"] });
+      toast({
+        title: "Success",
+        description: "Product updated successfully",
+      });
+    },
+    onError: (error) => {
+      console.error('Error updating product:', error);
+      toast({
+        title: "Error",
+        description: "Failed to update product",
+        variant: "destructive",
+      });
+    },
+  });
+
   const deleteProductMutation = useMutation({
     mutationFn: async (productId: string) => {
       const response = await apiRequest("DELETE", `/api/admin/products/${productId}`);
@@ -412,7 +434,11 @@ export default function AdminPage() {
                     <p className="text-xl font-bold text-rewd-red mb-4" data-testid={`product-price-${product.id}`}>
                       {product.price} {product.currency}
                     </p>
-                    <div className="flex justify-end">
+                    <div className="flex justify-end space-x-2">
+                      <EditProductModal 
+                        product={product}
+                        onSubmit={(productData) => updateProductMutation.mutate({ productId: product.id, productData })}
+                      />
                       <Button
                         onClick={() => deleteProductMutation.mutate(product.id)}
                         disabled={deleteProductMutation.isPending}
@@ -953,6 +979,196 @@ function ProductModal({ onSubmit }: { onSubmit: (productData: InsertProduct) => 
               </Button>
               <Button type="submit" data-testid="save-product-button">
                 Save Product
+              </Button>
+            </div>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+// EditProductModal component for editing existing products
+function EditProductModal({ product, onSubmit }: { product: Product; onSubmit: (productData: InsertProduct) => void }) {
+  const [open, setOpen] = useState(false);
+  const [uploadedImageUrl, setUploadedImageUrl] = useState<string>(product.imageUrl || "");
+  const { toast } = useToast();
+
+  const form = useForm<InsertProduct>({
+    resolver: zodResolver(insertProductSchema),
+    defaultValues: {
+      name: product.name,
+      description: product.description,
+      price: product.price,
+      currency: product.currency,
+      imageUrl: product.imageUrl || "",
+      available: product.available,
+      sortOrder: product.sortOrder,
+    },
+  });
+
+  const handleImageUpload = async () => {
+    try {
+      const response = await fetch('/api/admin/upload-url', { method: 'POST' });
+      if (!response.ok) throw new Error('Failed to get upload URL');
+      const data = await response.json();
+      return {
+        method: "PUT" as const,
+        url: data.uploadURL,
+      };
+    } catch (error) {
+      console.error('Error getting upload URL:', error);
+      throw error;
+    }
+  };
+
+  const handleUploadComplete = (result: any) => {
+    if (result.successful && result.successful.length > 0) {
+      const uploadedFile = result.successful[0];
+      const imageUrl = uploadedFile.uploadURL;
+      setUploadedImageUrl(imageUrl);
+      form.setValue("imageUrl", imageUrl);
+      toast({
+        title: "Success",
+        description: "Image uploaded successfully",
+      });
+    }
+  };
+
+  const onFormSubmit = (data: InsertProduct) => {
+    onSubmit(data);
+    setOpen(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button size="sm" variant="outline" data-testid={`edit-product-${product.id}`}>
+          <Edit2 className="w-4 h-4 mr-2" />
+          Edit
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>Edit Product</DialogTitle>
+        </DialogHeader>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onFormSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Product Name</FormLabel>
+                  <FormControl>
+                    <Input {...field} data-testid="edit-product-name-input" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="description"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Description</FormLabel>
+                  <FormControl>
+                    <Textarea {...field} rows={3} data-testid="edit-product-description-input" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="price"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Price</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number" 
+                        step="0.01"
+                        {...field} 
+                        data-testid="edit-product-price-input" 
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="currency"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Currency</FormLabel>
+                    <FormControl>
+                      <Input {...field} data-testid="edit-product-currency-input" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <FormField
+              control={form.control}
+              name="sortOrder"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Sort Order</FormLabel>
+                  <FormControl>
+                    <Input 
+                      type="number" 
+                      {...field} 
+                      onChange={(e) => field.onChange(parseInt(e.target.value))}
+                      data-testid="edit-product-sort-input" 
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="imageUrl"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Product Image</FormLabel>
+                  <FormControl>
+                    <div className="space-y-2">
+                      <ObjectUploader
+                        onGetUploadParameters={handleImageUpload}
+                        onComplete={handleUploadComplete}
+                        buttonClassName="w-full"
+                      >
+                        <Package className="w-4 h-4 mr-2" />
+                        {uploadedImageUrl ? 'Replace Image' : 'Upload Product Image'}
+                      </ObjectUploader>
+                      {uploadedImageUrl && (
+                        <div className="mt-4">
+                          <img 
+                            src={uploadedImageUrl} 
+                            alt="Product" 
+                            className="w-32 h-32 object-cover rounded-lg border"
+                            data-testid="edit-uploaded-product-image"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <div className="flex justify-end space-x-2 pt-4">
+              <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <Button type="submit" data-testid="update-product-button">
+                Update Product
               </Button>
             </div>
           </form>
