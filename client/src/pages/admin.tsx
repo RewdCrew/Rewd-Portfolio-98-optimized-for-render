@@ -37,8 +37,29 @@ export default function AdminPage() {
     return <AdminLogin onLogin={handleLogin} />;
   }
 
-  const { data: pendingReviews = [], isLoading } = useQuery<Review[]>({
+  const { data: pendingReviews = [], isLoading, error } = useQuery<Review[]>({
     queryKey: ["/api/admin/reviews/pending"],
+    retry: 1,
+  });
+
+  // Handle query error
+  useEffect(() => {
+    if (error) {
+      console.error('Failed to load pending reviews:', error);
+      toast({
+        title: "Loading Error",
+        description: "Failed to load pending reviews",
+        variant: "destructive",
+      });
+    }
+  }, [error, toast]);
+
+  // Add debug logging
+  console.log('Admin page state:', {
+    isAuthenticated,
+    isLoading,
+    error: error?.message,
+    pendingReviewsCount: Array.isArray(pendingReviews) ? pendingReviews.length : 0
   });
 
   const approveMutation = useMutation({
@@ -90,6 +111,40 @@ export default function AdminPage() {
     return dateObj.toLocaleString();
   };
 
+  // Handle error state
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-50 py-12">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h1 className="text-4xl font-bold mb-8 text-center text-red-600">
+            Admin Panel Error
+          </h1>
+          <Card className="mb-6">
+            <CardContent className="p-6">
+              <p className="text-red-600 mb-4">
+                Failed to load admin data: {error.message}
+              </p>
+              <Button 
+                onClick={() => window.location.reload()} 
+                className="bg-rewd-red hover:bg-red-700"
+              >
+                Retry
+              </Button>
+            </CardContent>
+          </Card>
+          <div className="text-center">
+            <Button
+              onClick={() => window.location.href = '/'}
+              variant="outline"
+            >
+              Back to Site
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-50 py-12">
@@ -108,7 +163,7 @@ export default function AdminPage() {
           Review Admin
         </h1>
         
-        {pendingReviews.length === 0 ? (
+        {!Array.isArray(pendingReviews) || pendingReviews.length === 0 ? (
           <Card data-testid="no-pending-reviews">
             <CardContent className="p-6 text-center text-gray-500">
               🎉 No pending reviews! All caught up.
@@ -118,12 +173,12 @@ export default function AdminPage() {
           <>
             <div className="mb-6 text-center">
               <span className="bg-rewd-red text-white px-4 py-2 rounded-full font-bold" data-testid="pending-count">
-                {pendingReviews.length} Pending Review{pendingReviews.length !== 1 ? 's' : ''}
+                {Array.isArray(pendingReviews) ? pendingReviews.length : 0} Pending Review{Array.isArray(pendingReviews) && pendingReviews.length !== 1 ? 's' : ''}
               </span>
             </div>
             
             <div className="space-y-6">
-              {pendingReviews.map((review) => (
+              {Array.isArray(pendingReviews) && pendingReviews.map((review: Review) => (
                 <Card key={review.id} className="shadow-lg" data-testid={`pending-review-${review.id}`}>
                   <CardHeader className="pb-4">
                     <div className="flex justify-between items-center">

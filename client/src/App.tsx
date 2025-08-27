@@ -20,7 +20,7 @@ function Router() {
 }
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false); // Disable loading screen temporarily
 
   const handleLoadingComplete = () => {
     setIsLoading(false);
