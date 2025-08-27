@@ -53,7 +53,7 @@ export default function VideosPage() {
           <div className="container mx-auto px-4 py-20">
             <div className="text-center">
               <div className="animate-spin w-12 h-12 border-4 border-rewd-red border-t-transparent rounded-full mx-auto mb-4"></div>
-              <p>{t({ en: 'Loading videos...', sv: 'Laddar videor...' })}</p>
+              <p>{t('common.loading')}</p>
             </div>
           </div>
         </main>
@@ -78,11 +78,8 @@ export default function VideosPage() {
       }}></div>
       
       <SEOHead 
-        title={t({ en: 'Music Videos - REWD Beatboxing Performances', sv: 'Musikvideor - REWD Beatbox-föreställningar' })}
-        description={t({ 
-          en: 'Watch REWD\'s best beatboxing performances, tutorials, and behind-the-scenes content. Experience the artistry of Sweden\'s premier beatboxer.',
-          sv: 'Titta på REWDs bästa beatbox-föreställningar, tutorials och behind-the-scenes-innehåll. Upplev konstnärligheten hos Sveriges främsta beatboxer.'
-        })}
+        title={t('videos.title')}
+        description={t('videos.subtitle')}
       />
       <Navigation />
       
@@ -100,12 +97,12 @@ export default function VideosPage() {
               
               <h1 className="text-8xl md:text-9xl font-black mb-4 relative z-10">
                 <span className="bg-gradient-to-r from-red-500 via-rewd-red to-red-700 bg-clip-text text-transparent drop-shadow-2xl">
-                  {t({ en: 'MUSIC', sv: 'MUSIK' })}
+                  {t('videos.music')}
                 </span>
               </h1>
               <h1 className="text-6xl md:text-7xl font-black relative -mt-4 z-10">
                 <span className="text-white drop-shadow-2xl">
-                  {t({ en: 'VIDEOS', sv: 'VIDEOR' })}
+                  {t('videos.videos')}
                 </span>
               </h1>
               
@@ -125,19 +122,19 @@ export default function VideosPage() {
               <div className="text-center">
                 <div className="text-3xl font-bold text-rewd-red">{allVideos.length}</div>
                 <div className="text-gray-400 text-sm uppercase tracking-wider">
-                  {t({ en: 'Videos', sv: 'Videor' })}
+                  {t('videos.count')}
                 </div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-rewd-red">2024</div>
                 <div className="text-gray-400 text-sm uppercase tracking-wider">
-                  {t({ en: 'Vice-Champion', sv: 'Vice-Mästare' })}
+                  {t('videos.viceChampion')}
                 </div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-rewd-red">50+</div>
                 <div className="text-gray-400 text-sm uppercase tracking-wider">
-                  {t({ en: 'Shows', sv: 'Shower' })}
+                  {t('videos.shows')}
                 </div>
               </div>
             </div>
@@ -182,7 +179,7 @@ export default function VideosPage() {
                   <CardContent className="p-6 relative">
                     <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-rewd-red to-red-600"></div>
                     <Badge variant="outline" className="mb-3 text-xs capitalize border-rewd-red/50 text-rewd-red bg-red-950/30">
-                      {t(categories.find(c => c.value === video.category)?.label || { en: video.category, sv: video.category })}
+                      {video.category}
                     </Badge>
                     <h3 className="font-bold mb-2 line-clamp-2 group-hover:text-rewd-red transition-colors duration-300 text-lg text-white">
                       {video.title || 'REWD Beatbox Performance'}

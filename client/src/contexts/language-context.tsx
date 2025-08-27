@@ -136,6 +136,11 @@ const translations: Record<Language, Record<string, string>> = {
     // Videos
     'videos.title': 'Performance Videos',
     'videos.subtitle': 'Watch REWD in action',
+    'videos.music': 'MUSIC',
+    'videos.videos': 'VIDEOS',
+    'videos.count': 'Videos',
+    'videos.viceChampion': 'Vice-Champion',
+    'videos.shows': 'Shows',
     
     // Footer
     'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. All rights reserved.',
@@ -229,6 +234,11 @@ const translations: Record<Language, Record<string, string>> = {
     // Videos
     'videos.title': 'Uppträdande-videos',
     'videos.subtitle': 'Se REWD i aktion',
+    'videos.music': 'MUSIK',
+    'videos.videos': 'VIDEOR',
+    'videos.count': 'Videor',
+    'videos.viceChampion': 'Vice-mästare',
+    'videos.shows': 'Shower',
     
     // Footer
     'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. Alla rättigheter förbehållna.',
@@ -322,6 +332,11 @@ const translations: Record<Language, Record<string, string>> = {
     // Videos
     'videos.title': 'Videos de Actuaciones',
     'videos.subtitle': 'Mira a REWD en acción',
+    'videos.music': 'MÚSICA',
+    'videos.videos': 'VIDEOS',
+    'videos.count': 'Videos',
+    'videos.viceChampion': 'Subcampeón',
+    'videos.shows': 'Espectáculos',
     
     // Footer
     'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. Todos los derechos reservados.',
@@ -415,6 +430,11 @@ const translations: Record<Language, Record<string, string>> = {
     // Videos
     'videos.title': 'Vidéos de Performance',
     'videos.subtitle': 'Regardez REWD en action',
+    'videos.music': 'MUSIQUE',
+    'videos.videos': 'VIDÉOS',
+    'videos.count': 'Vidéos',
+    'videos.viceChampion': 'Vice-champion',
+    'videos.shows': 'Spectacles',
     
     // Footer
     'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. Tous droits réservés.',
@@ -508,6 +528,11 @@ const translations: Record<Language, Record<string, string>> = {
     // Videos
     'videos.title': 'Auftritts-Videos',
     'videos.subtitle': 'Sehen Sie REWD in Aktion',
+    'videos.music': 'MUSIK',
+    'videos.videos': 'VIDEOS',
+    'videos.count': 'Videos',
+    'videos.viceChampion': 'Vize-Meister',
+    'videos.shows': 'Shows',
     
     // Footer
     'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. Alle Rechte vorbehalten.',
@@ -601,6 +626,11 @@ const translations: Record<Language, Record<string, string>> = {
     // Videos
     'videos.title': 'Vídeos de Performance',
     'videos.subtitle': 'Veja REWD em ação',
+    'videos.music': 'MÚSICA',
+    'videos.videos': 'VÍDEOS',
+    'videos.count': 'Vídeos',
+    'videos.viceChampion': 'Vice-campeão',
+    'videos.shows': 'Shows',
     
     // Footer
     'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. Todos os direitos reservados.',
@@ -694,6 +724,11 @@ const translations: Record<Language, Record<string, string>> = {
     // Videos
     'videos.title': 'パフォーマンス動画',
     'videos.subtitle': 'REWDの活動を見る',
+    'videos.music': '音楽',
+    'videos.videos': '動画',
+    'videos.count': '動画',
+    'videos.viceChampion': '準優勝',
+    'videos.shows': 'ショー',
     
     // Footer
     'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. 全著作権所有。',
@@ -787,6 +822,11 @@ const translations: Record<Language, Record<string, string>> = {
     // Videos
     'videos.title': 'Видео Выступлений',
     'videos.subtitle': 'Смотрите REWD в действии',
+    'videos.music': 'МУЗЫКА',
+    'videos.videos': 'ВИДЕО',
+    'videos.count': 'Видео',
+    'videos.viceChampion': 'Вице-чемпион',
+    'videos.shows': 'Шоу',
     
     // Footer
     'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. Все права защищены.',
@@ -880,6 +920,11 @@ const translations: Record<Language, Record<string, string>> = {
     // Videos
     'videos.title': '表演视频',
     'videos.subtitle': '观看REWD的精彩表演',
+    'videos.music': '音乐',
+    'videos.videos': '视频',
+    'videos.count': '视频',
+    'videos.viceChampion': '亚军',
+    'videos.shows': '表演',
     
     // Footer
     'footer.copyright': '© 2024 REWD - Vincent Söder Willhans. 版权所有。',
