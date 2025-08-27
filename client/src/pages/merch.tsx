@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,10 +9,16 @@ import type { InsertMerchSignup, Product } from "@shared/schema";
 import { Link } from "wouter";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
+import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 
 export default function MerchPage() {
   const [email, setEmail] = useState("");
   const { toast } = useToast();
+
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   // Fetch products from the database
   const { data: products = [], isLoading: productsLoading } = useQuery<Product[]>({
@@ -61,9 +67,10 @@ export default function MerchPage() {
       <main className="pt-24 pb-20 bg-rewd-white">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-16">
-            <h1 className="text-6xl font-black mb-6" data-testid="merch-page-title">
-              REWD Merch Store
-            </h1>
+            <div className="flex items-center justify-center gap-4 mb-6" data-testid="merch-page-title">
+              <img src={rewdLogo} alt="REWD Logo" className="h-16 w-auto" />
+              <h1 className="text-6xl font-black">Merch Store</h1>
+            </div>
             <p className="text-2xl text-gray-600 mb-8" data-testid="merch-page-subtitle">
               Official merchandise from Sweden's top beatboxer
             </p>
