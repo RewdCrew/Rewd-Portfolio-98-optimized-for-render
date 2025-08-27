@@ -1,6 +1,7 @@
 import aboutImage from "@assets/rewd-1_1755701488976.jpg";
 import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import OptimizedImage from "./optimized-image";
 
 export default function AboutSection() {
   const { ref, hasBeenVisible } = useIntersectionObserver();
@@ -43,10 +44,12 @@ export default function AboutSection() {
           </div>
           
           <div className="relative">
-            <img 
+            <OptimizedImage
               src={aboutImage}
               alt="Vincent Söder Willhans (Rewd) portrait" 
               className="rounded-2xl shadow-2xl w-full h-auto hover-scale transition-all duration-300"
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, 50vw"
               data-testid="about-portrait"
             />
             <div className="absolute -bottom-6 -right-6 bg-rewd-red text-rewd-white p-6 rounded-2xl shadow-xl" data-testid="about-achievement-badge">

@@ -1,5 +1,6 @@
 import React from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import OptimizedImage from "./optimized-image";
 import rewdPortrait from "@assets/rewd-1_1755701488976.jpg";
 import rewdStudio from "@assets/rewd-3 (1)_1755701492531.jpg";
 import rewdCompetition from "@assets/DSC_6158_1755701501054.jpg";
@@ -147,10 +148,12 @@ export default function PortfolioSection() {
               data-testid={`portfolio-item-${index}`}
               onClick={(e) => handleClick(e, index)}
             >
-              <img 
-                src={image.src} 
-                alt={image.alt} 
-                className="w-full h-64 object-cover"
+              <OptimizedImage
+                src={image.src}
+                alt={image.alt}
+                className="w-full h-64"
+                loading="lazy"
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
               <div className="absolute inset-0 bg-rewd-red/80 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
                 <p className="text-rewd-white font-bold text-lg" data-testid={`portfolio-title-${index}`}>{image.title}</p>
