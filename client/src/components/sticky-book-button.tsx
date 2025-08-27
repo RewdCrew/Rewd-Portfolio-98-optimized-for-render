@@ -24,8 +24,8 @@ export default function StickyBookButton() {
         <span className="text-lg">Book me!</span>
       </div>
       
-      {/* Pulse animation ring */}
-      <div className="absolute inset-0 bg-rewd-red rounded-full animate-ping opacity-20"></div>
+      {/* Subtle pulse animation ring */}
+      <div className="absolute inset-0 bg-rewd-red rounded-full animate-slow-pulse"></div>
     </button>
   );
 }
