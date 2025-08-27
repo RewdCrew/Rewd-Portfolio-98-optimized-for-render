@@ -915,29 +915,38 @@ function ProductModal({ onSubmit }: { onSubmit: (productData: InsertProduct) => 
                 </FormItem>
               )}
             />
-            <div>
-              <Label className="text-sm font-medium">Product Image</Label>
-              <div className="mt-2">
-                <ObjectUploader
-                  onGetUploadParameters={handleImageUpload}
-                  onComplete={handleUploadComplete}
-                  buttonClassName="w-full"
-                >
-                  <Package className="w-4 h-4 mr-2" />
-                  Upload Product Image
-                </ObjectUploader>
-                {uploadedImageUrl && (
-                  <div className="mt-4">
-                    <img 
-                      src={uploadedImageUrl} 
-                      alt="Uploaded product" 
-                      className="w-32 h-32 object-cover rounded-lg border"
-                      data-testid="uploaded-product-image"
-                    />
-                  </div>
-                )}
-              </div>
-            </div>
+            <FormField
+              control={form.control}
+              name="imageUrl"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Product Image</FormLabel>
+                  <FormControl>
+                    <div className="space-y-2">
+                      <ObjectUploader
+                        onGetUploadParameters={handleImageUpload}
+                        onComplete={handleUploadComplete}
+                        buttonClassName="w-full"
+                      >
+                        <Package className="w-4 h-4 mr-2" />
+                        Upload Product Image
+                      </ObjectUploader>
+                      {uploadedImageUrl && (
+                        <div className="mt-4">
+                          <img 
+                            src={uploadedImageUrl} 
+                            alt="Uploaded product" 
+                            className="w-32 h-32 object-cover rounded-lg border"
+                            data-testid="uploaded-product-image"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <div className="flex justify-end space-x-2 pt-4">
               <Button type="button" variant="outline" onClick={() => setOpen(false)}>
                 Cancel
