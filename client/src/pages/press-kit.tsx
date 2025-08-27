@@ -53,21 +53,9 @@ export default function PressKitPage() {
 
   const technicalRequirements = [
     {
-      category: { en: 'Audio Equipment', sv: 'Ljudutrustning' },
+      category: { en: 'Technical Requirements', sv: 'Tekniska Krav' },
       requirements: [
-        { en: 'Wireless microphone (preferably Shure SM58 or equivalent)', sv: 'Trådlös mikrofon (helst Shure SM58 eller motsvarande)' },
-        { en: 'Audio mixer with EQ capabilities', sv: 'Ljudmixer med EQ-funktioner' },
-        { en: 'Professional sound system (minimum 500W)', sv: 'Professionellt ljudsystem (minimum 500W)' },
-        { en: 'Stage monitors for performer feedback', sv: 'Scenmonitorer för artistfeedback' }
-      ]
-    },
-    {
-      category: { en: 'Stage Setup', sv: 'Scenuppsättning' },
-      requirements: [
-        { en: 'Minimum stage size: 3m x 3m', sv: 'Minsta scenstorlek: 3m x 3m' },
-        { en: 'Professional stage lighting', sv: 'Professionell scenbelysning' },
-        { en: 'Clean backstage area with refreshments', sv: 'Rent backstage-område med förfriskningar' },
-        { en: 'Power outlet within 5m of performance area', sv: 'Eluttag inom 5m från föreställningsområdet' }
+        { en: 'Coming soon', sv: 'Kommer snart' }
       ]
     }
   ];
@@ -125,7 +113,7 @@ export default function PressKitPage() {
       url: new URL('@assets/AfterlightImage_1755701546458.jpeg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPEG',
-      photographer: 'Maria G Nilsson'
+      photographer: 'Yanal'
     },
     {
       id: 7,
@@ -160,22 +148,22 @@ export default function PressKitPage() {
     {
       type: { en: 'Short Bio (50 words)', sv: 'Kort Bio (50 ord)' },
       content: {
-        en: 'Vincent Söder Willhans, known as REWD, is Sweden\'s premier beatboxer and current national champion. With his innovative style blending traditional beatboxing with modern hip-hop elements, REWD has captivated audiences across Scandinavia and established himself as a rising star in the international beatbox community.',
-        sv: 'Vincent Söder Willhans, känd som REWD, är Sveriges främsta beatboxer och nuvarande nationella mästare. Med sin innovativa stil som blandar traditionell beatboxing med moderna hip-hop-element har REWD fängslat publiker över hela Skandinavien och etablerat sig som en stjärna i det internationella beatbox-communityt.'
+        en: 'Coming soon',
+        sv: 'Kommer snart'
       }
     },
     {
       type: { en: 'Medium Bio (150 words)', sv: 'Medellång Bio (150 ord)' },
       content: {
-        en: 'Vincent Söder Willhans, professionally known as REWD, has emerged as one of Sweden\'s most dynamic and innovative beatboxers. Born and raised in Stockholm, REWD discovered his passion for beatboxing at age 15 and quickly developed a unique style that seamlessly blends traditional vocal percussion techniques with contemporary hip-hop influences.\n\nSince turning professional in 2019, REWD has achieved remarkable success, including winning the Swedish Beatbox Championship in 2023 and reaching the semifinals of the prestigious Grand Beatbox Battle in 2022. His performances are characterized by intricate rhythmic patterns, smooth transitions, and an infectious energy that connects with audiences of all ages.\n\nBeyond competitive success, REWD has become a sought-after performer for corporate events, festivals, and private celebrations throughout Scandinavia. His ability to improvise and adapt his performances to different audiences has made him a favorite among event organizers and music enthusiasts alike.',
-        sv: 'Vincent Söder Willhans, professionellt känd som REWD, har framträtt som en av Sveriges mest dynamiska och innovativa beatboxers. Född och uppvuxen i Stockholm upptäckte REWD sin passion för beatboxing vid 15 års ålder och utvecklade snabbt en unik stil som sömlöst blandar traditionella vocal percussion-tekniker med samtida hip-hop-influenser.\n\nSedan han blev professionell 2019 har REWD uppnått anmärkningsvärd framgång, inklusive att vinna Svenska Beatbox-mästerskapet 2023 och nå semifinalen i den prestigefyllda Grand Beatbox Battle 2022. Hans föreställningar kännetecknas av intrikata rytmiska mönster, smidiga övergångar och en smittsam energi som når publiker i alla åldrar.\n\nUtöver tävlingsframgång har REWD blivit en eftertraktad artist för företagsevenemang, festivaler och privata firanden över hela Skandinavien. Hans förmåga att improvisera och anpassa sina föreställningar till olika publiker har gjort honom till en favorit bland eventarrangörer och musikentusiaster.'
+        en: 'Coming soon',
+        sv: 'Kommer snart'
       }
     },
     {
       type: { en: 'Long Bio (300+ words)', sv: 'Lång Bio (300+ ord)' },
       content: {
-        en: 'Vincent Söder Willhans, known professionally as REWD, stands at the forefront of Sweden\'s vibrant beatbox scene as both a champion performer and cultural ambassador for the art form. Born in Stockholm in 1995, REWD\'s journey into beatboxing began during his teenage years when he discovered YouTube videos of international beatbox battles, igniting a passion that would define his career.\n\nWhat sets REWD apart is his distinctive approach to beatboxing, which he describes as "streetwear with soul." His style seamlessly weaves together classic boom-bap patterns with modern trap influences, creating complex polyrhythmic compositions that showcase both technical mastery and emotional depth. This unique sound has earned him recognition not just as a performer, but as an innovator pushing the boundaries of what beatboxing can be.\n\nREWD\'s competitive achievements speak volumes about his skill and dedication. His victory at the 2023 Swedish Beatbox Championship marked a pivotal moment in his career, followed by his impressive semifinal showing at the 2022 Grand Beatbox Battle, where he competed against the world\'s elite beatboxers. Additionally, his triumph at the 2021 Beatbox Battle World Championship solidified his position among the global beatbox elite.\n\nBeyond competition, REWD has built a reputation as one of Scandinavia\'s most versatile performers. His client roster includes major corporations, music festivals, and private events, where his ability to read the room and adapt his performance style has made him indispensable. Whether performing for intimate gatherings or festival crowds of thousands, REWD brings the same level of professionalism and energy.\n\nAs an artist committed to growing the beatbox community, REWD regularly conducts workshops and masterclasses, sharing his knowledge with the next generation of vocal percussionists. His philosophy centers on beatboxing as a universal language that transcends cultural boundaries, bringing people together through the power of rhythm and human creativity.',
-        sv: 'Vincent Söder Willhans, professionellt känd som REWD, står i framkant av Sveriges livliga beatbox-scen som både mästarartist och kulturell ambassadör för konstformen. Född i Stockholm 1995 började REWDs resa in i beatboxing under tonåren när han upptäckte YouTube-videor av internationella beatbox-battles, vilket tände en passion som skulle definiera hans karriär.\n\nDet som utmärker REWD är hans distinkta approach till beatboxing, som han beskriver som "streetwear with soul." Hans stil väver sömlöst samman klassiska boom-bap-mönster med moderna trap-influenser och skapar komplexa polyrhytmiska kompositioner som visar både teknisk mästerskap och emotionellt djup. Detta unika sound har gett honom erkännande inte bara som artist, utan som en innovatör som driver gränserna för vad beatboxing kan vara.\n\nREWDs tävlingsframgångar talar för hans skicklighet och dedikation. Hans seger vid 2023 års Svenska Beatbox-mästerskap markerade ett avgörande ögonblick i hans karriär, följt av hans imponerande semifinalvisning vid 2022 års Grand Beatbox Battle, där han tävlade mot världens elit-beatboxers. Dessutom befäste hans triumf vid 2021 års Beatbox Battle World Championship hans position bland den globala beatbox-eliten.\n\nUtöver tävling har REWD byggt ett rykte som en av Skandinaviens mest mångsidiga artister. Hans kundregister inkluderar stora företag, musikfestivaler och privata evenemang, där hans förmåga att läsa rummet och anpassa sin prestationsstil har gjort honom oumbärlig. Oavsett om han uppträder för intima sammankomster eller festivalälskare av tusentals, tar REWD med samma nivå av professionalism och energi.\n\nSom en artist engagerad i att växa beatbox-communityt håller REWD regelbundet workshops och masterclasses och delar sin kunskap med nästa generation av vokala percussionister. Hans filosofi fokuserar på beatboxing som ett universellt språk som överskrider kulturella gränser och för människor samman genom rytmens kraft och mänsklig kreativitet.'
+        en: 'Coming soon',
+        sv: 'Kommer snart'
       }
     }
   ];
