@@ -1,9 +1,24 @@
 import { sql } from 'drizzle-orm';
-import { db } from './db';
+import { neon } from '@neondatabase/serverless';
+import { drizzle } from 'drizzle-orm/neon-http';
 
 export async function initializeDatabase() {
+  if (!process.env.DATABASE_URL) {
+    console.log('DATABASE_URL not found, using memory storage');
+    return false;
+  }
+
   try {
     console.log('Initializing database tables...');
+    console.log('Using HTTP-based connection for production...');
+    
+    // Use HTTP-based connection which is more reliable in serverless environments
+    const sql_client = neon(process.env.DATABASE_URL);
+    const db = drizzle(sql_client);
+    
+    // Test connection first
+    await db.execute(sql`SELECT 1`);
+    console.log('Database connection successful');
     
     // Create tables if they don't exist
     await db.execute(sql`
@@ -17,6 +32,7 @@ export async function initializeDatabase() {
         updated_at timestamp DEFAULT now()
       )
     `);
+    console.log('Reviews table created/verified');
     
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS merch_signups (
@@ -27,6 +43,7 @@ export async function initializeDatabase() {
         updated_at timestamp DEFAULT now()
       )
     `);
+    console.log('Merch signups table created/verified');
     
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS sessions (
@@ -35,15 +52,23 @@ export async function initializeDatabase() {
         expire timestamp NOT NULL
       )
     `);
+    console.log('Sessions table created/verified');
     
     await db.execute(sql`
       CREATE INDEX IF NOT EXISTS IDX_session_expire ON sessions(expire)
     `);
+    console.log('Session index created/verified');
     
     console.log('Database tables initialized successfully');
     return true;
   } catch (error) {
-    console.log('Database initialization failed, using memory storage:', error instanceof Error ? error.message : 'Unknown error');
+    console.error('Database initialization failed - Full error details:');
+    console.error('Error type:', typeof error);
+    console.error('Error constructor:', error?.constructor?.name);
+    console.error('Error message:', error instanceof Error ? error.message : String(error));
+    console.error('Error stack:', error instanceof Error ? error.stack : 'No stack trace');
+    console.error('Full error object:', JSON.stringify(error, null, 2));
+    console.log('Falling back to memory storage');
     return false;
   }
 }

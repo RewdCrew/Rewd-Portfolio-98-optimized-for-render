@@ -1,26 +1,25 @@
-import { Pool, neonConfig } from '@neondatabase/serverless';
-import { drizzle } from 'drizzle-orm/neon-serverless';
-import ws from "ws";
+import { neon, neonConfig } from '@neondatabase/serverless';
+import { drizzle } from 'drizzle-orm/neon-http';
 import * as schema from "@shared/schema";
 
-// Configure for both development and production
-if (typeof WebSocket === 'undefined') {
-  neonConfig.webSocketConstructor = ws;
-}
-
+// Use HTTP-based connection for better production compatibility
 if (!process.env.DATABASE_URL) {
   throw new Error(
     "DATABASE_URL must be set. Did you forget to provision a database?",
   );
 }
 
-// Enhanced configuration for production
-export const pool = new Pool({ 
-  connectionString: process.env.DATABASE_URL,
-  ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
-  connectionTimeoutMillis: 30000, // 30 seconds timeout
-  idleTimeoutMillis: 60000, // 1 minute idle timeout
-  max: 10 // Max connections
+console.log('Setting up database connection...');
+console.log('Environment:', process.env.NODE_ENV);
+console.log('Database URL exists:', !!process.env.DATABASE_URL);
+
+// Configure for production
+neonConfig.fetchConnectionCache = false; // Disable cache for fresh connections
+
+const sql = neon(process.env.DATABASE_URL, {
+  fetchOptions: {
+    cache: 'no-store',
+  },
 });
 
-export const db = drizzle({ client: pool, schema });
+export const db = drizzle(sql, { schema });
