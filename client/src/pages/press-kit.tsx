@@ -80,7 +80,7 @@ export default function PressKitPage() {
       url: new URL('@assets/_DSC1805_WEBB_1755701336935.jpg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPG',
-      photographer: null
+      photographer: 'Maria G Nilsson'
     },
     {
       id: 2,
@@ -89,7 +89,7 @@ export default function PressKitPage() {
       url: new URL('@assets/_DSC8111_WEBB_1755701524770.jpg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPG',
-      photographer: null
+      photographer: 'Maria G Nilsson'
     },
     {
       id: 3,
@@ -116,7 +116,7 @@ export default function PressKitPage() {
       url: new URL('@assets/DSC_6557_WEBB_1756159207751.jpg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPG',
-      photographer: null
+      photographer: 'Maria G Nilsson'
     },
     {
       id: 6,
@@ -125,7 +125,7 @@ export default function PressKitPage() {
       url: new URL('@assets/AfterlightImage_1755701546458.jpeg', import.meta.url).href,
       resolution: 'High-res',
       format: 'JPEG',
-      photographer: null
+      photographer: 'Maria G Nilsson'
     },
     {
       id: 7,
