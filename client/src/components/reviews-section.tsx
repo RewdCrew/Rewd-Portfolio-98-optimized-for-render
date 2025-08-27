@@ -105,24 +105,24 @@ export default function ReviewsSection() {
   };
 
   return (
-    <section id="reviews" className="py-20 bg-gray-50">
+    <section id="reviews" className="py-20 bg-background dark:bg-rewd-black">
       <div className="container mx-auto px-4 max-w-6xl">
-        <h2 className="text-5xl font-black mb-4 text-center" data-testid="reviews-title">
+        <h2 className="text-5xl font-black mb-4 text-center text-foreground" data-testid="reviews-title">
           Reviews
         </h2>
-        <p className="text-xl text-gray-600 text-center mb-12" data-testid="reviews-subtitle">What people are saying about his performances</p>
+        <p className="text-xl text-muted-foreground text-center mb-12" data-testid="reviews-subtitle">What people are saying about his performances</p>
         
         <div className="grid lg:grid-cols-2 gap-12">
           
           {/* Review Form */}
           <Card className="shadow-lg" data-testid="review-form-card">
             <CardHeader>
-              <h3 className="text-2xl font-bold" data-testid="review-form-title">Leave a Review</h3>
+              <h3 className="text-2xl font-bold text-card-foreground" data-testid="review-form-title">Leave a Review</h3>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label className="block text-sm font-medium mb-2">Your Name</label>
+                  <label className="block text-sm font-medium mb-2 text-card-foreground">Your Name</label>
                   <Input
                     type="text"
                     value={formData.name}
@@ -134,7 +134,7 @@ export default function ReviewsSection() {
                 </div>
                 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Rating</label>
+                  <label className="block text-sm font-medium mb-2 text-card-foreground">Rating</label>
                   <div className="flex space-x-2" data-testid="rating-stars">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
@@ -153,7 +153,7 @@ export default function ReviewsSection() {
                 </div>
                 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Your Review</label>
+                  <label className="block text-sm font-medium mb-2 text-card-foreground">Your Review</label>
                   <Textarea
                     rows={4}
                     value={formData.comment}

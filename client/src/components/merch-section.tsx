@@ -123,10 +123,10 @@ export default function MerchSection() {
                           data-testid={`product-preview-image-${product.id}`}
                         />
                       )}
-                      <h3 className="text-lg font-bold mb-2 group-hover:text-rewd-red transition-colors" data-testid={`product-preview-name-${product.id}`}>
+                      <h3 className="text-lg font-bold mb-2 group-hover:text-rewd-red transition-colors text-card-foreground" data-testid={`product-preview-name-${product.id}`}>
                         {product.name}
                       </h3>
-                      <p className="text-gray-600 mb-3 line-clamp-2" data-testid={`product-preview-description-${product.id}`}>
+                      <p className="text-muted-foreground mb-3 line-clamp-2" data-testid={`product-preview-description-${product.id}`}>
                         {product.description}
                       </p>
                       <p className="text-xl font-bold text-rewd-red" data-testid={`product-preview-price-${product.id}`}>
@@ -149,12 +149,12 @@ export default function MerchSection() {
             </div>
             
             {/* Email Signup Section */}
-            <Card className="bg-gray-50 shadow-lg max-w-2xl mx-auto" data-testid="merch-newsletter-card">
+            <Card className="bg-card shadow-lg max-w-2xl mx-auto" data-testid="merch-newsletter-card">
               <CardContent className="p-8 text-center">
-                <h3 className="text-2xl font-bold mb-4" data-testid="merch-newsletter-title">
+                <h3 className="text-2xl font-bold mb-4 text-card-foreground" data-testid="merch-newsletter-title">
                   Stay Updated
                 </h3>
-                <p className="text-lg text-gray-600 mb-6" data-testid="merch-newsletter-description">
+                <p className="text-lg text-muted-foreground mb-6" data-testid="merch-newsletter-description">
                   Sign up for notifications about new products and exclusive offers!
                 </p>
                 

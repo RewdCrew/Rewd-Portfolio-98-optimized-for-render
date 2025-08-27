@@ -98,7 +98,7 @@ export default function BookingPage() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-background dark:bg-rewd-black">
         <SEOHead 
           title={t('booking.confirmed.title')}
           description={t('booking.confirmed.subtitle')}
@@ -109,10 +109,10 @@ export default function BookingPage() {
           <div className="container mx-auto px-4 py-20">
             <div className="max-w-2xl mx-auto text-center">
               <CheckCircle className="w-20 h-20 text-green-500 mx-auto mb-8" />
-              <h1 className="text-4xl font-bold mb-6">
+              <h1 className="text-4xl font-bold mb-6 text-foreground">
                 {t('booking.received.title')}
               </h1>
-              <p className="text-xl text-gray-600 mb-8">
+              <p className="text-xl text-muted-foreground mb-8">
                 {t('booking.received.description')}
               </p>
               <Button 
@@ -133,7 +133,7 @@ export default function BookingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background dark:bg-rewd-black">
       <SEOHead 
         title={t('booking.title')}
         description={t('booking.subtitle')}
@@ -159,10 +159,10 @@ export default function BookingPage() {
           <div className="container mx-auto px-4">
             <div className="max-w-2xl mx-auto">
               <div className="text-center mb-12">
-                <h2 className="text-3xl font-bold mb-6">
+                <h2 className="text-3xl font-bold mb-6 text-foreground">
                   {t('booking.request.title')}
                 </h2>
-                <p className="text-gray-600">
+                <p className="text-muted-foreground">
                   {t('booking.request.description')}
                 </p>
               </div>

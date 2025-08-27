@@ -150,7 +150,7 @@ export default function PressKitPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background dark:bg-rewd-black">
       <SEOHead 
         title={t('presskit.title')}
         description={t('presskit.subtitle')}
@@ -171,10 +171,10 @@ export default function PressKitPage() {
         </section>
 
         {/* Quick Facts */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-background dark:bg-rewd-black">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-6">
+              <h2 className="text-3xl font-bold mb-6 text-foreground">
                 {t('presskit.quickFacts')}
               </h2>
             </div>
@@ -205,7 +205,7 @@ export default function PressKitPage() {
                 <Card key={index} className="text-center shadow-lg">
                   <CardContent className="p-6">
                     <div className="text-rewd-red mb-4 flex justify-center">{fact.icon}</div>
-                    <h3 className="text-lg font-bold mb-2">{typeof fact.title === 'string' ? t(fact.title) : t(fact.title)}</h3>
+                    <h3 className="text-lg font-bold mb-2 text-card-foreground">{typeof fact.title === 'string' ? t(fact.title) : t(fact.title)}</h3>
                     <p className="text-2xl font-bold text-rewd-red">{fact.value}</p>
                   </CardContent>
                 </Card>
