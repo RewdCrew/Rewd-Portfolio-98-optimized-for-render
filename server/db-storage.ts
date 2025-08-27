@@ -1,7 +1,7 @@
 import { drizzle } from 'drizzle-orm/neon-http';
 import { neon } from '@neondatabase/serverless';
-import { eq } from 'drizzle-orm';
-import { users, reviews, merchSignups, type User, type InsertUser, type Review, type InsertReview, type MerchSignup, type InsertMerchSignup } from "@shared/schema";
+import { eq, asc } from 'drizzle-orm';
+import { users, reviews, merchSignups, products, type User, type InsertUser, type Review, type InsertReview, type MerchSignup, type InsertMerchSignup, type Product, type InsertProduct } from "@shared/schema";
 import { IStorage } from './storage';
 
 export class DbStorage implements IStorage {
@@ -77,5 +77,33 @@ export class DbStorage implements IStorage {
       }
       throw error;
     }
+  }
+
+  async getProducts(): Promise<Product[]> {
+    return await this.db.select().from(products)
+      .where(eq(products.available, true))
+      .orderBy(asc(products.sortOrder));
+  }
+
+  async createProduct(insertProduct: InsertProduct): Promise<Product> {
+    const [product] = await this.db
+      .insert(products)
+      .values(insertProduct)
+      .returning();
+    return product;
+  }
+
+  async updateProduct(id: string, updateData: Partial<InsertProduct>): Promise<Product | undefined> {
+    const [updated] = await this.db
+      .update(products)
+      .set({ ...updateData, updatedAt: new Date() })
+      .where(eq(products.id, id))
+      .returning();
+    return updated;
+  }
+
+  async deleteProduct(id: string): Promise<boolean> {
+    const result = await this.db.delete(products).where(eq(products.id, id));
+    return result.rowCount !== null && result.rowCount > 0;
   }
 }

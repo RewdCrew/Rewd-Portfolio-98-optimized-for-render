@@ -2,10 +2,19 @@ import React, { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { insertProductSchema } from "@shared/schema";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Star, Check, X, Trash2, LogOut, Mail, Copy } from "lucide-react";
-import type { Review, MerchSignup } from "@shared/schema";
+import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package } from "lucide-react";
+import type { Review, MerchSignup, Product, InsertProduct } from "@shared/schema";
+import { ObjectUploader } from "@/components/ObjectUploader";
 import AdminLogin from "@/components/admin-login";
 
 export default function AdminPage() {
@@ -38,6 +47,12 @@ export default function AdminPage() {
     enabled: isAuthenticated,
   });
 
+  const { data: products = [], isLoading: productsLoading, error: productsError } = useQuery<Product[]>({
+    queryKey: ["/api/products"],
+    retry: 1,
+    enabled: isAuthenticated,
+  });
+
   // Handle query errors
   useEffect(() => {
     if (error && isAuthenticated) {
@@ -64,7 +79,15 @@ export default function AdminPage() {
         variant: "destructive",
       });
     }
-  }, [error, merchError, approvedError, toast, isAuthenticated]);
+    if (productsError && isAuthenticated) {
+      console.error('Failed to load products:', productsError);
+      toast({
+        title: "Loading Error",
+        description: "Failed to load products",
+        variant: "destructive",
+      });
+    }
+  }, [error, merchError, approvedError, productsError, toast, isAuthenticated]);
 
   const approveMutation = useMutation({
     mutationFn: async (reviewId: string) => {
@@ -105,6 +128,50 @@ export default function AdminPage() {
       toast({
         title: "Error",
         description: "Failed to delete review",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const createProductMutation = useMutation({
+    mutationFn: async (productData: InsertProduct) => {
+      const response = await apiRequest("POST", "/api/admin/products", productData);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/products"] });
+      toast({
+        title: "Success",
+        description: "Product created successfully",
+      });
+    },
+    onError: (error) => {
+      console.error('Error creating product:', error);
+      toast({
+        title: "Error",
+        description: "Failed to create product",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const deleteProductMutation = useMutation({
+    mutationFn: async (productId: string) => {
+      const response = await apiRequest("DELETE", `/api/admin/products/${productId}`);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/products"] });
+      toast({
+        title: "Success",
+        description: "Product deleted successfully",
+      });
+    },
+    onError: (error) => {
+      console.error('Error deleting product:', error);
+      toast({
+        title: "Error",
+        description: "Failed to delete product",
         variant: "destructive",
       });
     },
@@ -265,6 +332,68 @@ export default function AdminPage() {
             </div>
           </>
         )}
+
+        {/* Products Section */}
+        <div className="mt-16">
+          <div className="flex justify-between items-center mb-8">
+            <h2 className="text-3xl font-bold text-center" data-testid="products-title">
+              📦 Merch Products
+            </h2>
+            <ProductModal onSubmit={createProductMutation.mutate} />
+          </div>
+          
+          {productsLoading ? (
+            <Card data-testid="products-loading">
+              <CardContent className="p-6 text-center text-gray-500">
+                Loading products...
+              </CardContent>
+            </Card>
+          ) : !Array.isArray(products) || products.length === 0 ? (
+            <Card data-testid="no-products">
+              <CardContent className="p-6 text-center text-gray-500">
+                No products added yet. Add your first merch item!
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {products.map((product: Product) => (
+                <Card key={product.id} className="shadow-lg" data-testid={`product-${product.id}`}>
+                  <CardContent className="p-4">
+                    {product.imageUrl && (
+                      <img 
+                        src={product.imageUrl} 
+                        alt={product.name}
+                        className="w-full h-48 object-cover rounded-lg mb-4"
+                        data-testid={`product-image-${product.id}`}
+                      />
+                    )}
+                    <h3 className="font-bold text-lg mb-2" data-testid={`product-name-${product.id}`}>
+                      {product.name}
+                    </h3>
+                    <p className="text-gray-600 mb-2" data-testid={`product-description-${product.id}`}>
+                      {product.description}
+                    </p>
+                    <p className="text-xl font-bold text-rewd-red mb-4" data-testid={`product-price-${product.id}`}>
+                      {product.price} {product.currency}
+                    </p>
+                    <div className="flex justify-end">
+                      <Button
+                        onClick={() => deleteProductMutation.mutate(product.id)}
+                        disabled={deleteProductMutation.isPending}
+                        variant="destructive"
+                        size="sm"
+                        data-testid={`delete-product-${product.id}`}
+                      >
+                        <Trash2 className="w-4 h-4 mr-2" />
+                        Delete
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* Approved Reviews Section */}
         <div className="mt-16">
@@ -457,5 +586,189 @@ export default function AdminPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+// ProductModal component for adding new products
+function ProductModal({ onSubmit }: { onSubmit: (productData: InsertProduct) => void }) {
+  const [open, setOpen] = useState(false);
+  const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
+  const { toast } = useToast();
+
+  const form = useForm<InsertProduct>({
+    resolver: zodResolver(insertProductSchema),
+    defaultValues: {
+      name: "",
+      description: "",
+      price: 0,
+      currency: "SEK",
+      imageUrl: "",
+      available: true,
+      sortOrder: 0,
+    },
+  });
+
+  const handleImageUpload = async () => {
+    try {
+      const response = await fetch('/api/admin/upload-url', { method: 'POST' });
+      if (!response.ok) throw new Error('Failed to get upload URL');
+      const data = await response.json();
+      return {
+        method: "PUT" as const,
+        url: data.uploadURL,
+      };
+    } catch (error) {
+      console.error('Error getting upload URL:', error);
+      throw error;
+    }
+  };
+
+  const handleUploadComplete = (result: any) => {
+    if (result.successful && result.successful.length > 0) {
+      const uploadedFile = result.successful[0];
+      const imageUrl = uploadedFile.uploadURL;
+      setUploadedImageUrl(imageUrl);
+      form.setValue("imageUrl", imageUrl);
+      toast({
+        title: "Success",
+        description: "Image uploaded successfully",
+      });
+    }
+  };
+
+  const onFormSubmit = (data: InsertProduct) => {
+    onSubmit(data);
+    form.reset();
+    setUploadedImageUrl("");
+    setOpen(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button data-testid="add-product-button">
+          <Plus className="w-4 h-4 mr-2" />
+          Add Product
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>Add New Product</DialogTitle>
+        </DialogHeader>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onFormSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Product Name</FormLabel>
+                  <FormControl>
+                    <Input {...field} data-testid="product-name-input" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="description"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Description</FormLabel>
+                  <FormControl>
+                    <Textarea {...field} rows={3} data-testid="product-description-input" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="price"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Price</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number" 
+                        step="0.01"
+                        {...field} 
+                        onChange={(e) => field.onChange(parseFloat(e.target.value))}
+                        data-testid="product-price-input" 
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="currency"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Currency</FormLabel>
+                    <FormControl>
+                      <Input {...field} data-testid="product-currency-input" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <FormField
+              control={form.control}
+              name="sortOrder"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Sort Order</FormLabel>
+                  <FormControl>
+                    <Input 
+                      type="number" 
+                      {...field} 
+                      onChange={(e) => field.onChange(parseInt(e.target.value))}
+                      data-testid="product-sort-input" 
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <div>
+              <Label className="text-sm font-medium">Product Image</Label>
+              <div className="mt-2">
+                <ObjectUploader
+                  onGetUploadParameters={handleImageUpload}
+                  onComplete={handleUploadComplete}
+                  buttonClassName="w-full"
+                >
+                  <Package className="w-4 h-4 mr-2" />
+                  Upload Product Image
+                </ObjectUploader>
+                {uploadedImageUrl && (
+                  <div className="mt-4">
+                    <img 
+                      src={uploadedImageUrl} 
+                      alt="Uploaded product" 
+                      className="w-32 h-32 object-cover rounded-lg border"
+                      data-testid="uploaded-product-image"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="flex justify-end space-x-2 pt-4">
+              <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <Button type="submit" data-testid="save-product-button">
+                Save Product
+              </Button>
+            </div>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
   );
 }

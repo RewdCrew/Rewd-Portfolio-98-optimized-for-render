@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Review, type InsertReview, type MerchSignup, type InsertMerchSignup } from "@shared/schema";
+import { type User, type InsertUser, type Review, type InsertReview, type MerchSignup, type InsertMerchSignup, type Product, type InsertProduct } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -16,17 +16,25 @@ export interface IStorage {
   // Merch signup methods
   getMerchSignups(): Promise<MerchSignup[]>;
   createMerchSignup(signup: InsertMerchSignup): Promise<MerchSignup>;
+  
+  // Product methods
+  getProducts(): Promise<Product[]>;
+  createProduct(product: InsertProduct): Promise<Product>;
+  updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product | undefined>;
+  deleteProduct(id: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
   private reviews: Map<string, Review>;
   private merchSignups: Map<string, MerchSignup>;
+  private products: Map<string, Product>;
 
   constructor() {
     this.users = new Map();
     this.reviews = new Map();
     this.merchSignups = new Map();
+    this.products = new Map();
     console.log('📦 Memory storage initialized - data will persist during app runtime');
   }
 
@@ -111,6 +119,44 @@ export class MemStorage implements IStorage {
     };
     this.merchSignups.set(id, signup);
     return signup;
+  }
+
+  async getProducts(): Promise<Product[]> {
+    return Array.from(this.products.values())
+      .filter(product => product.available)
+      .sort((a, b) => a.sortOrder - b.sortOrder);
+  }
+
+  async createProduct(insertProduct: InsertProduct): Promise<Product> {
+    const id = randomUUID();
+    const now = new Date();
+    const product: Product = { 
+      ...insertProduct, 
+      id,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.products.set(id, product);
+    return product;
+  }
+
+  async updateProduct(id: string, updateData: Partial<InsertProduct>): Promise<Product | undefined> {
+    const existing = this.products.get(id);
+    if (!existing) {
+      return undefined;
+    }
+
+    const updated: Product = {
+      ...existing,
+      ...updateData,
+      updatedAt: new Date(),
+    };
+    this.products.set(id, updated);
+    return updated;
+  }
+
+  async deleteProduct(id: string): Promise<boolean> {
+    return this.products.delete(id);
   }
 }
 

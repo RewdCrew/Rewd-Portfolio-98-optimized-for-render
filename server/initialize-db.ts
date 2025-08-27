@@ -61,6 +61,23 @@ export async function initializeDatabase() {
       )
     `);
     console.log('Merch signups table created/verified');
+
+    // Create products table
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS products (
+        id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
+        name text NOT NULL,
+        description text NOT NULL,
+        price decimal(10,2) NOT NULL,
+        currency text NOT NULL DEFAULT 'SEK',
+        image_url text,
+        available boolean DEFAULT true NOT NULL,
+        sort_order integer DEFAULT 0 NOT NULL,
+        created_at timestamp DEFAULT now() NOT NULL,
+        updated_at timestamp DEFAULT now() NOT NULL
+      )
+    `);
+    console.log('Products table created/verified');
     
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS sessions (
