@@ -781,7 +781,7 @@ function ProductModal({ onSubmit }: { onSubmit: (productData: InsertProduct) => 
     defaultValues: {
       name: "",
       description: "",
-      price: 0,
+      price: "",
       currency: "SEK",
       imageUrl: "",
       available: true,

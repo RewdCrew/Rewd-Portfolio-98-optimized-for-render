@@ -339,7 +339,7 @@ const translations: Record<Language, Record<string, string>> = {
     'booking.received.backHome': 'Tillbaka till Hem',
     'booking.hero.title': 'Boka REWD',
     'booking.hero.description': 'Redo att höja ditt evenemang med beatboxing i världsklass? Låt oss skapa en oförglömlig upplevelse tillsammans.',
-    'booking.request.title': 'Begär en Bokning',
+    'booking.request.title': 'Bokning',
     'booking.request.description': 'Fyll i formuläret nedan så hör jag av mig med en anpassad offert inom 24 timmar.',
     
     // Event Types

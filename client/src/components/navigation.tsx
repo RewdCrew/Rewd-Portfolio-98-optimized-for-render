@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { Link } from "wouter";
 import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 import LanguageSwitcher from "./language-switcher";
+import ThemeToggle from "./theme-toggle";
 import { useLanguage } from "@/contexts/language-context";
 
 export default function Navigation() {
@@ -39,7 +40,8 @@ export default function Navigation() {
             <Link href="/merch" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-merch">{t('navigation.merch')}</Link>
           </div>
           
-          <div className="hidden md:flex items-center">
+          <div className="hidden md:flex items-center space-x-2">
+            <ThemeToggle />
             <LanguageSwitcher />
           </div>
           
@@ -64,7 +66,8 @@ export default function Navigation() {
             <Link href="/booking" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="mobile-nav-booking">{t('navigation.booking')}</Link>
             <a href="/#reviews" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="mobile-nav-reviews">{t('navigation.reviews')}</a>
             <Link href="/merch" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="mobile-nav-merch">{t('navigation.merch')}</Link>
-            <div className="pt-4 border-t border-white/20">
+            <div className="pt-4 border-t border-white/20 space-y-4">
+              <ThemeToggle />
               <LanguageSwitcher />
             </div>
           </div>
