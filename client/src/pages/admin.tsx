@@ -32,6 +32,12 @@ export default function AdminPage() {
     enabled: isAuthenticated, // Only run query when authenticated
   });
 
+  const { data: approvedReviews = [], isLoading: approvedLoading, error: approvedError } = useQuery<Review[]>({
+    queryKey: ["/api/reviews"], // This gets approved reviews
+    retry: 1,
+    enabled: isAuthenticated,
+  });
+
   // Handle query errors
   useEffect(() => {
     if (error && isAuthenticated) {
@@ -50,7 +56,15 @@ export default function AdminPage() {
         variant: "destructive",
       });
     }
-  }, [error, merchError, toast, isAuthenticated]);
+    if (approvedError && isAuthenticated) {
+      console.error('Failed to load approved reviews:', approvedError);
+      toast({
+        title: "Loading Error", 
+        description: "Failed to load approved reviews",
+        variant: "destructive",
+      });
+    }
+  }, [error, merchError, approvedError, toast, isAuthenticated]);
 
   const approveMutation = useMutation({
     mutationFn: async (reviewId: string) => {
@@ -251,6 +265,86 @@ export default function AdminPage() {
             </div>
           </>
         )}
+
+        {/* Approved Reviews Section */}
+        <div className="mt-16">
+          <h2 className="text-3xl font-bold mb-8 text-center" data-testid="approved-reviews-title">
+            ✅ Published Reviews
+          </h2>
+          
+          {approvedLoading ? (
+            <Card data-testid="approved-loading">
+              <CardContent className="p-6 text-center text-gray-500">
+                Loading published reviews...
+              </CardContent>
+            </Card>
+          ) : !Array.isArray(approvedReviews) || approvedReviews.length === 0 ? (
+            <Card data-testid="no-approved-reviews">
+              <CardContent className="p-6 text-center text-gray-500">
+                No published reviews yet.
+              </CardContent>
+            </Card>
+          ) : (
+            <>
+              <div className="mb-6 text-center">
+                <span className="bg-green-600 text-white px-4 py-2 rounded-full font-bold" data-testid="approved-count">
+                  {approvedReviews.length} Published Review{approvedReviews.length !== 1 ? 's' : ''}
+                </span>
+              </div>
+              
+              <div className="space-y-6">
+                {Array.isArray(approvedReviews) && approvedReviews.map((review: Review) => (
+                  <Card key={review.id} className="shadow-lg" data-testid={`approved-review-${review.id}`}>
+                    <CardHeader className="pb-4">
+                      <div className="flex justify-between items-center">
+                        <h3 className="font-bold text-lg" data-testid={`approved-review-name-${review.id}`}>
+                          {review.name}
+                        </h3>
+                        <div className="text-sm text-gray-500">
+                          {formatDate(review.createdAt)}
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="mb-4">
+                        <div className="flex items-center mb-2">
+                          {Array.from({ length: 5 }, (_, i) => (
+                            <Star
+                              key={i}
+                              className={`w-4 h-4 ${
+                                i < review.rating
+                                  ? "text-yellow-400 fill-current"
+                                  : "text-gray-300"
+                              }`}
+                            />
+                          ))}
+                          <span className="ml-2 text-gray-600" data-testid={`approved-review-rating-${review.id}`}>
+                            {review.rating}/5
+                          </span>
+                        </div>
+                        <p className="text-gray-700" data-testid={`approved-review-message-${review.id}`}>
+                          "{review.comment}"
+                        </p>
+                      </div>
+                      
+                      <div className="flex justify-end space-x-2">
+                        <Button
+                          onClick={() => deleteMutation.mutate(review.id)}
+                          disabled={deleteMutation.isPending}
+                          variant="destructive"
+                          data-testid={`delete-approved-button-${review.id}`}
+                        >
+                          <Trash2 className="w-4 h-4 mr-2" />
+                          Remove from Site
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
 
         {/* Merch Signups Section */}
         <div className="mt-16">
