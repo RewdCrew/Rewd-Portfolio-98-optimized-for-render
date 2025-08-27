@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Star, Check, X, Trash2, LogOut } from "lucide-react";
-import type { Review } from "@shared/schema";
+import { Star, Check, X, Trash2, LogOut, Mail, Copy } from "lucide-react";
+import type { Review, MerchSignup } from "@shared/schema";
 import AdminLogin from "@/components/admin-login";
 
 export default function AdminPage() {
@@ -26,7 +26,13 @@ export default function AdminPage() {
     enabled: isAuthenticated, // Only run query when authenticated
   });
 
-  // Handle query error
+  const { data: merchSignups = [], isLoading: merchLoading, error: merchError } = useQuery<MerchSignup[]>({
+    queryKey: ["/api/admin/merch-signups"],
+    retry: 1,
+    enabled: isAuthenticated, // Only run query when authenticated
+  });
+
+  // Handle query errors
   useEffect(() => {
     if (error && isAuthenticated) {
       console.error('Failed to load pending reviews:', error);
@@ -36,7 +42,15 @@ export default function AdminPage() {
         variant: "destructive",
       });
     }
-  }, [error, toast, isAuthenticated]);
+    if (merchError && isAuthenticated) {
+      console.error('Failed to load merch signups:', merchError);
+      toast({
+        title: "Loading Error",
+        description: "Failed to load merch signups",
+        variant: "destructive",
+      });
+    }
+  }, [error, merchError, toast, isAuthenticated]);
 
   const approveMutation = useMutation({
     mutationFn: async (reviewId: string) => {
@@ -237,6 +251,96 @@ export default function AdminPage() {
             </div>
           </>
         )}
+
+        {/* Merch Signups Section */}
+        <div className="mt-16">
+          <h2 className="text-3xl font-bold mb-8 text-center" data-testid="merch-signups-title">
+            📧 Merch Email List
+          </h2>
+          
+          {merchLoading ? (
+            <Card data-testid="merch-loading">
+              <CardContent className="p-6 text-center text-gray-500">
+                Loading email addresses...
+              </CardContent>
+            </Card>
+          ) : !Array.isArray(merchSignups) || merchSignups.length === 0 ? (
+            <Card data-testid="no-merch-signups">
+              <CardContent className="p-6 text-center text-gray-500">
+                No email signups yet.
+              </CardContent>
+            </Card>
+          ) : (
+            <>
+              <div className="mb-6 text-center">
+                <span className="bg-blue-600 text-white px-4 py-2 rounded-full font-bold" data-testid="email-count">
+                  {merchSignups.length} Email{merchSignups.length !== 1 ? 's' : ''} Collected
+                </span>
+              </div>
+              
+              <Card className="shadow-lg" data-testid="email-list">
+                <CardHeader className="pb-4">
+                  <div className="flex justify-between items-center">
+                    <h3 className="font-bold text-lg flex items-center">
+                      <Mail className="w-5 h-5 mr-2" />
+                      Email Addresses
+                    </h3>
+                    <Button
+                      onClick={() => {
+                        const emails = merchSignups.map(signup => signup.email).join(', ');
+                        navigator.clipboard.writeText(emails);
+                        toast({
+                          title: "Copied!",
+                          description: "All email addresses copied to clipboard",
+                        });
+                      }}
+                      variant="outline"
+                      size="sm"
+                      data-testid="copy-all-emails"
+                    >
+                      <Copy className="w-4 h-4 mr-2" />
+                      Copy All
+                    </Button>
+                  </div>
+                </CardHeader>
+                <CardContent className="pt-0">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {merchSignups.map((signup: MerchSignup, index: number) => (
+                      <div 
+                        key={signup.id} 
+                        className="bg-gray-50 p-3 rounded-lg flex items-center justify-between"
+                        data-testid={`email-item-${index}`}
+                      >
+                        <div>
+                          <p className="font-medium text-sm" data-testid={`email-address-${index}`}>
+                            {signup.email}
+                          </p>
+                          <p className="text-xs text-gray-500" data-testid={`email-date-${index}`}>
+                            {formatDate(signup.createdAt)}
+                          </p>
+                        </div>
+                        <Button
+                          onClick={() => {
+                            navigator.clipboard.writeText(signup.email);
+                            toast({
+                              title: "Copied!",
+                              description: "Email copied to clipboard",
+                            });
+                          }}
+                          variant="ghost"
+                          size="sm"
+                          data-testid={`copy-email-${index}`}
+                        >
+                          <Copy className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </>
+          )}
+        </div>
         
         <div className="mt-12 text-center space-x-4">
           <Button

@@ -81,6 +81,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin: Get all merch signups (email addresses)
+  app.get("/api/admin/merch-signups", async (req, res) => {
+    try {
+      const signups = await storage.getMerchSignups();
+      res.json(signups);
+    } catch (error) {
+      console.error('Error fetching merch signups:', error);
+      res.status(500).json({ message: "Failed to fetch merch signups" });
+    }
+  });
+
   // Create merch signup
   app.post("/api/merch-signup", async (req, res) => {
     try {
