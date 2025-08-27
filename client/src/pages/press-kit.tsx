@@ -163,23 +163,23 @@ export default function PressKitPage() {
               {[
                 {
                   icon: <Award className="w-8 h-8" />,
-                  title: { en: 'Swedish Champion', sv: 'Svensk Mästare' },
-                  value: '2023',
+                  title: { en: 'Vice Champion', sv: 'Vice Mästare' },
+                  value: '2024',
                 },
                 {
                   icon: <Users className="w-8 h-8" />,
                   title: { en: 'Performances', sv: 'Föreställningar' },
-                  value: '500+',
+                  value: '50+',
                 },
                 {
                   icon: <Calendar className="w-8 h-8" />,
                   title: { en: 'Years Professional', sv: 'År Professionell' },
-                  value: '5+',
+                  value: '7',
                 },
                 {
                   icon: <Music className="w-8 h-8" />,
                   title: { en: 'Style', sv: 'Stil' },
-                  value: t({ en: 'Hip-Hop Fusion', sv: 'Hip-Hop Fusion' }),
+                  value: t({ en: 'Hip-Hop / EDM', sv: 'Hip-Hop / EDM' }),
                 },
               ].map((fact, index) => (
                 <Card key={index} className="text-center shadow-lg">
