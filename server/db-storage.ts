@@ -1,7 +1,9 @@
 import { drizzle } from 'drizzle-orm/neon-http';
+import { drizzle as drizzleNode } from 'drizzle-orm/node-postgres';
 import { neon } from '@neondatabase/serverless';
 import { eq, asc } from 'drizzle-orm';
 import { randomUUID } from 'crypto';
+import { Pool } from 'pg';
 import { 
   users, reviews, merchSignups, products, bookings, competitions, videos,
   type User, type InsertUser, 
@@ -22,8 +24,30 @@ export class DbStorage implements IStorage {
       throw new Error("DATABASE_URL environment variable is required");
     }
     
-    const sql = neon(process.env.DATABASE_URL);
-    this.db = drizzle(sql);
+    // Detect database type and use appropriate client
+    const databaseUrl = process.env.DATABASE_URL;
+    const isRenderPostgres = databaseUrl.includes('render.com') || databaseUrl.includes('frankfurt-postgres');
+    const isNeonPostgres = databaseUrl.includes('neon.tech') || databaseUrl.includes('neon.') || process.env.NODE_ENV === 'development';
+    
+    if (isRenderPostgres) {
+      // Use node-postgres for Render PostgreSQL
+      console.log('🔗 Using node-postgres client for Render PostgreSQL');
+      const pool = new Pool({
+        connectionString: databaseUrl,
+        ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
+      });
+      this.db = drizzleNode(pool);
+    } else if (isNeonPostgres) {
+      // Use Neon client for Neon database
+      console.log('🔗 Using Neon client for Neon database');
+      const sql = neon(databaseUrl);
+      this.db = drizzle(sql);
+    } else {
+      // Default to Neon client
+      console.log('🔗 Using default Neon client');
+      const sql = neon(databaseUrl);
+      this.db = drizzle(sql);
+    }
     
     // Initialize with sample data if empty
     this.initializeSampleData();
