@@ -1,6 +1,8 @@
 import { sql } from 'drizzle-orm';
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
+import { drizzle as drizzleNode } from 'drizzle-orm/node-postgres';
+import { Pool } from 'pg';
 
 export async function initializeDatabase() {
   if (!process.env.DATABASE_URL) {
@@ -20,17 +22,31 @@ export async function initializeDatabase() {
     console.log('URL starts with postgresql:', url.startsWith('postgresql://'));
     console.log('URL contains frankfurt:', url.includes('frankfurt'));
     
-    // Use HTTP-based connection which is more reliable in serverless environments
-    console.log('Creating Neon client...');
-    const sql_client = neon(process.env.DATABASE_URL, {
-      fetchOptions: {
-        cache: 'no-store',
-        timeout: 30000, // 30 second timeout
-      },
-    });
+    // Detect database type and use appropriate client
+    const databaseUrl = process.env.DATABASE_URL;
+    const isRenderPostgres = databaseUrl.includes('render.com') || databaseUrl.includes('frankfurt-postgres');
+    const isNeonPostgres = databaseUrl.includes('neon.tech') || databaseUrl.includes('neon.');
     
-    console.log('Creating Drizzle instance...');
-    const db = drizzle(sql_client);
+    let db;
+    if (isRenderPostgres) {
+      // Use node-postgres for Render PostgreSQL
+      console.log('Creating node-postgres client for Render PostgreSQL...');
+      const pool = new Pool({
+        connectionString: databaseUrl,
+        ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
+      });
+      db = drizzleNode(pool);
+    } else {
+      // Use Neon client for Neon database or default
+      console.log('Creating Neon client...');
+      const sql_client = neon(databaseUrl, {
+        fetchOptions: {
+          cache: 'no-store',
+          timeout: 30000, // 30 second timeout
+        },
+      });
+      db = drizzle(sql_client);
+    }
     
     // Test connection first with timeout
     console.log('Testing database connection...');
