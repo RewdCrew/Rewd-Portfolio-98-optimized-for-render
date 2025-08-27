@@ -171,56 +171,6 @@ export default function BookingPage() {
           </div>
         </section>
 
-        {/* Services Overview */}
-        <section className="py-20 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold mb-6">
-                {t({ en: 'Services & Pricing', sv: 'Tjänster & Priser' })}
-              </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
-                {t({ 
-                  en: 'Professional beatboxing services tailored to your event needs',
-                  sv: 'Professionella beatbox-tjänster anpassade efter dina evenemangsbehov'
-                })}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[
-                {
-                  icon: <Users className="w-8 h-8" />,
-                  title: { en: 'Private Events', sv: 'Privata Evenemang' },
-                  description: { en: 'Birthdays, weddings, private parties', sv: 'Födelsedagar, bröllop, privata fester' },
-                  price: { en: 'From 3,000 SEK', sv: 'Från 3 000 SEK' },
-                },
-                {
-                  icon: <Star className="w-8 h-8" />,
-                  title: { en: 'Corporate Events', sv: 'Företagsevenemang' },
-                  description: { en: 'Team building, product launches, conferences', sv: 'Teambuilding, produktlanseringar, konferenser' },
-                  price: { en: 'From 5,000 SEK', sv: 'Från 5 000 SEK' },
-                },
-                {
-                  icon: <Calendar className="w-8 h-8" />,
-                  title: { en: 'Festivals & Competitions', sv: 'Festivaler & Tävlingar' },
-                  description: { en: 'Music festivals, beatbox battles, showcases', sv: 'Musikfestivaler, beatbox-battles, showcases' },
-                  price: { en: 'Custom pricing', sv: 'Anpassad prissättning' },
-                },
-              ].map((service, index) => (
-                <Card key={index} className="shadow-lg hover:shadow-xl transition-shadow">
-                  <CardHeader>
-                    <div className="text-rewd-red mb-4">{service.icon}</div>
-                    <CardTitle className="text-xl">{t(service.title)}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-gray-600 mb-4">{t(service.description)}</p>
-                    <p className="text-lg font-bold text-rewd-red">{t(service.price)}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* Booking Form */}
         <section className="py-20">
