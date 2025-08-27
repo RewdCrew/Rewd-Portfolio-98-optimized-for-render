@@ -35,20 +35,10 @@ export default function PressKitPage() {
 
   const achievements = [
     { 
-      title: { en: 'Swedish Beatbox Champion', sv: 'Svensk Beatbox-mästare' },
-      year: '2023',
-      category: { en: 'National Championship', sv: 'Nationellt Mästerskap' }
-    },
-    { 
-      title: { en: 'Grand Beatbox Battle Semifinalist', sv: 'Grand Beatbox Battle Semifinalist' },
-      year: '2022',
-      category: { en: 'International Competition', sv: 'Internationell Tävling' }
-    },
-    { 
-      title: { en: 'Beatbox Battle World Champion', sv: 'Beatbox Battle Världsmästare' },
-      year: '2021',
-      category: { en: 'World Championship', sv: 'Världsmästerskap' }
-    },
+      title: { en: 'Coming soon', sv: 'Kommer snart' },
+      year: '',
+      category: { en: '', sv: '' }
+    }
   ];
 
   const technicalRequirements = [
