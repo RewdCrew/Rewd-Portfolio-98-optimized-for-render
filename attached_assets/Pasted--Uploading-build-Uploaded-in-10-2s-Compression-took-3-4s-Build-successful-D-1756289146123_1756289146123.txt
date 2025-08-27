@@ -1,0 +1,50 @@
+==> Uploading build...
+==> Uploaded in 10.2s. Compression took 3.4s
+==> Build successful 🎉
+==> Deploying...
+==> Running 'node dist/migrate.js && NODE_ENV=production node dist/index.js'
+Running database migrations...
+Migration failed: NeonDbError: Error connecting to database: fetch failed
+    at execute (file:///opt/render/project/src/node_modules/@neondatabase/serverless/index.mjs:1549:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async migrate (file:///opt/render/project/src/node_modules/drizzle-orm/neon-http/migrator.js:14:3)
+App will start with memory storage as fallback
+    at async runMigrations (file:///opt/render/project/src/dist/migrate.js:14:5) {
+  severity: undefined,
+  code: undefined,
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: undefined,
+  line: undefined,
+  routine: undefined,
+  sourceError: TypeError: fetch failed
+      at node:internal/deps/undici/undici:13510:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async execute (file:///opt/render/project/src/node_modules/@neondatabase/serverless/index.mjs:1548:15)
+      at async migrate (file:///opt/render/project/src/node_modules/drizzle-orm/neon-http/migrator.js:14:3)
+      at async runMigrations (file:///opt/render/project/src/dist/migrate.js:14:5) {
+    [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.frankfurt-postgres.render.com:443, timeout: 10000ms)
+        at onConnectTimeout (node:internal/deps/undici/undici:2602:28)
+        at Immediate._onImmediate (node:internal/deps/undici/undici:2583:11)
+        at process.processImmediate (node:internal/timers:485:21) {
+      code: 'UND_ERR_CONNECT_TIMEOUT'
+    }
+  }
+}
+10:05:22 AM [express] serving on port 10000
+==> Your service is live 🎉
+==> 
+==> ///////////////////////////////////////////////////////////
+==> 
+==> Available at your primary URL https://www.rewd.se + 2 more domains
+==> 
+==> ///////////////////////////////////////////////////////////
