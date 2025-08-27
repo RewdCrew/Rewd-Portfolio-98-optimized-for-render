@@ -65,52 +65,43 @@ export default function BookingPage() {
     onSuccess: () => {
       setIsSubmitted(true);
       toast({
-        title: t({ en: 'Booking Request Sent!', sv: 'Bokningsförfrågan Skickad!' }),
-        description: t({ 
-          en: 'Thank you for your interest! I\'ll get back to you within 24 hours.',
-          sv: 'Tack för ditt intresse! Jag hör av mig inom 24 timmar.'
-        }),
+        title: t('booking.form.success.title'),
+        description: t('booking.form.success.description'),
       });
     },
     onError: () => {
       toast({
-        title: t({ en: 'Error', sv: 'Fel' }),
-        description: t({ 
-          en: 'Failed to send booking request. Please try again.',
-          sv: 'Kunde inte skicka bokningsförfrågan. Försök igen.'
-        }),
+        title: t('booking.form.error.title'),
+        description: t('booking.form.error.description'),
         variant: 'destructive',
       });
     },
   });
 
   const eventTypes = [
-    { value: 'private', label: { en: 'Private Event', sv: 'Privat Evenemang' } },
-    { value: 'corporate', label: { en: 'Corporate Event', sv: 'Företagsevenemang' } },
-    { value: 'festival', label: { en: 'Festival/Competition', sv: 'Festival/Tävling' } },
-    { value: 'workshop', label: { en: 'Workshop/Lesson', sv: 'Workshop/Lektion' } },
-    { value: 'recording', label: { en: 'Recording Session', sv: 'Inspelningssession' } },
-    { value: 'other', label: { en: 'Other', sv: 'Annat' } },
+    { value: 'private', labelKey: 'booking.form.eventTypes.private' },
+    { value: 'corporate', labelKey: 'booking.form.eventTypes.corporate' },
+    { value: 'festival', labelKey: 'booking.form.eventTypes.festival' },
+    { value: 'workshop', labelKey: 'booking.form.eventTypes.workshop' },
+    { value: 'recording', labelKey: 'booking.form.eventTypes.recording' },
+    { value: 'other', labelKey: 'booking.form.eventTypes.other' },
   ];
 
   const durations = [
-    { value: '30', label: { en: '30 minutes', sv: '30 minuter' } },
-    { value: '60', label: { en: '1 hour', sv: '1 timme' } },
-    { value: '90', label: { en: '1.5 hours', sv: '1,5 timme' } },
-    { value: '120', label: { en: '2 hours', sv: '2 timmar' } },
-    { value: '180', label: { en: '3 hours', sv: '3 timmar' } },
-    { value: 'custom', label: { en: 'Custom', sv: 'Anpassad' } },
+    { value: '30', labelKey: 'booking.form.durations.30min' },
+    { value: '60', labelKey: 'booking.form.durations.1hour' },
+    { value: '90', labelKey: 'booking.form.durations.1_5hour' },
+    { value: '120', labelKey: 'booking.form.durations.2hours' },
+    { value: '180', labelKey: 'booking.form.durations.3hours' },
+    { value: 'custom', labelKey: 'booking.form.durations.custom' },
   ];
 
   if (isSubmitted) {
     return (
       <div className="min-h-screen bg-white">
         <SEOHead 
-          title={t({ en: 'Booking Confirmed - REWD', sv: 'Bokning Bekräftad - REWD' })}
-          description={t({ 
-            en: 'Thank you for your booking request! REWD will contact you soon.',
-            sv: 'Tack för din bokningsförfrågan! REWD kommer att kontakta dig snart.'
-          })}
+          title={t('booking.confirmed.title')}
+          description={t('booking.confirmed.subtitle')}
         />
         <Navigation />
         
@@ -119,20 +110,17 @@ export default function BookingPage() {
             <div className="max-w-2xl mx-auto text-center">
               <CheckCircle className="w-20 h-20 text-green-500 mx-auto mb-8" />
               <h1 className="text-4xl font-bold mb-6">
-                {t({ en: 'Booking Request Received!', sv: 'Bokningsförfrågan Mottagen!' })}
+                {t('booking.received.title')}
               </h1>
               <p className="text-xl text-gray-600 mb-8">
-                {t({ 
-                  en: 'Thank you for your interest in booking REWD! Your request has been sent and you\'ll receive a response within 24 hours.',
-                  sv: 'Tack för ditt intresse att boka REWD! Din förfrågan har skickats och du får svar inom 24 timmar.'
-                })}
+                {t('booking.received.description')}
               </p>
               <Button 
                 onClick={() => window.location.href = '/'}
                 className="bg-rewd-red hover:bg-red-700"
                 data-testid="button-back-home"
               >
-                {t({ en: 'Back to Home', sv: 'Tillbaka till Hem' })}
+                {t('booking.received.backHome')}
               </Button>
             </div>
           </div>
@@ -147,11 +135,8 @@ export default function BookingPage() {
   return (
     <div className="min-h-screen bg-white">
       <SEOHead 
-        title={t({ en: 'Book REWD - Professional Beatboxing Services', sv: 'Boka REWD - Professionella Beatbox-tjänster' })}
-        description={t({ 
-          en: 'Book REWD for your next event. Professional beatboxing performances for private events, corporate functions, festivals, and more.',
-          sv: 'Boka REWD för ditt nästa evenemang. Professionella beatbox-föreställningar för privata evenemang, företagsfunktioner, festivaler och mer.'
-        })}
+        title={t('booking.title')}
+        description={t('booking.subtitle')}
       />
       <Navigation />
       
@@ -160,13 +145,10 @@ export default function BookingPage() {
         <section className="bg-gradient-to-r from-rewd-black to-gray-900 text-white py-20">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-5xl font-bold mb-6">
-              {t({ en: 'Book REWD', sv: 'Boka REWD' })}
+              {t('booking.hero.title')}
             </h1>
             <p className="text-xl max-w-3xl mx-auto">
-              {t({ 
-                en: 'Ready to elevate your event with world-class beatboxing? Let\'s create an unforgettable experience together.',
-                sv: 'Redo att höja ditt evenemang med beatboxing i världsklass? Låt oss skapa en oförglömlig upplevelse tillsammans.'
-              })}
+              {t('booking.hero.description')}
             </p>
           </div>
         </section>
@@ -178,13 +160,10 @@ export default function BookingPage() {
             <div className="max-w-2xl mx-auto">
               <div className="text-center mb-12">
                 <h2 className="text-3xl font-bold mb-6">
-                  {t({ en: 'Request a Booking', sv: 'Begär en Bokning' })}
+                  {t('booking.request.title')}
                 </h2>
                 <p className="text-gray-600">
-                  {t({ 
-                    en: 'Fill out the form below and I\'ll get back to you with a custom quote within 24 hours.',
-                    sv: 'Fyll i formuläret nedan så hör jag av mig med en anpassad offert inom 24 timmar.'
-                  })}
+                  {t('booking.request.description')}
                 </p>
               </div>
 
@@ -201,7 +180,7 @@ export default function BookingPage() {
                           name="name"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>{t({ en: 'Full Name', sv: 'Fullständigt Namn' })}</FormLabel>
+                              <FormLabel>{t('booking.form.name')}</FormLabel>
                               <FormControl>
                                 <Input {...field} data-testid="input-name" />
                               </FormControl>
@@ -215,7 +194,7 @@ export default function BookingPage() {
                           name="email"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>{t({ en: 'Email', sv: 'E-post' })}</FormLabel>
+                              <FormLabel>{t('booking.form.email')}</FormLabel>
                               <FormControl>
                                 <Input type="email" {...field} data-testid="input-email" />
                               </FormControl>
@@ -231,7 +210,7 @@ export default function BookingPage() {
                           name="phone"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>{t({ en: 'Phone (Optional)', sv: 'Telefon (Valfritt)' })}</FormLabel>
+                              <FormLabel>{t('booking.form.phone')}</FormLabel>
                               <FormControl>
                                 <Input {...field} data-testid="input-phone" />
                               </FormControl>
@@ -245,17 +224,17 @@ export default function BookingPage() {
                           name="eventType"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>{t({ en: 'Event Type', sv: 'Typ av Evenemang' })}</FormLabel>
+                              <FormLabel>{t('booking.form.eventType')}</FormLabel>
                               <Select onValueChange={field.onChange} defaultValue={field.value}>
                                 <FormControl>
                                   <SelectTrigger data-testid="select-event-type">
-                                    <SelectValue placeholder={t({ en: 'Select event type', sv: 'Välj typ av evenemang' })} />
+                                    <SelectValue placeholder={t('booking.form.selectEventType')} />
                                   </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
                                   {eventTypes.map((type) => (
                                     <SelectItem key={type.value} value={type.value}>
-                                      {t(type.label)}
+                                      {t(type.labelKey)}
                                     </SelectItem>
                                   ))}
                                 </SelectContent>
@@ -272,7 +251,7 @@ export default function BookingPage() {
                           name="eventDate"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>{t({ en: 'Event Date', sv: 'Datum för Evenemang' })}</FormLabel>
+                              <FormLabel>{t('booking.form.eventDate')}</FormLabel>
                               <FormControl>
                                 <Input type="date" {...field} data-testid="input-event-date" />
                               </FormControl>
@@ -286,17 +265,17 @@ export default function BookingPage() {
                           name="duration"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>{t({ en: 'Duration', sv: 'Varaktighet' })}</FormLabel>
+                              <FormLabel>{t('booking.form.duration')}</FormLabel>
                               <Select onValueChange={field.onChange} defaultValue={field.value}>
                                 <FormControl>
                                   <SelectTrigger data-testid="select-duration">
-                                    <SelectValue placeholder={t({ en: 'Select duration', sv: 'Välj varaktighet' })} />
+                                    <SelectValue placeholder={t('booking.form.selectDuration')} />
                                   </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
                                   {durations.map((duration) => (
                                     <SelectItem key={duration.value} value={duration.value}>
-                                      {t(duration.label)}
+                                      {t(duration.labelKey)}
                                     </SelectItem>
                                   ))}
                                 </SelectContent>
@@ -312,9 +291,9 @@ export default function BookingPage() {
                         name="location"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>{t({ en: 'Event Location', sv: 'Plats för Evenemang' })}</FormLabel>
+                            <FormLabel>{t('booking.form.location')}</FormLabel>
                             <FormControl>
-                              <Input {...field} placeholder={t({ en: 'City, venue, or address', sv: 'Stad, lokal eller adress' })} data-testid="input-location" />
+                              <Input {...field} placeholder={t('booking.form.locationPlaceholder')} data-testid="input-location" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -326,9 +305,9 @@ export default function BookingPage() {
                         name="budget"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>{t({ en: 'Budget (SEK)', sv: 'Budget (SEK)' })}</FormLabel>
+                            <FormLabel>{t('booking.form.budget')}</FormLabel>
                             <FormControl>
-                              <Input type="number" {...field} placeholder={t({ en: 'Optional', sv: 'Valfritt' })} data-testid="input-budget" />
+                              <Input type="number" {...field} placeholder={t('booking.form.optional')} data-testid="input-budget" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -340,14 +319,11 @@ export default function BookingPage() {
                         name="description"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>{t({ en: 'Event Description', sv: 'Beskrivning av Evenemang' })}</FormLabel>
+                            <FormLabel>{t('booking.form.description')}</FormLabel>
                             <FormControl>
                               <Textarea 
                                 {...field} 
-                                placeholder={t({ 
-                                  en: 'Tell me more about your event, audience, and any specific requirements...',
-                                  sv: 'Berätta mer om ditt evenemang, publik och eventuella specifika krav...'
-                                })}
+                                placeholder={t('booking.form.descriptionPlaceholder')}
                                 className="min-h-[120px]"
                                 data-testid="textarea-description"
                               />
@@ -364,8 +340,8 @@ export default function BookingPage() {
                         data-testid="button-submit-booking"
                       >
                         {mutation.isPending 
-                          ? t({ en: 'Sending Request...', sv: 'Skickar Förfrågan...' })
-                          : t({ en: 'Send Booking Request', sv: 'Skicka Bokningsförfrågan' })
+                          ? t('booking.form.submitting')
+                          : t('booking.form.submit')
                         }
                       </Button>
                     </form>
