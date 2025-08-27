@@ -7,7 +7,7 @@ export default function AboutSection() {
   const { ref, hasBeenVisible } = useIntersectionObserver();
 
   return (
-    <section id="about" className="pt-40 pb-20 bg-rewd-white">
+    <section id="about" className="pt-40 pb-20 bg-background dark:bg-rewd-black">
       <div className="container mx-auto px-4 max-w-6xl">
         <div 
           ref={ref}
@@ -16,10 +16,10 @@ export default function AboutSection() {
           }`}
         >
           <div>
-            <h2 className="text-5xl font-black mb-8" data-testid="about-title">
+            <h2 className="text-5xl font-black mb-8 text-foreground" data-testid="about-title">
               About
             </h2>
-            <div className="text-lg leading-relaxed space-y-6" data-testid="about-content">
+            <div className="text-lg leading-relaxed space-y-6 text-foreground" data-testid="about-content">
               <p><strong className="text-rewd-red">Rewd</strong> is one of Sweden's top beatboxers. He has gathered millions of views across social media.</p>
               
               <p>For the past seven years, he has been performing live on stage, sharing the spotlight with various artists, such as <strong>Dogge Doggelito</strong> and <strong>Trainspotters</strong>.</p>
@@ -30,15 +30,15 @@ export default function AboutSection() {
             <div className="grid grid-cols-3 gap-6 mt-8" data-testid="about-stats">
               <div className="text-center">
                 <div className="text-3xl font-black text-rewd-red mb-2" data-testid="stat-years">7+</div>
-                <div className="text-sm font-medium">Years Performing</div>
+                <div className="text-sm font-medium text-foreground">Years Performing</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-black text-rewd-red mb-2" data-testid="stat-events">50+</div>
-                <div className="text-sm font-medium">Events</div>
+                <div className="text-sm font-medium text-foreground">Events</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-black text-rewd-red mb-2" data-testid="stat-ranking">#2</div>
-                <div className="text-sm font-medium">Sweden 2024</div>
+                <div className="text-sm font-medium text-foreground">Sweden 2024</div>
               </div>
             </div>
           </div>

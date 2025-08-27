@@ -56,23 +56,23 @@ export default function MerchSection() {
   };
 
   return (
-    <section id="merch" className="py-20 bg-rewd-white">
+    <section id="merch" className="py-20 bg-background dark:bg-rewd-black">
       <div className="container mx-auto px-4 max-w-6xl text-center">
-        <h2 className="text-5xl font-black mb-4" data-testid="merch-title">
+        <h2 className="text-5xl font-black mb-4 text-foreground" data-testid="merch-title">
           Merch
         </h2>
-        <p className="text-xl text-gray-600 mb-12" data-testid="merch-subtitle">
+        <p className="text-xl text-muted-foreground mb-12" data-testid="merch-subtitle">
           {products.length > 0 ? "Official REWD merchandise" : "Official merchandise coming soon"}
         </p>
         
         {productsLoading ? (
-          <Card className="bg-gray-100 shadow-lg max-w-4xl mx-auto" data-testid="merch-loading">
+          <Card className="bg-card shadow-lg max-w-4xl mx-auto" data-testid="merch-loading">
             <CardContent className="p-16">
-              <p className="text-lg text-gray-600">Loading products...</p>
+              <p className="text-lg text-muted-foreground">Loading products...</p>
             </CardContent>
           </Card>
         ) : products.length === 0 ? (
-          <Card className="bg-gray-100 shadow-lg max-w-4xl mx-auto" data-testid="merch-coming-soon-card">
+          <Card className="bg-card shadow-lg max-w-4xl mx-auto" data-testid="merch-coming-soon-card">
             <CardContent className="p-16">
               <img 
                 src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 

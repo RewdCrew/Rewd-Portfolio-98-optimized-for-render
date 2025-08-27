@@ -19,19 +19,19 @@ export default function PerformancesSection() {
   ];
 
   return (
-    <section id="performances" className="py-20 bg-rewd-white">
+    <section id="performances" className="py-20 bg-background dark:bg-rewd-black">
       <div className="container mx-auto px-4 max-w-6xl">
-        <h2 className="text-5xl font-black mb-4 text-center" data-testid="performances-title">
+        <h2 className="text-5xl font-black mb-4 text-center text-foreground" data-testid="performances-title">
           Featured <span className="text-rewd-red">Performances</span>
         </h2>
-        <p className="text-xl text-gray-600 text-center mb-12" data-testid="performances-subtitle">Watch his most memorable performances and music videos</p>
+        <p className="text-xl text-muted-foreground text-center mb-12" data-testid="performances-subtitle">Watch his most memorable performances and music videos</p>
         
         <div className="space-y-12">
           
           {/* DreamHack Performance */}
-          <div className="bg-gray-50 rounded-2xl p-8 shadow-lg hover-shadow transition-all duration-300" data-testid="dreamhack-performance">
-            <h3 className="text-2xl font-bold mb-4" data-testid="dreamhack-title">DreamHack Performance for Tyler1</h3>
-            <p className="text-gray-600 mb-6" data-testid="dreamhack-description">A special beatbox performance at DreamHack for the legendary Tyler1</p>
+          <div className="bg-card rounded-2xl p-8 shadow-lg hover-shadow transition-all duration-300" data-testid="dreamhack-performance">
+            <h3 className="text-2xl font-bold mb-4 text-card-foreground" data-testid="dreamhack-title">DreamHack Performance for Tyler1</h3>
+            <p className="text-muted-foreground mb-6" data-testid="dreamhack-description">A special beatbox performance at DreamHack for the legendary Tyler1</p>
             <div className="video-container rounded-xl overflow-hidden shadow-lg">
               <iframe 
                 src="https://www.youtube-nocookie.com/embed/U1GyEgSOaJc?start=1" 
