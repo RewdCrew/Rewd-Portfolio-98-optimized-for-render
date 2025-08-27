@@ -72,7 +72,7 @@ export default function MerchPage() {
               <h1 className="text-6xl font-black">Store</h1>
             </div>
             <p className="text-2xl text-gray-600 mb-8" data-testid="merch-page-subtitle">
-              Streetwear with soul — gear that speaks your vibe
+              Streetwear with soul
             </p>
           </div>
           
