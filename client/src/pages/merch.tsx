@@ -86,7 +86,7 @@ export default function MerchPage() {
               <img src={rewdLogo} alt="REWD Logo" className="h-16 w-auto" />
               <h1 className="text-6xl font-black text-foreground">Store</h1>
             </div>
-            <p className="text-2xl text-muted-foreground mb-8" data-testid="merch-page-subtitle">
+            <p className="text-2xl text-foreground/70 dark:text-foreground/80 mb-8" data-testid="merch-page-subtitle">
               Streetwear with soul
             </p>
           </div>
@@ -107,10 +107,10 @@ export default function MerchPage() {
           ) : filteredProducts.length === 0 ? (
             <Card className="shadow-lg max-w-4xl mx-auto" data-testid="no-products-found">
               <CardContent className="p-8 text-center">
-                <h3 className="text-2xl font-bold mb-4 text-card-foreground">
+                <h3 className="text-2xl font-bold mb-4 text-foreground">
                   {products.length === 0 ? "Store Coming Soon" : "No products found"}
                 </h3>
-                <p className="text-muted-foreground mb-6">
+                <p className="text-foreground/70 dark:text-foreground/80 mb-6">
                   {products.length === 0 
                     ? "Get ready for exclusive REWD merchandise including t-shirts, hoodies, accessories, and more."
                     : "Try adjusting your search or filters to find what you're looking for."
@@ -135,10 +135,10 @@ export default function MerchPage() {
                             data-testid={`product-image-${product.id}`}
                           />
                         )}
-                        <h3 className="text-2xl font-bold mb-3 group-hover:text-rewd-red transition-colors text-card-foreground" data-testid={`product-name-${product.id}`}>
+                        <h3 className="text-2xl font-bold mb-3 group-hover:text-rewd-red transition-colors text-foreground" data-testid={`product-name-${product.id}`}>
                           {product.name}
                         </h3>
-                        <p className="text-muted-foreground mb-6 text-lg" data-testid={`product-description-${product.id}`}>
+                        <p className="text-foreground/70 dark:text-foreground/80 mb-6 text-lg" data-testid={`product-description-${product.id}`}>
                           {product.description}
                         </p>
                         <div className="flex justify-between items-center">
@@ -146,7 +146,7 @@ export default function MerchPage() {
                             {product.price} {product.currency}
                           </p>
                           <Button 
-                            className="bg-rewd-red hover:bg-red-700 text-rewd-white font-bold text-lg px-6 py-3 pointer-events-none"
+                            className="bg-rewd-red hover:bg-red-700 text-white font-bold text-lg px-6 py-3 pointer-events-none"
                             data-testid={`product-buy-${product.id}`}
                           >
                             View Details
@@ -163,10 +163,10 @@ export default function MerchPage() {
           {/* Email Signup Section */}
           <Card className="bg-rewd-red/5 border-rewd-red/20 shadow-lg max-w-3xl mx-auto mt-16" data-testid="merch-newsletter-card">
             <CardContent className="p-12 text-center">
-              <h2 className="text-3xl font-bold mb-4 text-card-foreground" data-testid="merch-newsletter-title">
+              <h2 className="text-3xl font-bold mb-4 text-foreground" data-testid="merch-newsletter-title">
                 Stay in the Loop
               </h2>
-              <p className="text-xl text-muted-foreground mb-8" data-testid="merch-newsletter-description">
+              <p className="text-xl text-foreground/70 dark:text-foreground/80 mb-8" data-testid="merch-newsletter-description">
                 Be the first to know about new releases, exclusive drops, and special offers!
               </p>
               
@@ -182,7 +182,7 @@ export default function MerchPage() {
                 />
                 <Button 
                   type="submit" 
-                  className="bg-rewd-red hover:bg-red-700 text-rewd-white font-bold hover-scale transition-all duration-300 h-12 px-8 text-lg"
+                  className="bg-rewd-red hover:bg-red-700 text-white font-bold hover-scale transition-all duration-300 h-12 px-8 text-lg"
                   disabled={merchSignupMutation.isPending}
                   data-testid="button-merch-notify"
                 >
