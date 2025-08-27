@@ -69,10 +69,10 @@ export default function MerchPage() {
           <div className="text-center mb-16">
             <div className="flex items-center justify-center gap-4 mb-6" data-testid="merch-page-title">
               <img src={rewdLogo} alt="REWD Logo" className="h-16 w-auto" />
-              <h1 className="text-6xl font-black">Merch Store</h1>
+              <h1 className="text-6xl font-black">Store</h1>
             </div>
             <p className="text-2xl text-gray-600 mb-8" data-testid="merch-page-subtitle">
-              Official merchandise from Sweden's top beatboxer
+              Fresh designs that make a statement
             </p>
           </div>
           
