@@ -19,6 +19,7 @@ export interface IStorage {
   
   // Product methods
   getProducts(): Promise<Product[]>;
+  getProduct(id: string): Promise<Product | undefined>;
   createProduct(product: InsertProduct): Promise<Product>;
   updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product | undefined>;
   deleteProduct(id: string): Promise<boolean>;
@@ -127,11 +128,19 @@ export class MemStorage implements IStorage {
       .sort((a, b) => a.sortOrder - b.sortOrder);
   }
 
+  async getProduct(id: string): Promise<Product | undefined> {
+    return this.products.get(id);
+  }
+
   async createProduct(insertProduct: InsertProduct): Promise<Product> {
     const id = randomUUID();
     const now = new Date();
     const product: Product = { 
-      ...insertProduct, 
+      ...insertProduct,
+      currency: insertProduct.currency || 'SEK',
+      imageUrl: insertProduct.imageUrl || null,
+      available: insertProduct.available ?? true,
+      sortOrder: insertProduct.sortOrder ?? 0,
       id,
       createdAt: now,
       updatedAt: now,

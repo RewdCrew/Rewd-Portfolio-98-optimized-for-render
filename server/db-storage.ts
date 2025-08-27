@@ -85,6 +85,11 @@ export class DbStorage implements IStorage {
       .orderBy(asc(products.sortOrder));
   }
 
+  async getProduct(id: string): Promise<Product | undefined> {
+    const result = await this.db.select().from(products).where(eq(products.id, id)).limit(1);
+    return result[0];
+  }
+
   async createProduct(insertProduct: InsertProduct): Promise<Product> {
     const [product] = await this.db
       .insert(products)

@@ -110,7 +110,7 @@ export default function MerchSection() {
             {/* Products Preview Grid - Show first 3 products */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto" data-testid="merch-products-preview">
               {products.slice(0, 3).map((product: Product) => (
-                <Link key={product.id} href="/merch">
+                <Link key={product.id} href={`/product/${product.id}`}>
                   <Card className="shadow-lg hover-scale transition-all duration-300 cursor-pointer group" data-testid={`product-preview-${product.id}`}>
                     <CardContent className="p-4">
                       {product.imageUrl && (

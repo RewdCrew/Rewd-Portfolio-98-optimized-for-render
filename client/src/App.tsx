@@ -8,6 +8,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import AdminPage from "@/pages/admin";
 import MerchPage from "@/pages/merch";
+import ProductPage from "@/pages/product";
 import LoadingScreen from "@/components/loading-screen";
 
 function Router() {
@@ -15,6 +16,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/merch" component={MerchPage} />
+      <Route path="/product/:id" component={ProductPage} />
       <Route path="/admin" component={AdminPage} />
       <Route component={NotFound} />
     </Switch>

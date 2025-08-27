@@ -98,35 +98,37 @@ export default function MerchPage() {
               {/* Products Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" data-testid="merch-products-grid">
                 {products.map((product: Product) => (
-                  <Card key={product.id} className="shadow-lg hover-scale transition-all duration-300" data-testid={`product-card-${product.id}`}>
-                    <CardContent className="p-6">
-                      {product.imageUrl && (
-                        <img 
-                          src={product.imageUrl} 
-                          alt={product.name}
-                          className="w-full h-64 object-cover rounded-lg mb-6"
-                          data-testid={`product-image-${product.id}`}
-                        />
-                      )}
-                      <h3 className="text-2xl font-bold mb-3" data-testid={`product-name-${product.id}`}>
-                        {product.name}
-                      </h3>
-                      <p className="text-gray-600 mb-6 text-lg" data-testid={`product-description-${product.id}`}>
-                        {product.description}
-                      </p>
-                      <div className="flex justify-between items-center">
-                        <p className="text-3xl font-bold text-rewd-red" data-testid={`product-price-${product.id}`}>
-                          {product.price} {product.currency}
+                  <Link key={product.id} href={`/product/${product.id}`}>
+                    <Card className="shadow-lg hover-scale transition-all duration-300 cursor-pointer group" data-testid={`product-card-${product.id}`}>
+                      <CardContent className="p-6">
+                        {product.imageUrl && (
+                          <img 
+                            src={product.imageUrl} 
+                            alt={product.name}
+                            className="w-full h-64 object-cover rounded-lg mb-6"
+                            data-testid={`product-image-${product.id}`}
+                          />
+                        )}
+                        <h3 className="text-2xl font-bold mb-3 group-hover:text-rewd-red transition-colors" data-testid={`product-name-${product.id}`}>
+                          {product.name}
+                        </h3>
+                        <p className="text-gray-600 mb-6 text-lg" data-testid={`product-description-${product.id}`}>
+                          {product.description}
                         </p>
-                        <Button 
-                          className="bg-rewd-red hover:bg-red-700 text-rewd-white font-bold text-lg px-6 py-3"
-                          data-testid={`product-buy-${product.id}`}
-                        >
-                          Buy Now
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
+                        <div className="flex justify-between items-center">
+                          <p className="text-3xl font-bold text-rewd-red" data-testid={`product-price-${product.id}`}>
+                            {product.price} {product.currency}
+                          </p>
+                          <Button 
+                            className="bg-rewd-red hover:bg-red-700 text-rewd-white font-bold text-lg px-6 py-3 pointer-events-none"
+                            data-testid={`product-buy-${product.id}`}
+                          >
+                            View Details
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </Link>
                 ))}
               </div>
             </div>
