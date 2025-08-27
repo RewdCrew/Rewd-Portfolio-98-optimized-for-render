@@ -94,6 +94,25 @@ export async function initializeDatabase() {
       )
     `);
     console.log('Products table created/verified');
+
+    // Create bookings table
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS bookings (
+        id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
+        name text NOT NULL,
+        email text NOT NULL,
+        phone text,
+        event_type text NOT NULL,
+        event_date timestamp NOT NULL,
+        duration integer NOT NULL,
+        location text NOT NULL,
+        description text,
+        budget decimal(10,2),
+        status text NOT NULL DEFAULT 'pending',
+        created_at timestamp DEFAULT now() NOT NULL
+      )
+    `);
+    console.log('Bookings table created/verified');
     
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS sessions (

@@ -1,0 +1,126 @@
+11:56:03 PM [express] GET /api/products 304 in 389ms :: [{"id":"534f21eb-a3b0-4f24-9c4a-e955b3ec3bc1"…
+11:56:03 PM [express] GET /api/products/534f21eb-a3b0-4f24-9c4a-e955b3ec3bc1 200 in 406ms :: {"id":"5…
+11:56:07 PM [express] GET /api/products 304 in 63ms :: [{"id":"534f21eb-a3b0-4f24-9c4a-e955b3ec3bc1",…
+11:56:07 PM [express] GET /api/reviews 304 in 101ms :: [{"id":"17e3d80c-7b3a-4703-b8cd-c9af1679efff",…
+11:56:59 PM [express] GET /api/reviews 304 in 1080ms :: [{"id":"17e3d80c-7b3a-4703-b8cd-c9af1679efff"…
+11:56:59 PM [express] GET /api/admin/reviews/pending 304 in 1256ms :: []
+11:56:59 PM [express] GET /api/products 304 in 1712ms :: [{"id":"534f21eb-a3b0-4f24-9c4a-e955b3ec3bc1…
+Error fetching bookings: error: relation "bookings" does not exist
+    at /opt/render/project/src/node_modules/pg-pool/index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///opt/render/project/src/node_modules/drizzle-orm/node-postgres/session.js:83:22
+    at async DbStorage.getBookings (file:///opt/render/project/src/dist/index.js:304:12)
+    at async file:///opt/render/project/src/dist/index.js:1169:25 {
+  length: 108,
+  severity: 'ERROR',
+  code: '42P01',
+  detail: undefined,
+  hint: undefined,
+  position: '145',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '1449',
+  routine: 'parserOpenTable'
+}
+11:56:59 PM [express] GET /api/bookings 500 in 1721ms :: {"message":"Failed to fetch bookings"}
+11:56:59 PM [express] GET /api/admin/merch-signups 304 in 1822ms :: []
+Error fetching bookings: error: relation "bookings" does not exist
+    at /opt/render/project/src/node_modules/pg-pool/index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///opt/render/project/src/node_modules/drizzle-orm/node-postgres/session.js:83:22
+    at async DbStorage.getBookings (file:///opt/render/project/src/dist/index.js:304:12)
+    at async file:///opt/render/project/src/dist/index.js:1169:25 {
+  length: 108,
+  severity: 'ERROR',
+  code: '42P01',
+  detail: undefined,
+  hint: undefined,
+  position: '145',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '1449',
+  routine: 'parserOpenTable'
+}
+11:57:00 PM [express] GET /api/bookings 500 in 5ms :: {"message":"Failed to fetch bookings"}
+11:57:14 PM [express] GET /api/reviews 304 in 542ms :: [{"id":"17e3d80c-7b3a-4703-b8cd-c9af1679efff",…
+11:57:14 PM [express] GET /api/products 304 in 480ms :: [{"id":"534f21eb-a3b0-4f24-9c4a-e955b3ec3bc1"…
+Error creating booking: ZodError: [
+  {
+    "code": "invalid_type",
+    "expected": "date",
+    "received": "string",
+    "path": [
+      "eventDate"
+    ],
+    "message": "Expected date, received string"
+  },
+  {
+    "code": "invalid_type",
+    "expected": "string",
+    "received": "number",
+    "path": [
+      "budget"
+    ],
+    "message": "Expected string, received number"
+  }
+]
+    at get error (file:///opt/render/project/src/node_modules/zod/lib/index.mjs:587:31)
+    at ZodObject.parse (file:///opt/render/project/src/node_modules/zod/lib/index.mjs:663:22)
+    at file:///opt/render/project/src/dist/index.js:1178:47
+    at Layer.handle [as handle_request] (/opt/render/project/src/node_modules/express/lib/router/layer.js:95:5)
+    at next (/opt/render/project/src/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/opt/render/project/src/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/opt/render/project/src/node_modules/express/lib/router/layer.js:95:5)
+    at /opt/render/project/src/node_modules/express/lib/router/index.js:284:15
+    at Function.process_params (/opt/render/project/src/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/render/project/src/node_modules/express/lib/router/index.js:280:10) {
+  issues: [
+    {
+      code: 'invalid_type',
+      expected: 'date',
+      received: 'string',
+      path: [Array],
+      message: 'Expected date, received string'
+    },
+    {
+      code: 'invalid_type',
+      expected: 'string',
+      received: 'number',
+      path: [Array],
+      message: 'Expected string, received number'
+    }
+  ],
+  addIssue: [Function (anonymous)],
+  addIssues: [Function (anonymous)],
+  errors: [
+    {
+      code: 'invalid_type',
+      expected: 'date',
+      received: 'string',
+      path: [Array],
+      message: 'Expected date, received string'
+    },
+    {
+      code: 'invalid_type',
+      expected: 'string',
+      received: 'number',
+      path: [Array],
+      message: 'Expected string, received number'
+    }
+  ]
+}
+11:57:55 PM [express] POST /api/bookings 400 in 5ms :: {"message":"Invalid booking data","errors":[{"…

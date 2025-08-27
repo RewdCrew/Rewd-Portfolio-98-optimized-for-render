@@ -56,9 +56,9 @@ export default function BookingPage() {
     mutationFn: async (data: BookingForm) => {
       const bookingData = {
         ...data,
-        eventDate: new Date(data.eventDate).toISOString(),
+        eventDate: new Date(data.eventDate),
         duration: parseInt(data.duration),
-        budget: data.budget ? parseFloat(data.budget) : null,
+        budget: data.budget || undefined,
       };
       return apiRequest('POST', '/api/bookings', bookingData);
     },
