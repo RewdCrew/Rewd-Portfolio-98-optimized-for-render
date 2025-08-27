@@ -1,6 +1,7 @@
 import { drizzle } from 'drizzle-orm/neon-http';
 import { neon } from '@neondatabase/serverless';
 import { eq, asc } from 'drizzle-orm';
+import { randomUUID } from 'crypto';
 import { 
   users, reviews, merchSignups, products, bookings, competitions, videos,
   type User, type InsertUser, 
@@ -23,6 +24,96 @@ export class DbStorage implements IStorage {
     
     const sql = neon(process.env.DATABASE_URL);
     this.db = drizzle(sql);
+    
+    // Initialize with sample data if empty
+    this.initializeSampleData();
+  }
+
+  private async initializeSampleData() {
+    try {
+      // Check if we already have data
+      const existingReviews = await this.db.select().from(reviews).limit(1);
+      const existingProducts = await this.db.select().from(products).limit(1);
+      
+      // Only add sample data if database is empty
+      if (existingReviews.length === 0) {
+        await this.db.insert(reviews).values([
+          {
+            id: randomUUID(),
+            name: "Marcus Andersson",
+            rating: 5,
+            comment: "REWD is absolutely incredible! His beatbox skills are out of this world. Watching him perform live was an unforgettable experience.",
+            approved: true,
+            createdAt: new Date('2023-12-01'),
+            updatedAt: new Date('2023-12-01')
+          },
+          {
+            id: randomUUID(),
+            name: "Sofia Johansson", 
+            rating: 5,
+            comment: "Best beatboxer in Sweden, hands down! REWD's performances always leave the crowd speechless. Pure talent and dedication.",
+            approved: true,
+            createdAt: new Date('2023-11-28'),
+            updatedAt: new Date('2023-11-28')
+          },
+          {
+            id: randomUUID(),
+            name: "Erik Lindström",
+            rating: 4,
+            comment: "Amazing skills and stage presence. REWD knows how to work the crowd and deliver an unforgettable show every time.",
+            approved: true,
+            createdAt: new Date('2023-11-25'),
+            updatedAt: new Date('2023-11-25')
+          }
+        ]);
+      }
+
+      if (existingProducts.length === 0) {
+        await this.db.insert(products).values([
+          {
+            id: randomUUID(),
+            name: "REWD Signature Hoodie",
+            description: "Premium quality hoodie featuring REWD's iconic logo. Perfect for beatbox enthusiasts and fans.",
+            price: "599.00",
+            currency: "SEK",
+            category: "clothing",
+            imageUrl: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&h=800&fit=crop",
+            available: true,
+            sortOrder: 1,
+            createdAt: new Date(),
+            updatedAt: new Date()
+          },
+          {
+            id: randomUUID(),
+            name: "REWD Limited Edition T-Shirt",
+            description: "Exclusive t-shirt from REWD's championship collection. Comfortable fit with premium graphics.",
+            price: "349.00",
+            currency: "SEK", 
+            category: "clothing",
+            imageUrl: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&h=800&fit=crop",
+            available: true,
+            sortOrder: 2,
+            createdAt: new Date(),
+            updatedAt: new Date()
+          },
+          {
+            id: randomUUID(),
+            name: "REWD Beatbox Cap",
+            description: "Stylish cap perfect for beatbox sessions and everyday wear. Adjustable fit with embroidered logo.",
+            price: "249.00",
+            currency: "SEK",
+            category: "accessories",
+            imageUrl: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&h=800&fit=crop",
+            available: true,
+            sortOrder: 3,
+            createdAt: new Date(),
+            updatedAt: new Date()
+          }
+        ]);
+      }
+    } catch (error) {
+      console.log('Note: Could not initialize sample data (this is normal if data already exists)');
+    }
   }
 
   async getUser(id: string): Promise<User | undefined> {

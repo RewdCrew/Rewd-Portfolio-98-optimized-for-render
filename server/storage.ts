@@ -432,8 +432,27 @@ export class MemStorage implements IStorage {
 // Use database storage if DATABASE_URL is available, otherwise use memory storage
 import { DbStorage } from './db-storage';
 
-// Initialize with memory storage by default
-export let storage: IStorage = new MemStorage();
+// Initialize storage - will be set by useDbStorage() or fallback to MemStorage
+export let storage: IStorage;
+
+// Try to initialize with database storage first, fallback to memory storage
+export function initializeStorage() {
+  if (process.env.DATABASE_URL) {
+    try {
+      storage = new DbStorage();
+      console.log('✅ Initialized with database storage');
+      return true;
+    } catch (error) {
+      console.log('❌ Failed to initialize database storage, using memory storage');
+      storage = new MemStorage();
+      return false;
+    }
+  } else {
+    storage = new MemStorage();
+    console.log('📦 Initialized with memory storage - no DATABASE_URL provided');
+    return false;
+  }
+}
 
 // Function to switch to database storage when connection is successful
 export function useDbStorage() {
@@ -442,7 +461,10 @@ export function useDbStorage() {
     console.log('✅ Switched to database storage');
     return true;
   } catch (error) {
-    console.log('❌ Failed to switch to database storage, keeping memory storage');
+    console.log('❌ Failed to switch to database storage, keeping current storage');
     return false;
   }
 }
+
+// Initialize storage immediately
+initializeStorage();

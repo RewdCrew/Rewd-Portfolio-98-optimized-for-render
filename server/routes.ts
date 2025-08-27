@@ -11,7 +11,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   const dbConnected = await initializeDatabase();
   
   if (dbConnected) {
-    console.log('✅ Database connected - switching to PostgreSQL storage');
+    console.log('✅ Database connected - using PostgreSQL storage');
     useDbStorage();
   } else {
     console.log('⚠️ Database failed - using memory storage fallback');
