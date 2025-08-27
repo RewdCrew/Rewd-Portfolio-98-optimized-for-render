@@ -1,6 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { storage } from "./storage";
+import { storage, useDbStorage } from "./storage";
 import { insertReviewSchema, insertMerchSignupSchema } from "@shared/schema";
 import { initializeDatabase } from "./initialize-db";
 
@@ -10,7 +10,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   const dbConnected = await initializeDatabase();
   
   if (dbConnected) {
-    console.log('✅ Database connected - using PostgreSQL storage');
+    console.log('✅ Database connected - switching to PostgreSQL storage');
+    useDbStorage();
   } else {
     console.log('⚠️ Database failed - using memory storage fallback');
   }
