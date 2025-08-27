@@ -1,7 +1,16 @@
 import { drizzle } from 'drizzle-orm/neon-http';
 import { neon } from '@neondatabase/serverless';
 import { eq, asc } from 'drizzle-orm';
-import { users, reviews, merchSignups, products, type User, type InsertUser, type Review, type InsertReview, type MerchSignup, type InsertMerchSignup, type Product, type InsertProduct } from "@shared/schema";
+import { 
+  users, reviews, merchSignups, products, bookings, competitions, videos,
+  type User, type InsertUser, 
+  type Review, type InsertReview, 
+  type MerchSignup, type InsertMerchSignup, 
+  type Product, type InsertProduct,
+  type Booking, type InsertBooking,
+  type Competition, type InsertCompetition,
+  type Video, type InsertVideo
+} from "@shared/schema";
 import { IStorage } from './storage';
 
 export class DbStorage implements IStorage {
@@ -109,6 +118,70 @@ export class DbStorage implements IStorage {
 
   async deleteProduct(id: string): Promise<boolean> {
     const result = await this.db.delete(products).where(eq(products.id, id));
+    return result.rowCount !== null && result.rowCount > 0;
+  }
+
+  // Booking methods
+  async getBookings(): Promise<Booking[]> {
+    return await this.db.select().from(bookings).orderBy(bookings.createdAt);
+  }
+
+  async createBooking(booking: InsertBooking): Promise<Booking> {
+    const result = await this.db.insert(bookings).values(booking).returning();
+    return result[0];
+  }
+
+  async updateBookingStatus(id: string, status: string): Promise<Booking | undefined> {
+    const result = await this.db.update(bookings)
+      .set({ status })
+      .where(eq(bookings.id, id))
+      .returning();
+    return result[0];
+  }
+
+  // Competition methods
+  async getCompetitions(): Promise<Competition[]> {
+    return await this.db.select().from(competitions).orderBy(asc(competitions.sortOrder));
+  }
+
+  async createCompetition(competition: InsertCompetition): Promise<Competition> {
+    const result = await this.db.insert(competitions).values(competition).returning();
+    return result[0];
+  }
+
+  async updateCompetition(id: string, updateData: Partial<InsertCompetition>): Promise<Competition | undefined> {
+    const result = await this.db.update(competitions)
+      .set(updateData)
+      .where(eq(competitions.id, id))
+      .returning();
+    return result[0];
+  }
+
+  async deleteCompetition(id: string): Promise<boolean> {
+    const result = await this.db.delete(competitions).where(eq(competitions.id, id));
+    return result.rowCount !== null && result.rowCount > 0;
+  }
+
+  // Video methods
+  async getVideos(): Promise<Video[]> {
+    return await this.db.select().from(videos).orderBy(asc(videos.sortOrder));
+  }
+
+  async createVideo(video: InsertVideo): Promise<Video> {
+    const result = await this.db.insert(videos).values(video).returning();
+    return result[0];
+  }
+
+  async updateVideo(id: string, updateData: Partial<InsertVideo>): Promise<Video | undefined> {
+    const result = await this.db.update(videos)
+      .set(updateData)
+      .where(eq(videos.id, id))
+      .returning();
+    return result[0];
+  }
+
+  async deleteVideo(id: string): Promise<boolean> {
+    const result = await this.db.delete(videos).where(eq(videos.id, id));
     return result.rowCount !== null && result.rowCount > 0;
   }
 }
