@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage, useDbStorage } from "./storage";
-import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema } from "@shared/schema";
+import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema } from "@shared/schema";
 import { initializeDatabase } from "./initialize-db";
 import { ObjectStorageService } from "./objectStorage";
 
@@ -214,6 +214,178 @@ export async function registerRoutes(app: Express): Promise<Server> {
       } else {
         res.status(500).json({ message: "Failed to sign up for merch notifications" });
       }
+    }
+  });
+
+  // Get all bookings
+  app.get("/api/bookings", async (req, res) => {
+    try {
+      const bookings = await storage.getBookings();
+      res.json(bookings);
+    } catch (error) {
+      console.error('Error fetching bookings:', error);
+      res.status(500).json({ message: "Failed to fetch bookings" });
+    }
+  });
+
+  // Create a new booking
+  app.post("/api/bookings", async (req, res) => {
+    try {
+      const bookingData = insertBookingSchema.parse(req.body);
+      const booking = await storage.createBooking(bookingData);
+      res.status(201).json(booking);
+    } catch (error: any) {
+      console.error('Error creating booking:', error);
+      if (error.name === "ZodError") {
+        res.status(400).json({ message: "Invalid booking data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create booking" });
+      }
+    }
+  });
+
+  // Update booking status
+  app.patch("/api/bookings/:id/status", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { status } = req.body;
+      const updatedBooking = await storage.updateBookingStatus(id, status);
+      if (updatedBooking) {
+        res.json(updatedBooking);
+      } else {
+        res.status(404).json({ message: "Booking not found" });
+      }
+    } catch (error) {
+      console.error('Error updating booking status:', error);
+      res.status(500).json({ message: "Failed to update booking status" });
+    }
+  });
+
+  // Get all competitions
+  app.get("/api/competitions", async (req, res) => {
+    try {
+      const competitions = await storage.getCompetitions();
+      res.json(competitions);
+    } catch (error) {
+      console.error('Error fetching competitions:', error);
+      res.status(500).json({ message: "Failed to fetch competitions" });
+    }
+  });
+
+  // Create a new competition (admin)
+  app.post("/api/admin/competitions", async (req, res) => {
+    try {
+      const competitionData = insertCompetitionSchema.parse(req.body);
+      const competition = await storage.createCompetition(competitionData);
+      res.status(201).json(competition);
+    } catch (error: any) {
+      console.error('Error creating competition:', error);
+      if (error.name === "ZodError") {
+        res.status(400).json({ message: "Invalid competition data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create competition" });
+      }
+    }
+  });
+
+  // Update competition (admin)
+  app.put("/api/admin/competitions/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const competitionData = insertCompetitionSchema.partial().parse(req.body);
+      const updatedCompetition = await storage.updateCompetition(id, competitionData);
+      if (updatedCompetition) {
+        res.json(updatedCompetition);
+      } else {
+        res.status(404).json({ message: "Competition not found" });
+      }
+    } catch (error: any) {
+      console.error('Error updating competition:', error);
+      if (error.name === "ZodError") {
+        res.status(400).json({ message: "Invalid competition data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to update competition" });
+      }
+    }
+  });
+
+  // Delete competition (admin)
+  app.delete("/api/admin/competitions/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteCompetition(id);
+      if (deleted) {
+        res.json({ message: "Competition deleted successfully" });
+      } else {
+        res.status(404).json({ message: "Competition not found" });
+      }
+    } catch (error) {
+      console.error('Error deleting competition:', error);
+      res.status(500).json({ message: "Failed to delete competition" });
+    }
+  });
+
+  // Get all videos
+  app.get("/api/videos", async (req, res) => {
+    try {
+      const videos = await storage.getVideos();
+      res.json(videos);
+    } catch (error) {
+      console.error('Error fetching videos:', error);
+      res.status(500).json({ message: "Failed to fetch videos" });
+    }
+  });
+
+  // Create a new video (admin)
+  app.post("/api/admin/videos", async (req, res) => {
+    try {
+      const videoData = insertVideoSchema.parse(req.body);
+      const video = await storage.createVideo(videoData);
+      res.status(201).json(video);
+    } catch (error: any) {
+      console.error('Error creating video:', error);
+      if (error.name === "ZodError") {
+        res.status(400).json({ message: "Invalid video data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create video" });
+      }
+    }
+  });
+
+  // Update video (admin)
+  app.put("/api/admin/videos/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const videoData = insertVideoSchema.partial().parse(req.body);
+      const updatedVideo = await storage.updateVideo(id, videoData);
+      if (updatedVideo) {
+        res.json(updatedVideo);
+      } else {
+        res.status(404).json({ message: "Video not found" });
+      }
+    } catch (error: any) {
+      console.error('Error updating video:', error);
+      if (error.name === "ZodError") {
+        res.status(400).json({ message: "Invalid video data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to update video" });
+      }
+    }
+  });
+
+  // Delete video (admin)
+  app.delete("/api/admin/videos/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteVideo(id);
+      if (deleted) {
+        res.json({ message: "Video deleted successfully" });
+      } else {
+        res.status(404).json({ message: "Video not found" });
+      }
+    } catch (error) {
+      console.error('Error deleting video:', error);
+      res.status(500).json({ message: "Failed to delete video" });
     }
   });
 

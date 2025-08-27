@@ -9,6 +9,10 @@ import Home from "@/pages/home";
 import AdminPage from "@/pages/admin";
 import MerchPage from "@/pages/merch";
 import ProductPage from "@/pages/product";
+import BookingPage from "@/pages/booking";
+import PressKitPage from "@/pages/press-kit";
+import CompetitionsPage from "@/pages/competitions";
+import VideosPage from "@/pages/videos";
 import LoadingScreen from "@/components/loading-screen";
 
 function Router() {
@@ -17,6 +21,10 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/merch" component={MerchPage} />
       <Route path="/product/:id" component={ProductPage} />
+      <Route path="/booking" component={BookingPage} />
+      <Route path="/press-kit" component={PressKitPage} />
+      <Route path="/competitions" component={CompetitionsPage} />
+      <Route path="/videos" component={VideosPage} />
       <Route path="/admin" component={AdminPage} />
       <Route component={NotFound} />
     </Switch>

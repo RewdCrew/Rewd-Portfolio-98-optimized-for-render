@@ -1,4 +1,12 @@
-import { type User, type InsertUser, type Review, type InsertReview, type MerchSignup, type InsertMerchSignup, type Product, type InsertProduct } from "@shared/schema";
+import { 
+  type User, type InsertUser, 
+  type Review, type InsertReview, 
+  type MerchSignup, type InsertMerchSignup, 
+  type Product, type InsertProduct,
+  type Booking, type InsertBooking,
+  type Competition, type InsertCompetition,
+  type Video, type InsertVideo
+} from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -23,6 +31,23 @@ export interface IStorage {
   createProduct(product: InsertProduct): Promise<Product>;
   updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product | undefined>;
   deleteProduct(id: string): Promise<boolean>;
+
+  // Booking methods
+  getBookings(): Promise<Booking[]>;
+  createBooking(booking: InsertBooking): Promise<Booking>;
+  updateBookingStatus(id: string, status: string): Promise<Booking | undefined>;
+
+  // Competition methods
+  getCompetitions(): Promise<Competition[]>;
+  createCompetition(competition: InsertCompetition): Promise<Competition>;
+  updateCompetition(id: string, competition: Partial<InsertCompetition>): Promise<Competition | undefined>;
+  deleteCompetition(id: string): Promise<boolean>;
+
+  // Video methods
+  getVideos(): Promise<Video[]>;
+  createVideo(video: InsertVideo): Promise<Video>;
+  updateVideo(id: string, video: Partial<InsertVideo>): Promise<Video | undefined>;
+  deleteVideo(id: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -30,13 +55,134 @@ export class MemStorage implements IStorage {
   private reviews: Map<string, Review>;
   private merchSignups: Map<string, MerchSignup>;
   private products: Map<string, Product>;
+  private bookings: Map<string, Booking>;
+  private competitions: Map<string, Competition>;
+  private videos: Map<string, Video>;
 
   constructor() {
     this.users = new Map();
     this.reviews = new Map();
     this.merchSignups = new Map();
     this.products = new Map();
+    this.bookings = new Map();
+    this.competitions = new Map();
+    this.videos = new Map();
     console.log('📦 Memory storage initialized - data will persist during app runtime');
+    this.initializeSampleData();
+  }
+
+  private initializeSampleData() {
+    // Add sample competitions
+    const sampleCompetitions: Competition[] = [
+      {
+        id: randomUUID(),
+        title: 'Swedish Beatbox Championship 2023',
+        location: 'Stockholm, Sweden',
+        date: new Date('2023-06-15'),
+        result: 'Winner',
+        description: 'The pinnacle of Swedish beatboxing talent, where REWD claimed the national title with an innovative performance blending traditional techniques with modern hip-hop elements.',
+        videoUrl: 'https://youtube.com/watch?v=dQw4w9WgXcQ',
+        imageUrl: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&h=600&fit=crop',
+        category: 'national',
+        sortOrder: 1,
+        featured: true,
+      },
+      {
+        id: randomUUID(),
+        title: 'Grand Beatbox Battle 2022',
+        location: 'Basel, Switzerland',
+        date: new Date('2022-08-20'),
+        result: 'Semifinalist',
+        description: 'Competing against the world\'s elite beatboxers, REWD reached the semifinals with remarkable performances that showcased technical mastery and creative innovation.',
+        videoUrl: 'https://youtube.com/watch?v=dQw4w9WgXcQ',
+        imageUrl: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&h=600&fit=crop&sat=-20',
+        category: 'international',
+        sortOrder: 2,
+        featured: true,
+      },
+      {
+        id: randomUUID(),
+        title: 'Beatbox Battle World Championship 2021',
+        location: 'Berlin, Germany',
+        date: new Date('2021-10-10'),
+        result: 'World Champion',
+        description: 'A historic victory that put REWD on the global beatbox map, demonstrating exceptional skill and stage presence in the most prestigious competition.',
+        videoUrl: null,
+        imageUrl: null,
+        category: 'international',
+        sortOrder: 3,
+        featured: true,
+      },
+      {
+        id: randomUUID(),
+        title: 'Nordic Beatbox Battle 2022',
+        location: 'Oslo, Norway',
+        date: new Date('2022-03-12'),
+        result: 'Runner-up',
+        description: 'A strong showing against Nordic competitors.',
+        videoUrl: null,
+        imageUrl: null,
+        category: 'national',
+        sortOrder: 4,
+        featured: false,
+      },
+    ];
+
+    sampleCompetitions.forEach(comp => this.competitions.set(comp.id, comp));
+
+    // Add sample videos
+    const sampleVideos: Video[] = [
+      {
+        id: randomUUID(),
+        title: 'Swedish Championship Final Performance',
+        description: 'The winning performance that secured REWD the 2023 Swedish Beatbox Championship title.',
+        youtubeId: 'dQw4w9WgXcQ',
+        category: 'performance',
+        thumbnailUrl: null,
+        duration: '4:32',
+        featured: true,
+        sortOrder: 1,
+        createdAt: new Date('2023-06-16'),
+      },
+      {
+        id: randomUUID(),
+        title: 'Beatbox Tutorial: Basic Techniques',
+        description: 'Learn the fundamental beatbox techniques that form the foundation of advanced performances.',
+        youtubeId: 'dQw4w9WgXcQ',
+        category: 'tutorial',
+        thumbnailUrl: null,
+        duration: '8:45',
+        featured: true,
+        sortOrder: 2,
+        createdAt: new Date('2023-05-10'),
+      },
+      {
+        id: randomUUID(),
+        title: 'Behind the Scenes: Studio Session',
+        description: 'An exclusive look at REWD\'s creative process during a recording session.',
+        youtubeId: 'dQw4w9WgXcQ',
+        category: 'behind-scenes',
+        thumbnailUrl: null,
+        duration: '6:18',
+        featured: true,
+        sortOrder: 3,
+        createdAt: new Date('2023-04-22'),
+      },
+      {
+        id: randomUUID(),
+        title: 'Collaboration with Swedish Hip-Hop Artists',
+        description: 'REWD collaborates with local hip-hop artists for a unique fusion performance.',
+        youtubeId: 'dQw4w9WgXcQ',
+        category: 'collaboration',
+        thumbnailUrl: null,
+        duration: '5:12',
+        featured: false,
+        sortOrder: 4,
+        createdAt: new Date('2023-03-15'),
+      },
+    ];
+
+    sampleVideos.forEach(video => this.videos.set(video.id, video));
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -166,6 +312,108 @@ export class MemStorage implements IStorage {
 
   async deleteProduct(id: string): Promise<boolean> {
     return this.products.delete(id);
+  }
+
+  // Booking methods
+  async getBookings(): Promise<Booking[]> {
+    return Array.from(this.bookings.values())
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
+
+  async createBooking(insertBooking: InsertBooking): Promise<Booking> {
+    const id = randomUUID();
+    const booking: Booking = {
+      ...insertBooking,
+      id,
+      status: 'pending',
+      createdAt: new Date(),
+    };
+    this.bookings.set(id, booking);
+    return booking;
+  }
+
+  async updateBookingStatus(id: string, status: string): Promise<Booking | undefined> {
+    const existing = this.bookings.get(id);
+    if (!existing) {
+      return undefined;
+    }
+
+    const updated: Booking = {
+      ...existing,
+      status,
+    };
+    this.bookings.set(id, updated);
+    return updated;
+  }
+
+  // Competition methods
+  async getCompetitions(): Promise<Competition[]> {
+    return Array.from(this.competitions.values())
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }
+
+  async createCompetition(insertCompetition: InsertCompetition): Promise<Competition> {
+    const id = randomUUID();
+    const competition: Competition = {
+      ...insertCompetition,
+      id,
+    };
+    this.competitions.set(id, competition);
+    return competition;
+  }
+
+  async updateCompetition(id: string, updateData: Partial<InsertCompetition>): Promise<Competition | undefined> {
+    const existing = this.competitions.get(id);
+    if (!existing) {
+      return undefined;
+    }
+
+    const updated: Competition = {
+      ...existing,
+      ...updateData,
+    };
+    this.competitions.set(id, updated);
+    return updated;
+  }
+
+  async deleteCompetition(id: string): Promise<boolean> {
+    return this.competitions.delete(id);
+  }
+
+  // Video methods
+  async getVideos(): Promise<Video[]> {
+    return Array.from(this.videos.values())
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
+
+  async createVideo(insertVideo: InsertVideo): Promise<Video> {
+    const id = randomUUID();
+    const now = new Date();
+    const video: Video = {
+      ...insertVideo,
+      id,
+      createdAt: now,
+    };
+    this.videos.set(id, video);
+    return video;
+  }
+
+  async updateVideo(id: string, updateData: Partial<InsertVideo>): Promise<Video | undefined> {
+    const existing = this.videos.get(id);
+    if (!existing) {
+      return undefined;
+    }
+
+    const updated: Video = {
+      ...existing,
+      ...updateData,
+    };
+    this.videos.set(id, updated);
+    return updated;
+  }
+
+  async deleteVideo(id: string): Promise<boolean> {
+    return this.videos.delete(id);
   }
 }
 
