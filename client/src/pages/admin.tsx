@@ -247,7 +247,7 @@ export default function AdminPage() {
   // Handle error state
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 py-12">
+      <div className="min-h-screen bg-background dark:bg-rewd-black py-12">
         <div className="container mx-auto px-4 max-w-4xl">
           <h1 className="text-4xl font-bold mb-8 text-center text-red-600">
             Admin Panel Error
@@ -280,19 +280,19 @@ export default function AdminPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 py-12">
+      <div className="min-h-screen bg-background dark:bg-rewd-black py-12">
         <div className="container mx-auto px-4 max-w-4xl">
           <h1 className="text-4xl font-bold mb-8 text-center">Review Admin</h1>
-          <div className="text-center text-gray-500">Loading pending reviews...</div>
+          <div className="text-center text-muted-foreground">Loading pending reviews...</div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
+    <div className="min-h-screen bg-background dark:bg-rewd-black py-12">
       <div className="container mx-auto px-4 max-w-4xl">
-        <h1 className="text-4xl font-bold mb-8 text-center" data-testid="admin-title">
+        <h1 className="text-4xl font-bold mb-8 text-center text-foreground" data-testid="admin-title">
           Review Admin
         </h1>
         
@@ -327,17 +327,17 @@ export default function AdminPage() {
                             }`}
                           />
                         ))}
-                        <span className="ml-2 text-sm text-gray-500">({review.rating}/5)</span>
+                        <span className="ml-2 text-sm text-muted-foreground">({review.rating}/5)</span>
                       </div>
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-gray-600 mb-4" data-testid={`review-comment-${review.id}`}>
+                    <p className="text-muted-foreground mb-4" data-testid={`review-comment-${review.id}`}>
                       "{review.comment}"
                     </p>
                     
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-400" data-testid={`review-date-${review.id}`}>
+                      <span className="text-sm text-muted-foreground" data-testid={`review-date-${review.id}`}>
                         Submitted: {formatDate(review.createdAt)}
                       </span>
                       
@@ -380,13 +380,13 @@ export default function AdminPage() {
           
           {productsLoading ? (
             <Card data-testid="products-loading">
-              <CardContent className="p-6 text-center text-gray-500">
+              <CardContent className="p-6 text-center text-muted-foreground">
                 Loading products...
               </CardContent>
             </Card>
           ) : !Array.isArray(products) || products.length === 0 ? (
             <Card data-testid="no-products">
-              <CardContent className="p-6 text-center text-gray-500">
+              <CardContent className="p-6 text-center text-muted-foreground">
                 No products added yet. Add your first merch item!
               </CardContent>
             </Card>
@@ -406,7 +406,7 @@ export default function AdminPage() {
                     <h3 className="font-bold text-lg mb-2" data-testid={`product-name-${product.id}`}>
                       {product.name}
                     </h3>
-                    <p className="text-gray-600 mb-2" data-testid={`product-description-${product.id}`}>
+                    <p className="text-muted-foreground mb-2" data-testid={`product-description-${product.id}`}>
                       {product.description}
                     </p>
                     <p className="text-xl font-bold text-rewd-red mb-4" data-testid={`product-price-${product.id}`}>
@@ -439,13 +439,13 @@ export default function AdminPage() {
           
           {approvedLoading ? (
             <Card data-testid="approved-loading">
-              <CardContent className="p-6 text-center text-gray-500">
+              <CardContent className="p-6 text-center text-muted-foreground">
                 Loading published reviews...
               </CardContent>
             </Card>
           ) : !Array.isArray(approvedReviews) || approvedReviews.length === 0 ? (
             <Card data-testid="no-approved-reviews">
-              <CardContent className="p-6 text-center text-gray-500">
+              <CardContent className="p-6 text-center text-muted-foreground">
                 No published reviews yet.
               </CardContent>
             </Card>
@@ -465,7 +465,7 @@ export default function AdminPage() {
                         <h3 className="font-bold text-lg" data-testid={`approved-review-name-${review.id}`}>
                           {review.name}
                         </h3>
-                        <div className="text-sm text-gray-500">
+                        <div className="text-sm text-muted-foreground">
                           {formatDate(review.createdAt)}
                         </div>
                       </div>
@@ -483,11 +483,11 @@ export default function AdminPage() {
                               }`}
                             />
                           ))}
-                          <span className="ml-2 text-gray-600" data-testid={`approved-review-rating-${review.id}`}>
+                          <span className="ml-2 text-muted-foreground" data-testid={`approved-review-rating-${review.id}`}>
                             {review.rating}/5
                           </span>
                         </div>
-                        <p className="text-gray-700" data-testid={`approved-review-message-${review.id}`}>
+                        <p className="text-foreground" data-testid={`approved-review-message-${review.id}`}>
                           "{review.comment}"
                         </p>
                       </div>
@@ -519,13 +519,13 @@ export default function AdminPage() {
           
           {merchLoading ? (
             <Card data-testid="merch-loading">
-              <CardContent className="p-6 text-center text-gray-500">
+              <CardContent className="p-6 text-center text-muted-foreground">
                 Loading email addresses...
               </CardContent>
             </Card>
           ) : !Array.isArray(merchSignups) || merchSignups.length === 0 ? (
             <Card data-testid="no-merch-signups">
-              <CardContent className="p-6 text-center text-gray-500">
+              <CardContent className="p-6 text-center text-muted-foreground">
                 No email signups yet.
               </CardContent>
             </Card>
@@ -567,14 +567,14 @@ export default function AdminPage() {
                     {merchSignups.map((signup: MerchSignup, index: number) => (
                       <div 
                         key={signup.id} 
-                        className="bg-gray-50 p-3 rounded-lg flex items-center justify-between"
+                        className="bg-card p-3 rounded-lg flex items-center justify-between"
                         data-testid={`email-item-${index}`}
                       >
                         <div>
                           <p className="font-medium text-sm" data-testid={`email-address-${index}`}>
                             {signup.email}
                           </p>
-                          <p className="text-xs text-gray-500" data-testid={`email-date-${index}`}>
+                          <p className="text-xs text-muted-foreground" data-testid={`email-date-${index}`}>
                             {formatDate(signup.createdAt)}
                           </p>
                         </div>
@@ -609,13 +609,13 @@ export default function AdminPage() {
           
           {bookingsLoading ? (
             <Card data-testid="bookings-loading">
-              <CardContent className="p-6 text-center text-gray-500">
+              <CardContent className="p-6 text-center text-muted-foreground">
                 Loading booking requests...
               </CardContent>
             </Card>
           ) : !Array.isArray(bookings) || bookings.length === 0 ? (
             <Card data-testid="no-bookings">
-              <CardContent className="p-6 text-center text-gray-500">
+              <CardContent className="p-6 text-center text-muted-foreground">
                 No booking requests yet.
               </CardContent>
             </Card>
@@ -655,42 +655,42 @@ export default function AdminPage() {
                     <CardContent>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
-                          <p className="text-sm text-gray-500 font-medium">Contact</p>
+                          <p className="text-sm text-muted-foreground font-medium">Contact</p>
                           <p className="font-medium" data-testid={`booking-email-${booking.id}`}>{booking.email}</p>
-                          {booking.phone && <p className="text-sm text-gray-600" data-testid={`booking-phone-${booking.id}`}>{booking.phone}</p>}
+                          {booking.phone && <p className="text-sm text-muted-foreground" data-testid={`booking-phone-${booking.id}`}>{booking.phone}</p>}
                         </div>
                         <div>
-                          <p className="text-sm text-gray-500 font-medium">Event Type</p>
+                          <p className="text-sm text-muted-foreground font-medium">Event Type</p>
                           <p className="font-medium capitalize" data-testid={`booking-type-${booking.id}`}>{booking.eventType}</p>
                         </div>
                         <div>
-                          <p className="text-sm text-gray-500 font-medium">Date & Duration</p>
+                          <p className="text-sm text-muted-foreground font-medium">Date & Duration</p>
                           <p className="font-medium" data-testid={`booking-date-${booking.id}`}>{new Date(booking.eventDate).toLocaleDateString()}</p>
-                          <p className="text-sm text-gray-600" data-testid={`booking-duration-${booking.id}`}>{booking.duration} minutes</p>
+                          <p className="text-sm text-muted-foreground" data-testid={`booking-duration-${booking.id}`}>{booking.duration} minutes</p>
                         </div>
                         <div>
-                          <p className="text-sm text-gray-500 font-medium">Location</p>
+                          <p className="text-sm text-muted-foreground font-medium">Location</p>
                           <p className="font-medium" data-testid={`booking-location-${booking.id}`}>{booking.location}</p>
                         </div>
                       </div>
                       
                       {booking.description && (
                         <div className="mb-4">
-                          <p className="text-sm text-gray-500 font-medium">Description</p>
-                          <p className="text-gray-700" data-testid={`booking-description-${booking.id}`}>"{booking.description}"</p>
+                          <p className="text-sm text-muted-foreground font-medium">Description</p>
+                          <p className="text-foreground" data-testid={`booking-description-${booking.id}`}>"{booking.description}"</p>
                         </div>
                       )}
                       
                       {booking.budget && (
                         <div className="mb-4">
-                          <p className="text-sm text-gray-500 font-medium">Budget</p>
+                          <p className="text-sm text-muted-foreground font-medium">Budget</p>
                           <p className="font-medium text-green-600" data-testid={`booking-budget-${booking.id}`}>{booking.budget} SEK</p>
                         </div>
                       )}
                       
                       <div className="mb-4">
-                        <p className="text-sm text-gray-500 font-medium">Submitted</p>
-                        <p className="text-gray-600" data-testid={`booking-created-${booking.id}`}>{formatDate(booking.createdAt)}</p>
+                        <p className="text-sm text-muted-foreground font-medium">Submitted</p>
+                        <p className="text-muted-foreground" data-testid={`booking-created-${booking.id}`}>{formatDate(booking.createdAt)}</p>
                       </div>
                       
                       <div className="flex justify-end space-x-2">
@@ -750,7 +750,7 @@ export default function AdminPage() {
           <Button
             onClick={() => window.location.href = '/'}
             variant="outline"
-            className="text-gray-600"
+            className="text-muted-foreground"
             data-testid="back-to-site-button"
           >
             Back to Site
