@@ -59,17 +59,20 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
 const translations: Record<Language, Record<string, string>> = {
   en: {
     // Navigation
-    'nav.home': 'Home',
-    'nav.portfolio': 'Portfolio',
-    'nav.videos': 'Videos',
-    'nav.presskit': 'Press Kit',
-    'nav.merch': 'Merch',
-    'nav.booking': 'Booking',
+    'navigation.about': 'About',
+    'navigation.portfolio': 'Portfolio',
+    'navigation.performances': 'Performances',
+    'navigation.videos': 'Videos',
+    'navigation.competitions': 'Competitions',
+    'navigation.pressKit': 'Press Kit',
+    'navigation.booking': 'Booking',
+    'navigation.reviews': 'Reviews',
+    'navigation.merch': 'Merch',
     
     // Hero Section
-    'hero.title': "Sweden's #1 Beatboxer",
-    'hero.subtitle': 'World-class beatboxing performances that captivate audiences worldwide',
-    'hero.cta': 'Book Performance',
+    'hero.name': 'Vincent Söder Willhans',
+    'hero.title': "Sweden's Top Beatboxer | Vice-Champion 2024",
+    'hero.cta': 'Discover His Journey',
     
     // About Section
     'about.title': 'About REWD',
@@ -149,17 +152,20 @@ const translations: Record<Language, Record<string, string>> = {
   
   sv: {
     // Navigation
-    'nav.home': 'Hem',
-    'nav.portfolio': 'Portfolio',
-    'nav.videos': 'Videos',
-    'nav.presskit': 'Presskit',
-    'nav.merch': 'Merch',
-    'nav.booking': 'Bokning',
+    'navigation.about': 'Om',
+    'navigation.portfolio': 'Portfolio',
+    'navigation.performances': 'Uppträdanden',
+    'navigation.videos': 'Videos',
+    'navigation.competitions': 'Tävlingar',
+    'navigation.pressKit': 'Presskit',
+    'navigation.booking': 'Bokning',
+    'navigation.reviews': 'Recensioner',
+    'navigation.merch': 'Merch',
     
     // Hero Section
-    'hero.title': 'Sveriges #1 Beatboxer',
-    'hero.subtitle': 'Världsklass beatboxing-föreställningar som fascinerar publiken världen över',
-    'hero.cta': 'Boka Uppträdande',
+    'hero.name': 'Vincent Söder Willhans',
+    'hero.title': 'Sveriges bästa beatboxer | Vice-mästare 2024',
+    'hero.cta': 'Upptäck hans resa',
     
     // About Section
     'about.title': 'Om REWD',
@@ -239,17 +245,20 @@ const translations: Record<Language, Record<string, string>> = {
   
   es: {
     // Navigation
-    'nav.home': 'Inicio',
-    'nav.portfolio': 'Portfolio',
-    'nav.videos': 'Videos',
-    'nav.presskit': 'Kit de Prensa',
-    'nav.merch': 'Merch',
-    'nav.booking': 'Reservas',
+    'navigation.about': 'Acerca',
+    'navigation.portfolio': 'Portfolio',
+    'navigation.performances': 'Actuaciones',
+    'navigation.videos': 'Videos',
+    'navigation.competitions': 'Competencias',
+    'navigation.pressKit': 'Kit de Prensa',
+    'navigation.booking': 'Reservas',
+    'navigation.reviews': 'Reseñas',
+    'navigation.merch': 'Merch',
     
     // Hero Section
-    'hero.title': 'El Beatboxer #1 de Suecia',
-    'hero.subtitle': 'Actuaciones de beatboxing de clase mundial que cautivan audiencias en todo el mundo',
-    'hero.cta': 'Reservar Actuación',
+    'hero.name': 'Vincent Söder Willhans',
+    'hero.title': 'El mejor beatboxer de Suecia | Subcampeón 2024',
+    'hero.cta': 'Descubre su trayectoria',
     
     // About Section
     'about.title': 'Sobre REWD',
@@ -329,17 +338,20 @@ const translations: Record<Language, Record<string, string>> = {
   
   fr: {
     // Navigation
-    'nav.home': 'Accueil',
-    'nav.portfolio': 'Portfolio',
-    'nav.videos': 'Vidéos',
-    'nav.presskit': 'Dossier de Presse',
-    'nav.merch': 'Merch',
-    'nav.booking': 'Réservation',
+    'navigation.about': 'À propos',
+    'navigation.portfolio': 'Portfolio',
+    'navigation.performances': 'Spectacles',
+    'navigation.videos': 'Vidéos',
+    'navigation.competitions': 'Compétitions',
+    'navigation.pressKit': 'Dossier de Presse',
+    'navigation.booking': 'Réservation',
+    'navigation.reviews': 'Avis',
+    'navigation.merch': 'Merch',
     
     // Hero Section
-    'hero.title': 'Le Beatboxer #1 de Suède',
-    'hero.subtitle': 'Performances de beatboxing de classe mondiale qui captivent les audiences du monde entier',
-    'hero.cta': 'Réserver Performance',
+    'hero.name': 'Vincent Söder Willhans',
+    'hero.title': 'Le meilleur beatboxer de Suède | Vice-champion 2024',
+    'hero.cta': 'Découvrez son parcours',
     
     // About Section
     'about.title': 'À Propos de REWD',
@@ -419,17 +431,20 @@ const translations: Record<Language, Record<string, string>> = {
   
   de: {
     // Navigation
-    'nav.home': 'Startseite',
-    'nav.portfolio': 'Portfolio',
-    'nav.videos': 'Videos',
-    'nav.presskit': 'Pressekit',
-    'nav.merch': 'Merch',
-    'nav.booking': 'Buchung',
+    'navigation.about': 'Über',
+    'navigation.portfolio': 'Portfolio',
+    'navigation.performances': 'Auftritte',
+    'navigation.videos': 'Videos',
+    'navigation.competitions': 'Wettbewerbe',
+    'navigation.pressKit': 'Pressekit',
+    'navigation.booking': 'Buchung',
+    'navigation.reviews': 'Bewertungen',
+    'navigation.merch': 'Merch',
     
     // Hero Section
-    'hero.title': 'Schwedens #1 Beatboxer',
-    'hero.subtitle': 'Weltklasse-Beatboxing-Auftritte, die Publikum weltweit fesseln',
-    'hero.cta': 'Auftritt Buchen',
+    'hero.name': 'Vincent Söder Willhans',
+    'hero.title': 'Schwedens bester Beatboxer | Vize-Champion 2024',
+    'hero.cta': 'Entdecke seine Reise',
     
     // About Section
     'about.title': 'Über REWD',
@@ -509,17 +524,20 @@ const translations: Record<Language, Record<string, string>> = {
   
   pt: {
     // Navigation
-    'nav.home': 'Início',
-    'nav.portfolio': 'Portfolio',
-    'nav.videos': 'Vídeos',
-    'nav.presskit': 'Kit de Imprensa',
-    'nav.merch': 'Merch',
-    'nav.booking': 'Reservas',
+    'navigation.about': 'Sobre',
+    'navigation.portfolio': 'Portfolio',
+    'navigation.performances': 'Apresentações',
+    'navigation.videos': 'Vídeos',
+    'navigation.competitions': 'Competições',
+    'navigation.pressKit': 'Kit de Imprensa',
+    'navigation.booking': 'Reservas',
+    'navigation.reviews': 'Avaliações',
+    'navigation.merch': 'Merch',
     
     // Hero Section
-    'hero.title': 'O Beatboxer #1 da Suécia',
-    'hero.subtitle': 'Performances de beatboxing de classe mundial que cativam audiências ao redor do mundo',
-    'hero.cta': 'Reservar Performance',
+    'hero.name': 'Vincent Söder Willhans',
+    'hero.title': 'O melhor beatboxer da Suécia | Vice-campeão 2024',
+    'hero.cta': 'Descubra sua jornada',
     
     // About Section
     'about.title': 'Sobre REWD',
@@ -599,17 +617,20 @@ const translations: Record<Language, Record<string, string>> = {
   
   ja: {
     // Navigation
-    'nav.home': 'ホーム',
-    'nav.portfolio': 'ポートフォリオ',
-    'nav.videos': '動画',
-    'nav.presskit': 'プレスキット',
-    'nav.merch': 'グッズ',
-    'nav.booking': '予約',
+    'navigation.about': 'アバウト',
+    'navigation.portfolio': 'ポートフォリオ',
+    'navigation.performances': 'パフォーマンス',
+    'navigation.videos': '動画',
+    'navigation.competitions': 'コンペティション',
+    'navigation.pressKit': 'プレスキット',
+    'navigation.booking': '予約',
+    'navigation.reviews': 'レビュー',
+    'navigation.merch': 'グッズ',
     
     // Hero Section
-    'hero.title': 'スウェーデン#1ビートボクサー',
-    'hero.subtitle': '世界中の観客を魅了する世界クラスのビートボクシングパフォーマンス',
-    'hero.cta': 'パフォーマンス予約',
+    'hero.name': 'Vincent Söder Willhans',
+    'hero.title': 'スウェーデントップビートボクサー | 準優勝2024',
+    'hero.cta': '彼の旅を発見しよう',
     
     // About Section
     'about.title': 'REWDについて',
@@ -689,17 +710,20 @@ const translations: Record<Language, Record<string, string>> = {
   
   ru: {
     // Navigation
-    'nav.home': 'Главная',
-    'nav.portfolio': 'Портфолио',
-    'nav.videos': 'Видео',
-    'nav.presskit': 'Пресс-кит',
-    'nav.merch': 'Мерч',
-    'nav.booking': 'Бронирование',
+    'navigation.about': 'О нас',
+    'navigation.portfolio': 'Портфолио',
+    'navigation.performances': 'Выступления',
+    'navigation.videos': 'Видео',
+    'navigation.competitions': 'Конкурсы',
+    'navigation.pressKit': 'Пресс-кит',
+    'navigation.booking': 'Бронирование',
+    'navigation.reviews': 'Отзывы',
+    'navigation.merch': 'Мерч',
     
     // Hero Section
-    'hero.title': 'Битбоксер #1 Швеции',
-    'hero.subtitle': 'Битбоксинг-выступления мирового класса, которые завораживают аудиторию по всему миру',
-    'hero.cta': 'Забронировать Выступление',
+    'hero.name': 'Vincent Söder Willhans',
+    'hero.title': 'Лучший битбоксер Швеции | Вице-чемпион 2024',
+    'hero.cta': 'Откройте его путь',
     
     // About Section
     'about.title': 'О REWD',
@@ -779,17 +803,20 @@ const translations: Record<Language, Record<string, string>> = {
   
   zh: {
     // Navigation
-    'nav.home': '首页',
-    'nav.portfolio': '作品集',
-    'nav.videos': '视频',
-    'nav.presskit': '媒体资料',
-    'nav.merch': '商品',
-    'nav.booking': '预订',
+    'navigation.about': '关于',
+    'navigation.portfolio': '作品集',
+    'navigation.performances': '表演',
+    'navigation.videos': '视频',
+    'navigation.competitions': '竞赛',
+    'navigation.pressKit': '媒体资料',
+    'navigation.booking': '预订',
+    'navigation.reviews': '评价',
+    'navigation.merch': '商品',
     
     // Hero Section
-    'hero.title': '瑞典#1口技表演者',
-    'hero.subtitle': '世界级口技表演，征服全球观众',
-    'hero.cta': '预订表演',
+    'hero.name': 'Vincent Söder Willhans',
+    'hero.title': '瑞典顶级口技表演者 | 2024亚军',
+    'hero.cta': '探索他的旅程',
     
     // About Section
     'about.title': '关于REWD',
