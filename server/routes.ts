@@ -2,8 +2,11 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertReviewSchema, insertMerchSignupSchema } from "@shared/schema";
+import { initializeDatabase } from "./initialize-db";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Initialize database tables on startup
+  await initializeDatabase();
   // Get all reviews
   app.get("/api/reviews", async (req, res) => {
     try {
