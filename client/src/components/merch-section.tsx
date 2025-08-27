@@ -81,8 +81,8 @@ export default function MerchSection() {
                 data-testid="merch-preview-image"
               />
               
-              <h3 className="text-3xl font-bold mb-4" data-testid="merch-coming-soon-title">Coming Soon</h3>
-              <p className="text-lg text-gray-600 mb-8" data-testid="merch-description">
+              <h3 className="text-3xl font-bold mb-4 text-card-foreground" data-testid="merch-coming-soon-title">Coming Soon</h3>
+              <p className="text-lg text-muted-foreground mb-8" data-testid="merch-description">
                 Get ready for exclusive REWD merchandise including t-shirts, hoodies, accessories, and more. Sign up to be notified when the store launches!
               </p>
               
