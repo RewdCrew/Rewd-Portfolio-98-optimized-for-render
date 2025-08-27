@@ -13,7 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package } from "lucide-react";
-import type { Review, MerchSignup, Product, InsertProduct } from "@shared/schema";
+import type { Review, MerchSignup, Product, InsertProduct, Booking } from "@shared/schema";
 import { ObjectUploader } from "@/components/ObjectUploader";
 import AdminLogin from "@/components/admin-login";
 
@@ -53,6 +53,12 @@ export default function AdminPage() {
     enabled: isAuthenticated,
   });
 
+  const { data: bookings = [], isLoading: bookingsLoading, error: bookingsError } = useQuery<Booking[]>({
+    queryKey: ["/api/bookings"],
+    retry: 1,
+    enabled: isAuthenticated,
+  });
+
   // Handle query errors
   useEffect(() => {
     if (error && isAuthenticated) {
@@ -87,7 +93,15 @@ export default function AdminPage() {
         variant: "destructive",
       });
     }
-  }, [error, merchError, approvedError, productsError, toast, isAuthenticated]);
+    if (bookingsError && isAuthenticated) {
+      console.error('Failed to load bookings:', bookingsError);
+      toast({
+        title: "Loading Error",
+        description: "Failed to load bookings",
+        variant: "destructive",
+      });
+    }
+  }, [error, merchError, approvedError, productsError, bookingsError, toast, isAuthenticated]);
 
   const approveMutation = useMutation({
     mutationFn: async (reviewId: string) => {
@@ -172,6 +186,28 @@ export default function AdminPage() {
       toast({
         title: "Error",
         description: "Failed to delete product",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const updateBookingStatusMutation = useMutation({
+    mutationFn: async ({ bookingId, status }: { bookingId: string; status: string }) => {
+      const response = await apiRequest("PATCH", `/api/bookings/${bookingId}/status`, { status });
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/bookings"] });
+      toast({
+        title: "Success",
+        description: "Booking status updated successfully",
+      });
+    },
+    onError: (error) => {
+      console.error('Error updating booking status:', error);
+      toast({
+        title: "Error",
+        description: "Failed to update booking status",
         variant: "destructive",
       });
     },
@@ -561,6 +597,151 @@ export default function AdminPage() {
                   </div>
                 </CardContent>
               </Card>
+            </>
+          )}
+        </div>
+
+        {/* Bookings Section */}
+        <div className="mt-16">
+          <h2 className="text-3xl font-bold mb-8 text-center" data-testid="bookings-title">
+            📅 Booking Requests
+          </h2>
+          
+          {bookingsLoading ? (
+            <Card data-testid="bookings-loading">
+              <CardContent className="p-6 text-center text-gray-500">
+                Loading booking requests...
+              </CardContent>
+            </Card>
+          ) : !Array.isArray(bookings) || bookings.length === 0 ? (
+            <Card data-testid="no-bookings">
+              <CardContent className="p-6 text-center text-gray-500">
+                No booking requests yet.
+              </CardContent>
+            </Card>
+          ) : (
+            <>
+              <div className="mb-6 text-center">
+                <span className="bg-purple-600 text-white px-4 py-2 rounded-full font-bold" data-testid="bookings-count">
+                  {bookings.length} Booking Request{bookings.length !== 1 ? 's' : ''}
+                </span>
+              </div>
+              
+              <div className="space-y-6">
+                {bookings.map((booking: Booking) => (
+                  <Card key={booking.id} className="shadow-lg" data-testid={`booking-${booking.id}`}>
+                    <CardHeader className="pb-4">
+                      <div className="flex justify-between items-center">
+                        <h3 className="font-bold text-lg" data-testid={`booking-name-${booking.id}`}>
+                          {booking.name}
+                        </h3>
+                        <div className="flex items-center space-x-2">
+                          <span 
+                            className={`px-3 py-1 rounded-full text-sm font-medium ${
+                              booking.status === 'confirmed' 
+                                ? 'bg-green-100 text-green-800' 
+                                : booking.status === 'cancelled'
+                                ? 'bg-red-100 text-red-800'
+                                : 'bg-yellow-100 text-yellow-800'
+                            }`}
+                            data-testid={`booking-status-${booking.id}`}
+                          >
+                            {booking.status === 'pending' ? 'Pending' : 
+                             booking.status === 'confirmed' ? 'Confirmed' : 'Cancelled'}
+                          </span>
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                          <p className="text-sm text-gray-500 font-medium">Contact</p>
+                          <p className="font-medium" data-testid={`booking-email-${booking.id}`}>{booking.email}</p>
+                          {booking.phone && <p className="text-sm text-gray-600" data-testid={`booking-phone-${booking.id}`}>{booking.phone}</p>}
+                        </div>
+                        <div>
+                          <p className="text-sm text-gray-500 font-medium">Event Type</p>
+                          <p className="font-medium capitalize" data-testid={`booking-type-${booking.id}`}>{booking.eventType}</p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-gray-500 font-medium">Date & Duration</p>
+                          <p className="font-medium" data-testid={`booking-date-${booking.id}`}>{new Date(booking.eventDate).toLocaleDateString()}</p>
+                          <p className="text-sm text-gray-600" data-testid={`booking-duration-${booking.id}`}>{booking.duration} minutes</p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-gray-500 font-medium">Location</p>
+                          <p className="font-medium" data-testid={`booking-location-${booking.id}`}>{booking.location}</p>
+                        </div>
+                      </div>
+                      
+                      {booking.description && (
+                        <div className="mb-4">
+                          <p className="text-sm text-gray-500 font-medium">Description</p>
+                          <p className="text-gray-700" data-testid={`booking-description-${booking.id}`}>"{booking.description}"</p>
+                        </div>
+                      )}
+                      
+                      {booking.budget && (
+                        <div className="mb-4">
+                          <p className="text-sm text-gray-500 font-medium">Budget</p>
+                          <p className="font-medium text-green-600" data-testid={`booking-budget-${booking.id}`}>{booking.budget} SEK</p>
+                        </div>
+                      )}
+                      
+                      <div className="mb-4">
+                        <p className="text-sm text-gray-500 font-medium">Submitted</p>
+                        <p className="text-gray-600" data-testid={`booking-created-${booking.id}`}>{formatDate(booking.createdAt)}</p>
+                      </div>
+                      
+                      <div className="flex justify-end space-x-2">
+                        {booking.status === 'pending' && (
+                          <>
+                            <Button
+                              onClick={() => updateBookingStatusMutation.mutate({ bookingId: booking.id, status: 'confirmed' })}
+                              disabled={updateBookingStatusMutation.isPending}
+                              className="bg-green-600 hover:bg-green-700"
+                              data-testid={`confirm-booking-${booking.id}`}
+                            >
+                              <Check className="w-4 h-4 mr-2" />
+                              Confirm
+                            </Button>
+                            <Button
+                              onClick={() => updateBookingStatusMutation.mutate({ bookingId: booking.id, status: 'cancelled' })}
+                              disabled={updateBookingStatusMutation.isPending}
+                              variant="destructive"
+                              data-testid={`cancel-booking-${booking.id}`}
+                            >
+                              <X className="w-4 h-4 mr-2" />
+                              Cancel
+                            </Button>
+                          </>
+                        )}
+                        {booking.status === 'confirmed' && (
+                          <Button
+                            onClick={() => updateBookingStatusMutation.mutate({ bookingId: booking.id, status: 'cancelled' })}
+                            disabled={updateBookingStatusMutation.isPending}
+                            variant="destructive"
+                            data-testid={`cancel-confirmed-booking-${booking.id}`}
+                          >
+                            <X className="w-4 h-4 mr-2" />
+                            Cancel Booking
+                          </Button>
+                        )}
+                        {booking.status === 'cancelled' && (
+                          <Button
+                            onClick={() => updateBookingStatusMutation.mutate({ bookingId: booking.id, status: 'pending' })}
+                            disabled={updateBookingStatusMutation.isPending}
+                            variant="outline"
+                            data-testid={`reopen-booking-${booking.id}`}
+                          >
+                            Reopen
+                          </Button>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
             </>
           )}
         </div>

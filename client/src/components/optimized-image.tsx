@@ -19,13 +19,27 @@ export default function OptimizedImage({
 }: OptimizedImageProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const maxRetries = 2;
 
   const handleLoad = () => {
     setImageLoaded(true);
+    setImageError(false);
   };
 
   const handleError = () => {
-    setImageError(true);
+    if (retryCount < maxRetries) {
+      // Retry loading after a short delay
+      setTimeout(() => {
+        setRetryCount(prev => prev + 1);
+        if (imgRef.current) {
+          imgRef.current.src = src;
+        }
+      }, 1000 * (retryCount + 1)); // Exponential backoff
+    } else {
+      setImageError(true);
+    }
   };
 
   return (
@@ -37,8 +51,9 @@ export default function OptimizedImage({
       
       {/* Optimized image with lazy loading */}
       <img
+        ref={imgRef}
         src={src}
-        sizes={sizes}
+        sizes={sizes || "(max-width: 480px) 100vw, (max-width: 768px) 90vw, (max-width: 1024px) 75vw, 50vw"}
         alt={alt}
         loading={loading}
         className={`${className} transition-opacity duration-300 ${
@@ -47,6 +62,9 @@ export default function OptimizedImage({
         onLoad={handleLoad}
         onError={handleError}
         data-testid={testId}
+        crossOrigin="anonymous"
+        decoding="async"
+        style={{ maxWidth: '100%', height: 'auto' }}
       />
       
       {/* Error state */}
