@@ -6,7 +6,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { InsertMerchSignup, Product } from "@shared/schema";
-import rewdLogo from "@assets/Rewd logo_1755702000922.png";
+import { Link } from "wouter";
+import { ArrowRight } from "lucide-react";
 
 export default function MerchSection() {
   const [email, setEmail] = useState("");
@@ -106,39 +107,43 @@ export default function MerchSection() {
           </Card>
         ) : (
           <div className="space-y-8">
-            {/* Products Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto" data-testid="merch-products-grid">
-              {products.map((product: Product) => (
-                <Card key={product.id} className="shadow-lg hover-scale transition-all duration-300" data-testid={`product-card-${product.id}`}>
-                  <CardContent className="p-6">
-                    {product.imageUrl && (
-                      <img 
-                        src={product.imageUrl} 
-                        alt={product.name}
-                        className="w-full h-64 object-cover rounded-lg mb-4"
-                        data-testid={`product-image-${product.id}`}
-                      />
-                    )}
-                    <h3 className="text-xl font-bold mb-2" data-testid={`product-name-${product.id}`}>
-                      {product.name}
-                    </h3>
-                    <p className="text-gray-600 mb-4" data-testid={`product-description-${product.id}`}>
-                      {product.description}
-                    </p>
-                    <div className="flex justify-between items-center">
-                      <p className="text-2xl font-bold text-rewd-red" data-testid={`product-price-${product.id}`}>
+            {/* Products Preview Grid - Show first 3 products */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto" data-testid="merch-products-preview">
+              {products.slice(0, 3).map((product: Product) => (
+                <Link key={product.id} href="/merch">
+                  <Card className="shadow-lg hover-scale transition-all duration-300 cursor-pointer group" data-testid={`product-preview-${product.id}`}>
+                    <CardContent className="p-4">
+                      {product.imageUrl && (
+                        <img 
+                          src={product.imageUrl} 
+                          alt={product.name}
+                          className="w-full h-48 object-cover rounded-lg mb-3"
+                          data-testid={`product-preview-image-${product.id}`}
+                        />
+                      )}
+                      <h3 className="text-lg font-bold mb-2 group-hover:text-rewd-red transition-colors" data-testid={`product-preview-name-${product.id}`}>
+                        {product.name}
+                      </h3>
+                      <p className="text-gray-600 mb-3 line-clamp-2" data-testid={`product-preview-description-${product.id}`}>
+                        {product.description}
+                      </p>
+                      <p className="text-xl font-bold text-rewd-red" data-testid={`product-preview-price-${product.id}`}>
                         {product.price} {product.currency}
                       </p>
-                      <Button 
-                        className="bg-rewd-red hover:bg-red-700 text-rewd-white font-bold"
-                        data-testid={`product-buy-${product.id}`}
-                      >
-                        Buy Now
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                </Link>
               ))}
+            </div>
+            
+            {/* View All Products Button */}
+            <div className="text-center">
+              <Link href="/merch">
+                <Button className="bg-rewd-red hover:bg-red-700 text-rewd-white font-bold text-lg px-8 py-3 hover-scale transition-all duration-300" data-testid="view-all-merch-button">
+                  View All Products
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
             </div>
             
             {/* Email Signup Section */}
