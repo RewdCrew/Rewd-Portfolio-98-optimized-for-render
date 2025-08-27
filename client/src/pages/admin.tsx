@@ -19,32 +19,16 @@ export default function AdminPage() {
     setIsAuthenticated(authStatus === 'true');
   }, []);
 
-  const handleLogin = () => {
-    setIsAuthenticated(true);
-  };
-
-  const handleLogout = () => {
-    localStorage.removeItem('admin_authenticated');
-    setIsAuthenticated(false);
-    toast({
-      title: "Logged out",
-      description: "You have been logged out of the admin panel.",
-    });
-  };
-
-  // Show login form if not authenticated
-  if (!isAuthenticated) {
-    return <AdminLogin onLogin={handleLogin} />;
-  }
-
+  // ALL HOOKS MUST BE CALLED BEFORE ANY CONDITIONAL RETURNS
   const { data: pendingReviews = [], isLoading, error } = useQuery<Review[]>({
     queryKey: ["/api/admin/reviews/pending"],
     retry: 1,
+    enabled: isAuthenticated, // Only run query when authenticated
   });
 
   // Handle query error
   useEffect(() => {
-    if (error) {
+    if (error && isAuthenticated) {
       console.error('Failed to load pending reviews:', error);
       toast({
         title: "Loading Error",
@@ -52,15 +36,7 @@ export default function AdminPage() {
         variant: "destructive",
       });
     }
-  }, [error, toast]);
-
-  // Add debug logging
-  console.log('Admin page state:', {
-    isAuthenticated,
-    isLoading,
-    error: error?.message,
-    pendingReviewsCount: Array.isArray(pendingReviews) ? pendingReviews.length : 0
-  });
+  }, [error, toast, isAuthenticated]);
 
   const approveMutation = useMutation({
     mutationFn: async (reviewId: string) => {
@@ -105,6 +81,32 @@ export default function AdminPage() {
       });
     },
   });
+
+  const handleLogin = () => {
+    setIsAuthenticated(true);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('admin_authenticated');
+    setIsAuthenticated(false);
+    toast({
+      title: "Logged out",
+      description: "You have been logged out of the admin panel.",
+    });
+  };
+
+  // Add debug logging
+  console.log('Admin page state:', {
+    isAuthenticated,
+    isLoading,
+    error: error?.message,
+    pendingReviewsCount: Array.isArray(pendingReviews) ? pendingReviews.length : 0
+  });
+
+  // Show login form if not authenticated
+  if (!isAuthenticated) {
+    return <AdminLogin onLogin={handleLogin} />;
+  }
 
   const formatDate = (date: Date | string) => {
     const dateObj = typeof date === 'string' ? new Date(date) : date;
