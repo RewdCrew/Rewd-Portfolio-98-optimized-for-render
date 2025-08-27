@@ -18,26 +18,26 @@ export default function Navigation() {
   return (
     <nav className="fixed top-0 left-0 right-0 bg-rewd-black/95 backdrop-blur-lg border-b border-white/20 z-50 shadow-xl">
       <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center">
-          <div className="flex items-center mr-16">
+        <div className="flex justify-between items-center">
+          <div className="flex items-center mr-8">
             <a href="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
               <img src={rewdLogo} alt="REWD Logo" className="h-8 w-auto cursor-pointer" data-testid="nav-logo" />
             </a>
           </div>
           
-          <div className="hidden md:flex space-x-8 flex-1 justify-center">
-            <a href="/#about" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-about">About</a>
-            <a href="/#portfolio" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-portfolio">Portfolio</a>
-            <a href="/#performances" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-performances">Performances</a>
-            <Link href="/videos" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-videos">Videos</Link>
-            <Link href="/competitions" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-competitions">Competitions</Link>
-            <Link href="/press-kit" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-press-kit">Press Kit</Link>
-            <Link href="/booking" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-booking">Booking</Link>
-            <a href="/#reviews" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-reviews">Reviews</a>
-            <Link href="/merch" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-merch">Merch</Link>
+          <div className="hidden md:flex space-x-6">
+            <a href="/#about" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-about">About</a>
+            <a href="/#portfolio" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-portfolio">Portfolio</a>
+            <a href="/#performances" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-performances">Performances</a>
+            <Link href="/videos" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-videos">Videos</Link>
+            <Link href="/competitions" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-competitions">Competitions</Link>
+            <Link href="/press-kit" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-press-kit">Press Kit</Link>
+            <Link href="/booking" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-booking">Booking</Link>
+            <a href="/#reviews" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-reviews">Reviews</a>
+            <Link href="/merch" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.3)'}} data-testid="nav-merch">Merch</Link>
           </div>
           
-          <div className="hidden md:flex items-center ml-auto">
+          <div className="hidden md:flex items-center">
             <LanguageSwitcher />
           </div>
           
