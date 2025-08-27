@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Navigation from "@/components/navigation";
 import HeroSection from "@/components/hero-section";
 import AboutSection from "@/components/about-section";
@@ -12,6 +13,39 @@ import { BackToTop } from "@/components/back-to-top";
 import { SEOHead } from "@/components/seo-head";
 
 export default function Home() {
+  useEffect(() => {
+    // Handle hash scrolling when component mounts or hash changes
+    const scrollToSection = () => {
+      const hash = window.location.hash;
+      if (hash) {
+        // Remove the # from hash
+        const sectionId = hash.substring(1);
+        const element = document.getElementById(sectionId);
+        
+        if (element) {
+          // Add a small delay to ensure the page is fully rendered
+          setTimeout(() => {
+            element.scrollIntoView({ 
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }, 100);
+        }
+      }
+    };
+
+    // Scroll to section on mount
+    scrollToSection();
+
+    // Listen for hash changes
+    window.addEventListener('hashchange', scrollToSection);
+
+    // Cleanup event listener
+    return () => {
+      window.removeEventListener('hashchange', scrollToSection);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen">
       <SEOHead 
