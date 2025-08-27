@@ -83,8 +83,8 @@ export default function VideosPage() {
             </h1>
             <p className="text-xl max-w-3xl mx-auto">
               {t({ 
-                en: 'Experience the artistry of REWD through performances, tutorials, and exclusive behind-the-scenes content.',
-                sv: 'Upplev REWDs konstnärskap genom föreställningar, tutorials och exklusivt behind-the-scenes-innehåll.'
+                en: 'Watch REWD\'s most powerful beatbox performances and musical collaborations.',
+                sv: 'Titta på REWDs mest kraftfulla beatbox-framträdanden och musikaliska samarbeten.'
               })}
             </p>
           </div>
