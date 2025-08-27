@@ -35,8 +35,7 @@ export default function VideosPage() {
     return selectedCategory === 'all' || video.category === selectedCategory;
   });
 
-  const featuredVideos = filteredVideos.filter((v: Video) => v.featured).slice(0, 3);
-  const regularVideos = filteredVideos.filter((v: Video) => !v.featured);
+  const allVideos = filteredVideos;
 
   const getYouTubeEmbedUrl = (youtubeId: string) => {
     return `https://www.youtube.com/embed/${youtubeId}`;
@@ -83,8 +82,8 @@ export default function VideosPage() {
             </h1>
             <p className="text-xl max-w-3xl mx-auto">
               {t({ 
-                en: 'Watch REWD\'s most powerful beatbox performances and musical collaborations.',
-                sv: 'Titta på REWDs mest kraftfulla beatbox-framträdanden och musikaliska samarbeten.'
+                en: 'Watch REWD\'s most powerful beatbox performances and competitions.',
+                sv: 'Titta på REWDs mest kraftfulla beatbox-framträdanden och tävlingar.'
               })}
             </p>
           </div>
@@ -141,106 +140,53 @@ export default function VideosPage() {
           </div>
         </section>
 
-        {/* Featured Videos */}
-        {featuredVideos.length > 0 && (
-          <section className="py-16">
-            <div className="container mx-auto px-4">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl font-bold mb-6">
-                  {t({ en: 'Featured Videos', sv: 'Utvalda Videor' })}
-                </h2>
-                <p className="text-gray-600 max-w-2xl mx-auto">
-                  {t({ 
-                    en: 'REWD\'s most popular and impactful performances.',
-                    sv: 'REWDs mest populära och imponerande föreställningar.'
-                  })}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                {featuredVideos.map((video: Video) => (
-                  <Card key={video.id} className="shadow-xl overflow-hidden group cursor-pointer">
-                    <div 
-                      className="relative aspect-video bg-gray-100"
-                      onClick={() => setSelectedVideo(video)}
-                    >
-                      <img 
-                        src={video.thumbnailUrl || getYouTubeThumbnail(video.youtubeId)} 
-                        alt={video.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                      <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
-                        <div className="w-16 h-16 bg-rewd-red rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                          <Play className="w-8 h-8 text-white ml-1" />
-                        </div>
-                      </div>
-                      {video.duration && (
-                        <div className="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-1 rounded text-sm flex items-center gap-1">
-                          <Clock className="w-3 h-3" />
-                          {video.duration}
-                        </div>
-                      )}
-                    </div>
-                    <CardContent className="p-6">
-                      <Badge variant="outline" className="mb-3 capitalize">
-                        {t(categories.find(c => c.value === video.category)?.label || { en: video.category, sv: video.category })}
-                      </Badge>
-                      <h3 className="text-xl font-bold mb-2 group-hover:text-rewd-red transition-colors">
-                        {video.title}
-                      </h3>
-                      {video.description && (
-                        <p className="text-gray-600 line-clamp-3">
-                          {video.description}
-                        </p>
-                      )}
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
 
         {/* Video Gallery */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-100">
           <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-6">
-                {t({ en: 'All Videos', sv: 'Alla Videor' })}
-              </h2>
+            <div className="text-center mb-16">
+              <div className="inline-block">
+                <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-rewd-red to-rewd-black bg-clip-text text-transparent">
+                  {t({ en: 'Videos', sv: 'Videor' })}
+                </h2>
+                <div className="w-24 h-1 bg-gradient-to-r from-rewd-red to-rewd-black mx-auto rounded-full"></div>
+              </div>
             </div>
 
             {viewMode === 'grid' ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {regularVideos.map((video: Video) => (
-                  <Card key={video.id} className="shadow-lg overflow-hidden group cursor-pointer">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {allVideos.map((video: Video) => (
+                  <Card key={video.id} className="shadow-2xl overflow-hidden group cursor-pointer transform hover:-translate-y-2 transition-all duration-500 bg-gradient-to-br from-white to-gray-50 border-0">
                     <div 
-                      className="relative aspect-video bg-gray-100"
+                      className="relative aspect-video bg-gradient-to-br from-gray-900 to-black"
                       onClick={() => setSelectedVideo(video)}
                     >
                       <img 
                         src={video.thumbnailUrl || getYouTubeThumbnail(video.youtubeId)} 
                         alt={video.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                       />
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
-                        <div className="w-12 h-12 bg-rewd-red rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
-                          <Play className="w-6 h-6 text-white ml-0.5" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent group-hover:from-black/80 transition-all duration-500">
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="w-20 h-20 bg-gradient-to-r from-rewd-red to-red-600 rounded-full flex items-center justify-center group-hover:scale-125 transition-all duration-500 shadow-2xl group-hover:shadow-red-500/50">
+                            <Play className="w-10 h-10 text-white ml-1 drop-shadow-lg" />
+                          </div>
                         </div>
                       </div>
                       {video.duration && (
-                        <div className="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-1 rounded text-xs flex items-center gap-1">
-                          <Clock className="w-3 h-3" />
+                        <div className="absolute bottom-3 right-3 bg-black/90 text-white px-3 py-1.5 rounded-lg text-sm flex items-center gap-2 backdrop-blur-sm">
+                          <Clock className="w-4 h-4" />
                           {video.duration}
                         </div>
                       )}
                     </div>
-                    <CardContent className="p-4">
-                      <Badge variant="outline" className="mb-2 text-xs capitalize">
+                    <CardContent className="p-6 relative">
+                      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-rewd-red to-red-600"></div>
+                      <Badge variant="outline" className="mb-3 text-xs capitalize border-rewd-red/30 text-rewd-red bg-red-50">
                         {t(categories.find(c => c.value === video.category)?.label || { en: video.category, sv: video.category })}
                       </Badge>
-                      <h3 className="font-bold mb-1 line-clamp-2 group-hover:text-rewd-red transition-colors">
-                        {video.title}
+                      <h3 className="font-bold mb-2 line-clamp-2 group-hover:text-rewd-red transition-colors duration-300 text-lg">
+                        {video.title || 'REWD Beatbox Performance'}
                       </h3>
                       {video.description && (
                         <p className="text-gray-600 text-sm line-clamp-2">
@@ -252,44 +198,44 @@ export default function VideosPage() {
                 ))}
               </div>
             ) : (
-              <div className="space-y-4">
-                {regularVideos.map((video: Video) => (
-                  <Card key={video.id} className="shadow-lg overflow-hidden group cursor-pointer">
+              <div className="space-y-6">
+                {allVideos.map((video: Video) => (
+                  <Card key={video.id} className="shadow-2xl overflow-hidden group cursor-pointer transform hover:-translate-y-1 transition-all duration-500 bg-gradient-to-r from-white to-gray-50 border-0">
                     <CardContent className="p-0">
                       <div 
-                        className="flex items-center gap-6 p-6"
+                        className="flex items-center gap-8 p-8"
                         onClick={() => setSelectedVideo(video)}
                       >
-                        <div className="relative w-32 aspect-video bg-gray-100 rounded overflow-hidden flex-shrink-0">
+                        <div className="relative w-40 aspect-video bg-gradient-to-br from-gray-900 to-black rounded-xl overflow-hidden flex-shrink-0">
                           <img 
                             src={video.thumbnailUrl || getYouTubeThumbnail(video.youtubeId)} 
                             alt={video.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                           />
-                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
-                            <div className="w-8 h-8 bg-rewd-red rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                              <Play className="w-4 h-4 text-white ml-0.5" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent group-hover:from-black/80 transition-all duration-500 flex items-center justify-center">
+                            <div className="w-12 h-12 bg-gradient-to-r from-rewd-red to-red-600 rounded-full flex items-center justify-center group-hover:scale-125 transition-all duration-500 shadow-xl">
+                              <Play className="w-6 h-6 text-white ml-0.5" />
                             </div>
                           </div>
                           {video.duration && (
-                            <div className="absolute bottom-1 right-1 bg-black/80 text-white px-1 py-0.5 rounded text-xs flex items-center gap-1">
-                              <Clock className="w-2.5 h-2.5" />
+                            <div className="absolute bottom-2 right-2 bg-black/90 text-white px-2 py-1 rounded text-xs flex items-center gap-1 backdrop-blur-sm">
+                              <Clock className="w-3 h-3" />
                               {video.duration}
                             </div>
                           )}
                         </div>
                         
                         <div className="flex-grow">
-                          <div className="flex items-start justify-between mb-2">
-                            <Badge variant="outline" className="capitalize">
+                          <div className="flex items-start justify-between mb-3">
+                            <Badge variant="outline" className="capitalize border-rewd-red/30 text-rewd-red bg-red-50">
                               {t(categories.find(c => c.value === video.category)?.label || { en: video.category, sv: video.category })}
                             </Badge>
                           </div>
-                          <h3 className="text-xl font-bold mb-2 group-hover:text-rewd-red transition-colors">
-                            {video.title}
+                          <h3 className="text-2xl font-bold mb-3 group-hover:text-rewd-red transition-colors duration-300">
+                            {video.title || 'REWD Beatbox Performance'}
                           </h3>
                           {video.description && (
-                            <p className="text-gray-600 line-clamp-2">
+                            <p className="text-gray-600 line-clamp-2 text-base">
                               {video.description}
                             </p>
                           )}
