@@ -151,7 +151,7 @@ export default function PortfolioSection() {
               <OptimizedImage
                 src={image.src}
                 alt={image.alt}
-                className="w-full h-64"
+                className="w-full h-64 object-cover"
                 loading="lazy"
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />

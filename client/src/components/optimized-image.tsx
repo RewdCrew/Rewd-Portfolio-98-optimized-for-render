@@ -29,10 +29,10 @@ export default function OptimizedImage({
   };
 
   return (
-    <div className={`relative overflow-hidden`}>
+    <div className="relative">
       {/* Loading skeleton */}
       {!imageLoaded && !imageError && (
-        <div className="absolute inset-0 bg-gray-300 animate-pulse rounded-xl" />
+        <div className={`absolute inset-0 bg-gray-300 animate-pulse ${className.includes('rounded') ? 'rounded-2xl' : ''}`} />
       )}
       
       {/* Optimized image with lazy loading */}
@@ -51,7 +51,7 @@ export default function OptimizedImage({
       
       {/* Error state */}
       {imageError && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-200 text-gray-500 text-sm">
+        <div className={`absolute inset-0 flex items-center justify-center bg-gray-200 text-gray-500 text-sm ${className.includes('rounded') ? 'rounded-2xl' : ''}`}>
           Failed to load image
         </div>
       )}
