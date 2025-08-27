@@ -75,27 +75,75 @@ export default function PressKitPage() {
   const pressPhotos = [
     {
       id: 1,
-      title: { en: 'REWD Performance Shot', sv: 'REWD Föreställningsbild' },
-      description: { en: 'High-energy performance at Swedish Championship', sv: 'Högenergiföreställning vid Svenska Mästerskapet' },
-      url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&h=600&fit=crop',
-      resolution: '4K (3840x2160)',
+      title: { en: 'REWD Professional Portrait', sv: 'REWD Professionell Porträtt' },
+      description: { en: 'Professional studio portrait for media use', sv: 'Professionell studioporträtt för mediaanvändning' },
+      url: new URL('@assets/_DSC1805_WEBB_1755701336935.jpg', import.meta.url).href,
+      resolution: 'High-res',
       format: 'JPG'
     },
     {
       id: 2,
-      title: { en: 'Professional Headshot', sv: 'Professionell Porträttbild' },
-      description: { en: 'Studio portrait for media use', sv: 'Studioporträtt för mediaanvändning' },
-      url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=800&fit=crop',
-      resolution: '4K (3000x4000)',
+      title: { en: 'REWD Performance Shot', sv: 'REWD Föreställningsbild' },
+      description: { en: 'Dynamic performance photography', sv: 'Dynamisk föreställningsfotografering' },
+      url: new URL('@assets/_DSC8111_WEBB_1755701524770.jpg', import.meta.url).href,
+      resolution: 'High-res',
       format: 'JPG'
     },
     {
       id: 3,
-      title: { en: 'Action Shot', sv: 'Actionbild' },
-      description: { en: 'Dynamic beatboxing in action', sv: 'Dynamisk beatboxing i aktion' },
-      url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&h=600&fit=crop&sat=-20',
-      resolution: '4K (4000x3000)',
+      title: { en: 'REWD Action Shot', sv: 'REWD Actionbild' },
+      description: { en: 'Beatboxing in action - stage performance', sv: 'Beatboxing i aktion - scenföreställning' },
+      url: new URL('@assets/DSC_6158_1755701501054.jpg', import.meta.url).href,
+      resolution: 'High-res',
       format: 'JPG'
+    },
+    {
+      id: 4,
+      title: { en: 'REWD Live Performance', sv: 'REWD Live-föreställning' },
+      description: { en: 'Live performance capture', sv: 'Live-föreställningsfoto' },
+      url: new URL('@assets/DSC_6541_WEBB (1)_1755701556126.jpg', import.meta.url).href,
+      resolution: 'High-res',
+      format: 'JPG'
+    },
+    {
+      id: 5,
+      title: { en: 'REWD Stage Presence', sv: 'REWD Scennärvaro' },
+      description: { en: 'Commanding stage presence during performance', sv: 'Kommenderande scennärvaro under föreställning' },
+      url: new URL('@assets/DSC_6557_WEBB_1756159207751.jpg', import.meta.url).href,
+      resolution: 'High-res',
+      format: 'JPG'
+    },
+    {
+      id: 6,
+      title: { en: 'REWD Artistic Shot', sv: 'REWD Konstnärlig Bild' },
+      description: { en: 'Artistic photography for promotional use', sv: 'Konstnärlig fotografering för marknadsföringsändamål' },
+      url: new URL('@assets/AfterlightImage_1755701546458.jpeg', import.meta.url).href,
+      resolution: 'High-res',
+      format: 'JPEG'
+    },
+    {
+      id: 7,
+      title: { en: 'REWD Competition Photo', sv: 'REWD Tävlingsfoto' },
+      description: { en: 'Competition performance photography', sv: 'Tävlingsföreställningsfotografering' },
+      url: new URL('@assets/rewd-1_1755701488976.jpg', import.meta.url).href,
+      resolution: 'High-res',
+      format: 'JPG'
+    },
+    {
+      id: 8,
+      title: { en: 'REWD Championship Shot', sv: 'REWD Mästerskapsbild' },
+      description: { en: 'Championship tournament photography', sv: 'Mästerskapsturnering fotografering' },
+      url: new URL('@assets/rewd-3 (1)_1755701492531.jpg', import.meta.url).href,
+      resolution: 'High-res',
+      format: 'JPG'
+    },
+    {
+      id: 9,
+      title: { en: 'REWD Backstage', sv: 'REWD Backstage' },
+      description: { en: 'Behind-the-scenes photography', sv: 'Bakom kulisserna-fotografering' },
+      url: new URL('@assets/IMG_4690_1755701829353.jpeg', import.meta.url).href,
+      resolution: 'High-res',
+      format: 'JPEG'
     }
   ];
 
@@ -223,12 +271,22 @@ export default function PressKitPage() {
                   <h3 className="text-2xl font-bold mb-4">
                     {t({ en: 'Press Photos', sv: 'Pressfoton' })}
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-gray-600 mb-4">
                     {t({ 
                       en: 'High-resolution photos available for download. All photos are available for editorial use.',
                       sv: 'Högupplösta foton tillgängliga för nedladdning. Alla foton är tillgängliga för redaktionell användning.'
                     })}
                   </p>
+                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-left max-w-2xl mx-auto">
+                    <p className="text-sm text-gray-700">
+                      <strong>{t({ en: 'Photo Credit Required:', sv: 'Fotokreditering Krävs:' })}</strong>
+                      <br />
+                      {t({ 
+                        en: 'When using these photos, please credit the photographer. Photo credits help support the professional photographers who capture these moments.',
+                        sv: 'När du använder dessa foton, vänligen kreditera fotografen. Fotokrediteringar hjälper till att stödja de professionella fotografer som fångar dessa ögonblick.'
+                      })}
+                    </p>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
