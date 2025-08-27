@@ -10,6 +10,10 @@ import { Link } from "wouter";
 import type { Product } from "@shared/schema";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
+import { LazyImage } from "@/components/lazy-image";
+import { BackToTop } from "@/components/back-to-top";
+import { SEOHead } from "@/components/seo-head";
+import { ProductSkeleton } from "@/components/product-skeleton";
 
 export default function ProductPage() {
   const { id } = useParams();
@@ -42,8 +46,8 @@ export default function ProductPage() {
         <Navigation />
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-6xl">
-            <div className="flex items-center justify-center h-96">
-              <p className="text-lg text-gray-600">Loading product...</p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+              <ProductSkeleton />
             </div>
           </div>
         </main>
@@ -83,6 +87,10 @@ export default function ProductPage() {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEOHead 
+        title={`${product?.name || 'Product'} - REWD Store | Streetwear with Soul`}
+        description={`Shop ${product?.name || 'this exclusive item'} from REWD's streetwear collection. ${product?.description || 'Premium quality merchandise from Sweden\'s top beatboxer.'}`}
+      />
       <Navigation />
       
       <main className="pt-20">
@@ -106,10 +114,11 @@ export default function ProductPage() {
             <div className="space-y-4">
               <div className="aspect-square bg-gray-100 rounded-2xl overflow-hidden">
                 {product.imageUrl ? (
-                  <img 
+                  <LazyImage 
                     src={product.imageUrl} 
                     alt={product.name}
                     className="w-full h-full object-cover"
+                    placeholder="Loading product image..."
                     data-testid="product-detail-image"
                   />
                 ) : (
@@ -261,10 +270,11 @@ export default function ProductPage() {
                     <Card className="shadow-lg hover-scale transition-all duration-300 cursor-pointer group">
                       <CardContent className="p-6">
                         {relatedProduct.imageUrl && (
-                          <img 
+                          <LazyImage 
                             src={relatedProduct.imageUrl} 
                             alt={relatedProduct.name}
                             className="w-full h-48 object-cover rounded-lg mb-4"
+                            placeholder="Loading..."
                           />
                         )}
                         <h3 className="text-lg font-bold mb-2 group-hover:text-rewd-red transition-colors">
@@ -286,6 +296,7 @@ export default function ProductPage() {
         </div>
       </main>
       
+      <BackToTop />
       <Footer />
     </div>
   );

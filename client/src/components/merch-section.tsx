@@ -7,6 +7,8 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { InsertMerchSignup, Product } from "@shared/schema";
 import { Link } from "wouter";
+import { LazyImage } from "@/components/lazy-image";
+import { ProductPreviewSkeleton } from "@/components/product-skeleton";
 import { ArrowRight } from "lucide-react";
 
 export default function MerchSection() {

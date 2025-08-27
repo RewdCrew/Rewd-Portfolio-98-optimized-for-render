@@ -9,10 +9,16 @@ import type { InsertMerchSignup, Product } from "@shared/schema";
 import { Link } from "wouter";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
+import { SearchFilter } from "@/components/search-filter";
+import { ProductSkeleton } from "@/components/product-skeleton";
+import { LazyImage } from "@/components/lazy-image";
+import { BackToTop } from "@/components/back-to-top";
+import { SEOHead } from "@/components/seo-head";
 import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 
 export default function MerchPage() {
   const [email, setEmail] = useState("");
+  const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const { toast } = useToast();
 
   // Scroll to top when component mounts
@@ -25,6 +31,11 @@ export default function MerchPage() {
     queryKey: ["/api/products"],
     retry: 1,
   });
+
+  // Initialize filtered products when products load
+  useEffect(() => {
+    setFilteredProducts(products);
+  }, [products]);
 
   const merchSignupMutation = useMutation({
     mutationFn: async (signupData: InsertMerchSignup) => {
@@ -62,6 +73,10 @@ export default function MerchPage() {
 
   return (
     <div className="min-h-screen">
+      <SEOHead 
+        title="REWD Store - Streetwear with Soul | Beatboxer Merchandise"
+        description="Shop REWD's exclusive streetwear collection. Fresh designs that make a statement from Sweden's top beatboxer."
+      />
       <Navigation />
       
       <main className="pt-24 pb-20 bg-rewd-white">
@@ -75,45 +90,48 @@ export default function MerchPage() {
               Streetwear with soul
             </p>
           </div>
+
+          {!productsLoading && products.length > 0 && (
+            <SearchFilter 
+              products={products} 
+              onFilteredProducts={setFilteredProducts}
+            />
+          )}
           
           {productsLoading ? (
-            <Card className="bg-gray-100 shadow-lg max-w-4xl mx-auto" data-testid="merch-loading">
-              <CardContent className="p-16">
-                <p className="text-lg text-gray-600">Loading products...</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" data-testid="merch-loading">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <ProductSkeleton key={i} />
+              ))}
+            </div>
+          ) : filteredProducts.length === 0 ? (
+            <Card className="shadow-lg max-w-4xl mx-auto" data-testid="no-products-found">
+              <CardContent className="p-8 text-center">
+                <h3 className="text-2xl font-bold mb-4">
+                  {products.length === 0 ? "Store Coming Soon" : "No products found"}
+                </h3>
+                <p className="text-gray-600 mb-6">
+                  {products.length === 0 
+                    ? "Get ready for exclusive REWD merchandise including t-shirts, hoodies, accessories, and more."
+                    : "Try adjusting your search or filters to find what you're looking for."
+                  }
+                </p>
               </CardContent>
             </Card>
-          ) : products.length === 0 ? (
-            <div className="text-center">
-              <Card className="bg-gray-100 shadow-lg max-w-4xl mx-auto mb-12" data-testid="merch-coming-soon-card">
-                <CardContent className="p-16">
-                  <img 
-                    src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
-                    alt="Coming soon merchandise" 
-                    className="rounded-xl mb-8 w-full h-auto opacity-50"
-                    data-testid="merch-preview-image"
-                  />
-                  
-                  <h2 className="text-4xl font-bold mb-6" data-testid="merch-coming-soon-title">Store Coming Soon</h2>
-                  <p className="text-xl text-gray-600 mb-8" data-testid="merch-description">
-                    Get ready for exclusive REWD merchandise including t-shirts, hoodies, accessories, and more. 
-                    Sign up to be the first to know when we launch!
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
           ) : (
             <div className="space-y-12">
               {/* Products Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" data-testid="merch-products-grid">
-                {products.map((product: Product) => (
+                {filteredProducts.map((product: Product) => (
                   <Link key={product.id} href={`/product/${product.id}`}>
                     <Card className="shadow-lg hover-scale transition-all duration-300 cursor-pointer group" data-testid={`product-card-${product.id}`}>
                       <CardContent className="p-6">
                         {product.imageUrl && (
-                          <img 
+                          <LazyImage 
                             src={product.imageUrl} 
                             alt={product.name}
                             className="w-full h-64 object-cover rounded-lg mb-6"
+                            placeholder="Loading image..."
                             data-testid={`product-image-${product.id}`}
                           />
                         )}
@@ -176,6 +194,7 @@ export default function MerchPage() {
         </div>
       </main>
       
+      <BackToTop />
       <Footer />
     </div>
   );
