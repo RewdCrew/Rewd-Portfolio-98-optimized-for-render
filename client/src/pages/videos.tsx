@@ -119,12 +119,6 @@ export default function VideosPage() {
               </div>
             </div>
             
-            <p className="text-2xl max-w-4xl mx-auto text-gray-300 font-light leading-relaxed">
-              {t({ 
-                en: 'Watch REWD\'s most powerful beatbox performances and competitions.',
-                sv: 'Titta på REWDs mest kraftfulla beatbox-framträdanden och tävlingar.'
-              })}
-            </p>
             
             {/* Stats or Call to Action */}
             <div className="flex justify-center gap-8 mt-12">
@@ -158,29 +152,6 @@ export default function VideosPage() {
           <div className="absolute inset-0 bg-gradient-to-br from-gray-900/90 via-black/80 to-rewd-black/90"></div>
           
           <div className="container mx-auto px-4 relative z-10">
-            <div className="text-center mb-20">
-              <div className="inline-block relative">
-                {/* Glowing Background Effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-rewd-red/20 to-red-700/20 blur-3xl scale-150"></div>
-                
-                <div className="relative">
-                  <h2 className="text-6xl font-black mb-6 relative">
-                    <span className="bg-gradient-to-r from-white via-gray-200 to-gray-300 bg-clip-text text-transparent drop-shadow-2xl">
-                      {t({ en: 'THE COLLECTION', sv: 'SAMLINGEN' })}
-                    </span>
-                  </h2>
-                  
-                  {/* Stylized Underline */}
-                  <div className="flex justify-center items-center gap-2">
-                    <div className="w-12 h-0.5 bg-gradient-to-r from-transparent to-rewd-red"></div>
-                    <div className="w-3 h-3 bg-rewd-red rotate-45"></div>
-                    <div className="w-24 h-0.5 bg-gradient-to-r from-rewd-red to-red-700"></div>
-                    <div className="w-3 h-3 bg-red-700 rotate-45"></div>
-                    <div className="w-12 h-0.5 bg-gradient-to-r from-red-700 to-transparent"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {allVideos.map((video: Video) => (
