@@ -876,7 +876,6 @@ function ProductModal({ onSubmit }: { onSubmit: (productData: InsertProduct) => 
                         type="number" 
                         step="0.01"
                         {...field} 
-                        onChange={(e) => field.onChange(parseFloat(e.target.value))}
                         data-testid="product-price-input" 
                       />
                     </FormControl>
