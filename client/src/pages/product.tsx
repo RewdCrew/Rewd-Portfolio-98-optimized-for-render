@@ -63,8 +63,8 @@ export default function ProductPage() {
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-6xl">
             <div className="text-center py-20">
-              <h1 className="text-4xl font-bold mb-4">Product Not Found</h1>
-              <p className="text-lg text-gray-600 mb-8">Sorry, we couldn't find the product you're looking for.</p>
+              <h1 className="text-4xl font-bold mb-4 text-foreground">Product Not Found</h1>
+              <p className="text-lg text-foreground/70 dark:text-foreground/80 mb-8">Sorry, we couldn't find the product you're looking for.</p>
               <Link href="/merch">
                 <Button className="bg-rewd-red hover:bg-red-700 text-white">
                   <ArrowLeft className="mr-2 w-4 h-4" />
@@ -86,7 +86,7 @@ export default function ProductPage() {
   const filteredRelatedProducts = relatedProducts.filter(p => p.id !== product.id).slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background dark:bg-rewd-black">
       <SEOHead 
         title={`${product?.name || 'Product'} - REWD Store | Streetwear with Soul`}
         description={`Shop ${product?.name || 'this exclusive item'} from REWD's streetwear collection. ${product?.description || 'Premium quality merchandise from Sweden\'s top beatboxer.'}`}
@@ -95,14 +95,14 @@ export default function ProductPage() {
       
       <main className="pt-20">
         {/* Breadcrumb */}
-        <div className="bg-gray-50 py-4 border-b">
+        <div className="bg-muted py-4 border-b">
           <div className="container mx-auto px-4 max-w-6xl">
             <nav className="flex items-center space-x-2 text-sm">
-              <Link href="/" className="text-gray-500 hover:text-rewd-red transition-colors">Home</Link>
-              <span className="text-gray-400">/</span>
-              <Link href="/merch" className="text-gray-500 hover:text-rewd-red transition-colors">Merch</Link>
-              <span className="text-gray-400">/</span>
-              <span className="text-gray-900 font-medium">{product.name}</span>
+              <Link href="/" className="text-muted-foreground hover:text-rewd-red transition-colors">Home</Link>
+              <span className="text-muted-foreground">/</span>
+              <Link href="/merch" className="text-muted-foreground hover:text-rewd-red transition-colors">Merch</Link>
+              <span className="text-muted-foreground">/</span>
+              <span className="text-foreground font-medium">{product.name}</span>
             </nav>
           </div>
         </div>
@@ -125,7 +125,7 @@ export default function ProductPage() {
                   <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
                     <div className="text-center">
                       <ShoppingCart className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                      <p className="text-gray-500 font-medium">Product Image</p>
+                      <p className="text-foreground/50 font-medium">Product Image</p>
                     </div>
                   </div>
                 )}
@@ -133,20 +133,20 @@ export default function ProductPage() {
               
               {/* Trust Badges */}
               <div className="grid grid-cols-3 gap-4 mt-8">
-                <div className="text-center p-4 bg-gray-50 rounded-lg">
+                <div className="text-center p-4 bg-muted rounded-lg">
                   <Truck className="w-6 h-6 text-rewd-red mx-auto mb-2" />
-                  <p className="text-xs font-medium text-gray-700">Free Shipping</p>
-                  <p className="text-xs text-gray-500">Over 500 SEK</p>
+                  <p className="text-xs font-medium text-foreground">Free Shipping</p>
+                  <p className="text-xs text-foreground/70">Over 500 SEK</p>
                 </div>
-                <div className="text-center p-4 bg-gray-50 rounded-lg">
+                <div className="text-center p-4 bg-muted rounded-lg">
                   <Shield className="w-6 h-6 text-rewd-red mx-auto mb-2" />
-                  <p className="text-xs font-medium text-gray-700">Secure Payment</p>
-                  <p className="text-xs text-gray-500">SSL Protected</p>
+                  <p className="text-xs font-medium text-foreground">Secure Payment</p>
+                  <p className="text-xs text-foreground/70">SSL Protected</p>
                 </div>
-                <div className="text-center p-4 bg-gray-50 rounded-lg">
+                <div className="text-center p-4 bg-muted rounded-lg">
                   <RotateCcw className="w-6 h-6 text-rewd-red mx-auto mb-2" />
-                  <p className="text-xs font-medium text-gray-700">Easy Returns</p>
-                  <p className="text-xs text-gray-500">30 Day Policy</p>
+                  <p className="text-xs font-medium text-foreground">Easy Returns</p>
+                  <p className="text-xs text-foreground/70">30 Day Policy</p>
                 </div>
               </div>
             </div>
@@ -155,7 +155,7 @@ export default function ProductPage() {
             <div className="space-y-6">
               <div>
                 <Badge variant="secondary" className="mb-4">Official REWD Merchandise</Badge>
-                <h1 className="text-4xl font-bold text-gray-900 mb-4" data-testid="product-detail-name">
+                <h1 className="text-4xl font-bold text-foreground mb-4" data-testid="product-detail-name">
                   {product.name}
                 </h1>
                 <div className="flex items-center space-x-4 mb-6">
@@ -173,8 +173,8 @@ export default function ProductPage() {
               <Separator />
 
               <div>
-                <h3 className="text-lg font-semibold mb-3">Description</h3>
-                <p className="text-gray-600 leading-relaxed" data-testid="product-detail-description">
+                <h3 className="text-lg font-semibold mb-3 text-foreground">Description</h3>
+                <p className="text-foreground/70 dark:text-foreground/80 leading-relaxed" data-testid="product-detail-description">
                   {product.description}
                 </p>
               </div>
@@ -183,12 +183,12 @@ export default function ProductPage() {
 
               {/* Size Selection (placeholder for future) */}
               <div>
-                <h3 className="text-lg font-semibold mb-3">Size</h3>
+                <h3 className="text-lg font-semibold mb-3 text-foreground">Size</h3>
                 <div className="flex space-x-2">
                   {['XS', 'S', 'M', 'L', 'XL', 'XXL'].map((size) => (
                     <button
                       key={size}
-                      className="w-12 h-12 border border-gray-300 rounded-lg hover:border-rewd-red hover:text-rewd-red transition-colors font-medium"
+                      className="w-12 h-12 border border-border text-foreground bg-background rounded-lg hover:border-rewd-red hover:text-rewd-red transition-colors font-medium"
                     >
                       {size}
                     </button>
@@ -201,26 +201,26 @@ export default function ProductPage() {
               {/* Quantity and Add to Cart */}
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-lg font-semibold mb-3">Quantity</h3>
+                  <h3 className="text-lg font-semibold mb-3 text-foreground">Quantity</h3>
                   <div className="flex items-center space-x-4">
-                    <div className="flex items-center border border-gray-300 rounded-lg">
+                    <div className="flex items-center border border-border bg-background rounded-lg">
                       <button 
                         onClick={() => handleQuantityChange(-1)}
-                        className="px-4 py-2 hover:bg-gray-50 transition-colors"
+                        className="px-4 py-2 text-foreground hover:bg-muted transition-colors"
                         data-testid="quantity-decrease"
                       >
                         -
                       </button>
-                      <span className="px-4 py-2 font-medium" data-testid="quantity-display">{quantity}</span>
+                      <span className="px-4 py-2 font-medium text-foreground" data-testid="quantity-display">{quantity}</span>
                       <button 
                         onClick={() => handleQuantityChange(1)}
-                        className="px-4 py-2 hover:bg-gray-50 transition-colors"
+                        className="px-4 py-2 text-foreground hover:bg-muted transition-colors"
                         data-testid="quantity-increase"
                       >
                         +
                       </button>
                     </div>
-                    <span className="text-sm text-gray-500">
+                    <span className="text-sm text-foreground/70 dark:text-foreground/80">
                       Total: {(parseInt(product.price) * quantity)} {product.currency}
                     </span>
                   </div>
@@ -244,9 +244,9 @@ export default function ProductPage() {
                 </div>
               </div>
 
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h3 className="font-semibold mb-2">Product Details</h3>
-                <ul className="space-y-1 text-sm text-gray-600">
+              <div className="bg-muted p-6 rounded-lg">
+                <h3 className="font-semibold mb-2 text-foreground">Product Details</h3>
+                <ul className="space-y-1 text-sm text-foreground/70 dark:text-foreground/80">
                   <li>• Premium quality materials</li>
                   <li>• Official REWD merchandise</li>
                   <li>• Designed in Sweden</li>
@@ -260,8 +260,8 @@ export default function ProductPage() {
           {filteredRelatedProducts.length > 0 && (
             <div className="mt-20">
               <div className="text-center mb-12">
-                <h2 className="text-3xl font-bold mb-4">You Might Also Like</h2>
-                <p className="text-gray-600">Complete your REWD collection with these items</p>
+                <h2 className="text-3xl font-bold mb-4 text-foreground">You Might Also Like</h2>
+                <p className="text-foreground/70 dark:text-foreground/80">Complete your REWD collection with these items</p>
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -277,10 +277,10 @@ export default function ProductPage() {
                             placeholder="Loading..."
                           />
                         )}
-                        <h3 className="text-lg font-bold mb-2 group-hover:text-rewd-red transition-colors">
+                        <h3 className="text-lg font-bold mb-2 group-hover:text-rewd-red transition-colors text-foreground">
                           {relatedProduct.name}
                         </h3>
-                        <p className="text-gray-600 mb-3 line-clamp-2">
+                        <p className="text-foreground/70 dark:text-foreground/80 mb-3 line-clamp-2">
                           {relatedProduct.description}
                         </p>
                         <p className="text-xl font-bold text-rewd-red">
