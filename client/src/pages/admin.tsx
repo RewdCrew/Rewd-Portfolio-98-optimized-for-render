@@ -1,15 +1,41 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Star, Check, X, Trash2 } from "lucide-react";
+import { Star, Check, X, Trash2, LogOut } from "lucide-react";
 import type { Review } from "@shared/schema";
+import AdminLogin from "@/components/admin-login";
 
 export default function AdminPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  // Check authentication status on mount
+  useEffect(() => {
+    const authStatus = localStorage.getItem('admin_authenticated');
+    setIsAuthenticated(authStatus === 'true');
+  }, []);
+
+  const handleLogin = () => {
+    setIsAuthenticated(true);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('admin_authenticated');
+    setIsAuthenticated(false);
+    toast({
+      title: "Logged out",
+      description: "You have been logged out of the admin panel.",
+    });
+  };
+
+  // Show login form if not authenticated
+  if (!isAuthenticated) {
+    return <AdminLogin onLogin={handleLogin} />;
+  }
 
   const { data: pendingReviews = [], isLoading } = useQuery<Review[]>({
     queryKey: ["/api/admin/reviews/pending"],
@@ -155,7 +181,7 @@ export default function AdminPage() {
           </>
         )}
         
-        <div className="mt-12 text-center">
+        <div className="mt-12 text-center space-x-4">
           <Button
             onClick={() => window.location.href = '/'}
             variant="outline"
@@ -163,6 +189,15 @@ export default function AdminPage() {
             data-testid="back-to-site-button"
           >
             Back to Site
+          </Button>
+          <Button
+            onClick={handleLogout}
+            variant="outline"
+            className="text-red-600 border-red-600 hover:bg-red-50"
+            data-testid="logout-button"
+          >
+            <LogOut className="w-4 h-4 mr-2" />
+            Logout
           </Button>
         </div>
       </div>
