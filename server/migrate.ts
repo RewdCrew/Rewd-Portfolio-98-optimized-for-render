@@ -1,5 +1,5 @@
 import { drizzle } from 'drizzle-orm/neon-http';
-import { neon } from '@neondatabase/serverless';
+import { neon, neonConfig } from '@neondatabase/serverless';
 import { migrate } from 'drizzle-orm/neon-http/migrator';
 
 async function runMigrations() {
@@ -11,7 +11,14 @@ async function runMigrations() {
   console.log('Running database migrations...');
   
   try {
-    const sql = neon(process.env.DATABASE_URL);
+    // Configure for production environment
+    neonConfig.fetchConnectionCache = true;
+    
+    const sql = neon(process.env.DATABASE_URL, {
+      fetchOptions: {
+        cache: 'no-store',
+      },
+    });
     const db = drizzle(sql);
     
     await migrate(db, { migrationsFolder: './migrations' });
