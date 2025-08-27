@@ -11,14 +11,31 @@ export async function initializeDatabase() {
   try {
     console.log('Initializing database tables...');
     console.log('Using HTTP-based connection for production...');
+    console.log('NODE_ENV:', process.env.NODE_ENV);
+    
+    // Log DATABASE_URL format (without exposing password)
+    const url = process.env.DATABASE_URL;
+    const maskedUrl = url.replace(/(:)[^:@]+(@)/, '$1****$2');
+    console.log('Database URL format:', maskedUrl);
+    console.log('URL starts with postgresql:', url.startsWith('postgresql://'));
+    console.log('URL contains frankfurt:', url.includes('frankfurt'));
     
     // Use HTTP-based connection which is more reliable in serverless environments
-    const sql_client = neon(process.env.DATABASE_URL);
+    console.log('Creating Neon client...');
+    const sql_client = neon(process.env.DATABASE_URL, {
+      fetchOptions: {
+        cache: 'no-store',
+        timeout: 30000, // 30 second timeout
+      },
+    });
+    
+    console.log('Creating Drizzle instance...');
     const db = drizzle(sql_client);
     
-    // Test connection first
-    await db.execute(sql`SELECT 1`);
-    console.log('Database connection successful');
+    // Test connection first with timeout
+    console.log('Testing database connection...');
+    const testResult = await db.execute(sql`SELECT 1 as test`);
+    console.log('Database connection successful, test result:', testResult);
     
     // Create tables if they don't exist
     await db.execute(sql`
