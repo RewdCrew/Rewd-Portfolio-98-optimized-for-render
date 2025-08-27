@@ -66,7 +66,7 @@ export default function VideosPage() {
   return (
     <div className="min-h-screen bg-white">
       <SEOHead 
-        title={t({ en: 'Video Showcase - REWD Beatboxing Performances', sv: 'Videovisning - REWD Beatbox-föreställningar' })}
+        title={t({ en: 'Music Videos - REWD Beatboxing Performances', sv: 'Musikvideor - REWD Beatbox-föreställningar' })}
         description={t({ 
           en: 'Watch REWD\'s best beatboxing performances, tutorials, and behind-the-scenes content. Experience the artistry of Sweden\'s premier beatboxer.',
           sv: 'Titta på REWDs bästa beatbox-föreställningar, tutorials och behind-the-scenes-innehåll. Upplev konstnärligheten hos Sveriges främsta beatboxer.'
@@ -79,7 +79,7 @@ export default function VideosPage() {
         <section className="bg-gradient-to-r from-rewd-black to-gray-900 text-white py-20">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-5xl font-bold mb-6">
-              {t({ en: 'Video Showcase', sv: 'Videovisning' })}
+              {t({ en: 'Music Videos', sv: 'Musikvideor' })}
             </h1>
             <p className="text-xl max-w-3xl mx-auto">
               {t({ 
