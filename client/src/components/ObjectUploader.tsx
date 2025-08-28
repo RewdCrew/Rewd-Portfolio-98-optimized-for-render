@@ -2,9 +2,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import Uppy from "@uppy/core";
 import { DashboardModal } from "@uppy/react";
-// CSS imports commented out until uppy CSS files are available
-// import "@uppy/core/dist/style.css";
-// import "@uppy/dashboard/dist/style.css";
+// CSS loaded via CDN instead of package imports to avoid missing files
 import AwsS3 from "@uppy/aws-s3";
 import type { UploadResult } from "@uppy/core";
 import { Button } from "@/components/ui/button";
@@ -74,14 +72,26 @@ export function ObjectUploader({
         getUploadParameters: onGetUploadParameters,
       })
       .on("complete", (result) => {
+        console.log("Upload complete:", result);
         onComplete?.(result);
         setShowModal(false);
+      })
+      .on("error", (error) => {
+        console.error("Upload error:", error);
+      })
+      .on("upload-error", (file, error) => {
+        console.error("Upload error for file:", file, error);
       })
   );
 
   return (
-    <div>
-      <Button onClick={() => setShowModal(true)} className={buttonClassName}>
+    <div style={{ userSelect: 'none' }}>
+      <Button 
+        onClick={() => setShowModal(true)} 
+        className={buttonClassName}
+        style={{ userSelect: 'none' }}
+        onMouseDown={(e) => e.preventDefault()}
+      >
         {children}
       </Button>
 
