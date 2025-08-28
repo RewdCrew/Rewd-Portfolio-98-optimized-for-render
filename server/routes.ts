@@ -231,7 +231,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create a new booking
   app.post("/api/bookings", async (req, res) => {
     try {
-      const bookingData = insertBookingSchema.parse(req.body);
+      // Convert eventDate string to Date object before validation
+      const requestData = {
+        ...req.body,
+        eventDate: req.body.eventDate ? new Date(req.body.eventDate) : undefined,
+        duration: req.body.duration ? parseInt(req.body.duration) : undefined,
+        budget: req.body.budget ? req.body.budget : undefined,
+      };
+      
+      const bookingData = insertBookingSchema.parse(requestData);
       const booking = await storage.createBooking(bookingData);
       res.status(201).json(booking);
     } catch (error: any) {
