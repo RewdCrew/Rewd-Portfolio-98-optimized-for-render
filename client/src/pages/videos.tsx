@@ -24,6 +24,20 @@ export default function VideosPage() {
     staleTime: 0, // Never use cached data
     refetchOnMount: true,
     refetchOnWindowFocus: true,
+    queryFn: async () => {
+      // Force complete cache bypass with timestamp
+      const timestamp = Date.now();
+      const response = await fetch(`/api/videos?_t=${timestamp}`, {
+        cache: 'no-cache',
+        headers: {
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+          'Pragma': 'no-cache',
+          'Expires': '0'
+        }
+      });
+      if (!response.ok) throw new Error('Failed to fetch videos');
+      return response.json();
+    },
   });
 
   const categories = [

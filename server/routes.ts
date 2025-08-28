@@ -346,6 +346,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all videos
   app.get("/api/videos", async (req, res) => {
     try {
+      // Force no caching with aggressive headers
+      res.set('Cache-Control', 'no-cache, no-store, must-revalidate, max-age=0');
+      res.set('Pragma', 'no-cache');
+      res.set('Expires', '0');
+      res.set('Last-Modified', new Date().toUTCString());
+      
       const videos = await storage.getVideos();
       res.json(videos);
     } catch (error) {
