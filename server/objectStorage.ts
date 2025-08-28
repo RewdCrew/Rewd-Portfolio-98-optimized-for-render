@@ -57,13 +57,19 @@ export class ObjectStorageService {
 
   // Gets the private object directory.
   getPrivateObjectDir(): string {
+    console.log('🔍 Checking PRIVATE_OBJECT_DIR environment variable...');
+    console.log('🔍 process.env.PRIVATE_OBJECT_DIR:', process.env.PRIVATE_OBJECT_DIR);
+    console.log('🔍 Available env vars with PRIVATE:', Object.keys(process.env).filter(key => key.includes('PRIVATE')));
+    
     const dir = process.env.PRIVATE_OBJECT_DIR || "";
     if (!dir) {
+      console.log('❌ PRIVATE_OBJECT_DIR is empty or undefined');
       throw new Error(
         "PRIVATE_OBJECT_DIR not set. Create a bucket in 'Object Storage' " +
           "tool and set PRIVATE_OBJECT_DIR env var."
       );
     }
+    console.log('✅ PRIVATE_OBJECT_DIR found:', dir);
     return dir;
   }
 
