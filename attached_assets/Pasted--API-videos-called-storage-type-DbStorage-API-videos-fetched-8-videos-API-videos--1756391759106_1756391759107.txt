@@ -1,0 +1,96 @@
+🎥 API /videos called - storage type: DbStorage
+🎥 API /videos - fetched 8 videos
+🎥 API /videos - first video YouTube ID: dQw4w9WgXcQ
+2:35:24 PM [express] GET /api/videos 200 in 331ms :: [{"id":"0a6758a6-2c0d-4e83-bcc9-35988012c875","…
+🚀 FRESH VIDEOS API called - storage type: DbStorage
+🚀 FRESH VIDEOS - fetched 8 videos
+🚀 FRESH VIDEOS - first video YouTube ID: dQw4w9WgXcQ
+🚀 FRESH VIDEOS - returning: [
+  {
+    id: '0a6758a6-2c0d-4e83-bcc9-35988012c875',
+    title: 'REWD - World Championship Performance',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: '4b4e716f-6e2e-4d5e-995d-603c6de3a8f9',
+    title: 'REWD - World Championship Performance',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: '14c9ea2f-a65d-4989-89f0-e3712be90ce1',
+    title: 'Behind the Scenes - Studio Session',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: 'a95030df-3e3a-417c-bb45-5ac2d3217ab0',
+    title: 'Behind the Scenes - Studio Session',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: '0da1be15-c4b3-441c-9166-90b74a53a2d0',
+    title: 'Beatbox Tutorial - Advanced Techniques',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: '8f3dfd17-f109-4980-ba1a-884db0e3ede5',
+    title: 'Beatbox Tutorial - Advanced Techniques',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: '3f3820eb-9e5a-4711-81bb-dec0b82eee06',
+    title: 'REWD x Artist Collaboration',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: 'e6f4cb22-b72b-4e8e-905e-f4d5365a1d03',
+    title: 'REWD x Artist Collaboration',
+    youtubeId: 'dQw4w9WgXcQ'
+  }
+]
+2:35:25 PM [express] GET /api/fresh-videos 200 in 4ms :: [{"id":"0a6758a6-2c0d-4e83-bcc9-35988012c87…
+🚀 FRESH VIDEOS API called - storage type: DbStorage
+🚀 FRESH VIDEOS - fetched 8 videos
+🚀 FRESH VIDEOS - first video YouTube ID: dQw4w9WgXcQ
+🚀 FRESH VIDEOS - returning: [
+  {
+    id: '0a6758a6-2c0d-4e83-bcc9-35988012c875',
+    title: 'REWD - World Championship Performance',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: '4b4e716f-6e2e-4d5e-995d-603c6de3a8f9',
+    title: 'REWD - World Championship Performance',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: '14c9ea2f-a65d-4989-89f0-e3712be90ce1',
+    title: 'Behind the Scenes - Studio Session',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: 'a95030df-3e3a-417c-bb45-5ac2d3217ab0',
+    title: 'Behind the Scenes - Studio Session',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: '0da1be15-c4b3-441c-9166-90b74a53a2d0',
+    title: 'Beatbox Tutorial - Advanced Techniques',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: '8f3dfd17-f109-4980-ba1a-884db0e3ede5',
+    title: 'Beatbox Tutorial - Advanced Techniques',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: '3f3820eb-9e5a-4711-81bb-dec0b82eee06',
+    title: 'REWD x Artist Collaboration',
+    youtubeId: 'dQw4w9WgXcQ'
+  },
+  {
+    id: 'e6f4cb22-b72b-4e8e-905e-f4d5365a1d03',
+    title: 'REWD x Artist Collaboration',
+    youtubeId: 'dQw4w9WgXcQ'
+  }
+]
+2:35:28 PM [express] GET /api/fresh-videos 200 in 3ms :: [{"id":"0a6758a6-2c0d-4e83-bcc9-35988012c87…

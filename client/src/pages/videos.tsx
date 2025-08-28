@@ -18,8 +18,8 @@ export default function VideosPage() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
 
-  // DIRECT VIDEO DATA - Your real REWD videos!
-  const videos = [
+  // DIRECT VIDEO DATA - Your real REWD videos! (Fixed with proper Video type)
+  const videos: Video[] = [
     {
       id: "0786b53d-6ee9-4f9d-96cd-4b549ab79957",
       title: "Rewd - UNDERGROUND – GBB25: World League SOLO Wildcard #GBB25",
@@ -29,7 +29,8 @@ export default function VideosPage() {
       thumbnailUrl: null,
       duration: null,
       featured: true,
-      sortOrder: 1
+      sortOrder: 1,
+      createdAt: new Date("2025-08-28T11:45:41.824Z")
     },
     {
       id: "da8aba5a-bebe-4b01-af8c-3981a5db70d6", 
@@ -40,7 +41,8 @@ export default function VideosPage() {
       thumbnailUrl: null,
       duration: null,
       featured: true,
-      sortOrder: 2
+      sortOrder: 2,
+      createdAt: new Date("2025-08-28T11:45:41.824Z")
     },
     {
       id: "62332ce5-abba-40e6-8304-bb0048096add",
@@ -51,7 +53,8 @@ export default function VideosPage() {
       thumbnailUrl: null,
       duration: null,
       featured: true,
-      sortOrder: 3
+      sortOrder: 3,
+      createdAt: new Date("2025-08-28T11:45:41.824Z")
     },
     {
       id: "28bab6a0-7528-44c9-a055-fef2c5ed09b9",
@@ -62,7 +65,8 @@ export default function VideosPage() {
       thumbnailUrl: null,
       duration: null,
       featured: true,
-      sortOrder: 4
+      sortOrder: 4,
+      createdAt: new Date("2025-08-28T11:45:41.824Z")
     },
     {
       id: "375655b6-fc07-4c0f-8a1a-1be65eb87aa8",
@@ -73,7 +77,8 @@ export default function VideosPage() {
       thumbnailUrl: null,
       duration: null,
       featured: false,
-      sortOrder: 5
+      sortOrder: 5,
+      createdAt: new Date("2025-08-28T11:45:41.824Z")
     }
   ];
   
