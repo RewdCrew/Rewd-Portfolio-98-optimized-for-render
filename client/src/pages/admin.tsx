@@ -821,15 +821,31 @@ function ProductModal({ onSubmit }: { onSubmit: (productData: InsertProduct) => 
 
   const handleImageUpload = async () => {
     try {
-      const response = await fetch('/api/admin/upload-url', { method: 'POST' });
-      if (!response.ok) throw new Error('Failed to get upload URL');
+      console.log('🚀 Requesting upload URL...');
+      const response = await fetch('/api/admin/upload-url', { 
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+      
+      console.log('📡 Response status:', response.status);
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('❌ Upload URL request failed:', response.status, errorText);
+        throw new Error(`Failed to get upload URL: ${response.status} ${errorText}`);
+      }
+      
       const data = await response.json();
+      console.log('✅ Upload URL received:', data.uploadURL);
+      
       return {
         method: "PUT" as const,
         url: data.uploadURL,
       };
     } catch (error) {
-      console.error('Error getting upload URL:', error);
+      console.error('❌ Error getting upload URL:', error);
       throw error;
     }
   };
@@ -1034,15 +1050,31 @@ function EditProductModal({ product, onSubmit }: { product: Product; onSubmit: (
 
   const handleImageUpload = async () => {
     try {
-      const response = await fetch('/api/admin/upload-url', { method: 'POST' });
-      if (!response.ok) throw new Error('Failed to get upload URL');
+      console.log('🚀 Requesting upload URL...');
+      const response = await fetch('/api/admin/upload-url', { 
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+      
+      console.log('📡 Response status:', response.status);
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('❌ Upload URL request failed:', response.status, errorText);
+        throw new Error(`Failed to get upload URL: ${response.status} ${errorText}`);
+      }
+      
       const data = await response.json();
+      console.log('✅ Upload URL received:', data.uploadURL);
+      
       return {
         method: "PUT" as const,
         url: data.uploadURL,
       };
     } catch (error) {
-      console.error('Error getting upload URL:', error);
+      console.error('❌ Error getting upload URL:', error);
       throw error;
     }
   };
