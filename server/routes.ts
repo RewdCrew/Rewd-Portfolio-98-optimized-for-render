@@ -131,11 +131,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Admin: Get upload URL for product images
   app.post("/api/admin/upload-url", async (req, res) => {
     try {
+      console.log('🚀 Upload URL request received');
+      console.log('📋 Request headers:', req.headers);
+      console.log('📦 Request body:', req.body);
+      
       const objectStorageService = new ObjectStorageService();
+      console.log('🔧 ObjectStorageService created');
+      
       const uploadURL = await objectStorageService.getObjectEntityUploadURL();
+      console.log('✅ Upload URL generated:', uploadURL);
+      
       res.json({ uploadURL });
     } catch (error) {
-      console.error('Error getting upload URL:', error);
+      console.error('❌ DETAILED ERROR getting upload URL:');
+      console.error('❌ Error type:', (error as any)?.constructor?.name);
+      console.error('❌ Error message:', (error as any)?.message);
+      console.error('❌ Error stack:', (error as any)?.stack);
+      console.error('❌ Full error object:', error);
       res.status(500).json({ message: "Failed to get upload URL" });
     }
   });

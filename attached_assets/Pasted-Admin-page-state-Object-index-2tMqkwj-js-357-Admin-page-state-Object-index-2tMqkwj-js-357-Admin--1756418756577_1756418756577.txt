@@ -1,0 +1,37 @@
+Admin page state: Object
+index-2tMqkwj_.js:357 Admin page state: Object
+index-2tMqkwj_.js:357 Admin page state: Object
+index-2tMqkwj_.js:357 Admin page state: Object
+index-2tMqkwj_.js:357 Admin page state: Object
+index-2tMqkwj_.js:357 Admin page state: Object
+index-2tMqkwj_.js:357 Admin page state: Object
+index-2tMqkwj_.js:332 Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+(anonymous) @ index-2tMqkwj_.js:332Understand this warning
+index-2tMqkwj_.js:357 📁 File added: adde.png 1771026
+index-2tMqkwj_.js:357 ⬆️ Upload started
+index-2tMqkwj_.js:357 🚀 Getting upload parameters...
+index-2tMqkwj_.js:357 🚀 Requesting upload URL...
+api/admin/upload-url:1  Failed to load resource: the server responded with a status of 500 ()Understand this error
+index-2tMqkwj_.js:357 📡 Response status: 500
+index-2tMqkwj_.js:357 ❌ Upload URL request failed: 500 {"message":"Failed to get upload URL"}
+c @ index-2tMqkwj_.js:357Understand this error
+index-2tMqkwj_.js:357 ❌ Error getting upload URL: Error: Failed to get upload URL: 500 {"message":"Failed to get upload URL"}
+    at c (index-2tMqkwj_.js:357:44548)
+c @ index-2tMqkwj_.js:357Understand this error
+index-2tMqkwj_.js:357 ❌ Failed to get upload parameters: Error: Failed to get upload URL: 500 {"message":"Failed to get upload URL"}
+    at c (index-2tMqkwj_.js:357:44548)
+(anonymous) @ index-2tMqkwj_.js:357Understand this error
+index-2tMqkwj_.js:341 [Uppy] [00:05:39] Failed to get upload URL: 500 {"message":"Failed to get upload URL"}
+error @ index-2tMqkwj_.js:341Understand this error
+index-2tMqkwj_.js:357 ❌ Upload error: Error: Failed to upload adde.png
+    at Function.<anonymous> (index-2tMqkwj_.js:346:7954)
+    at s (index-2tMqkwj_.js:341:30710)
+    at e.emit (index-2tMqkwj_.js:341:30078)
+    at ph.emit (index-2tMqkwj_.js:341:40979)
+    at QK.o (index-2tMqkwj_.js:357:17602)
+    at index-2tMqkwj_.js:357:787
+(anonymous) @ index-2tMqkwj_.js:357Understand this error
+index-2tMqkwj_.js:357 ❌ Upload error for file: Object Error: Failed to get upload URL: 500 {"message":"Failed to get upload URL"}
+    at c (index-2tMqkwj_.js:357:44548)
+(anonymous) @ index-2tMqkwj_.js:357Understand this error
+index-2tMqkwj_.js:357 ✅ Upload complete: Object
