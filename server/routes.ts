@@ -352,7 +352,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.set('Expires', '0');
       res.set('Last-Modified', new Date().toUTCString());
       
+      console.log('🎥 API /videos called - storage type:', storage.constructor.name);
       const videos = await storage.getVideos();
+      console.log('🎥 API /videos - fetched', videos.length, 'videos');
+      console.log('🎥 API /videos - first video YouTube ID:', videos[0]?.youtubeId);
       res.json(videos);
     } catch (error) {
       console.error('Error fetching videos:', error);

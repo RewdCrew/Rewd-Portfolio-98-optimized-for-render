@@ -457,11 +457,14 @@ export function initializeStorage() {
 // Function to switch to database storage when connection is successful
 export function useDbStorage() {
   try {
+    console.log('🔄 Attempting to switch to database storage...');
     storage = new DbStorage();
     console.log('✅ Switched to database storage');
+    console.log('🔍 Storage type check:', storage.constructor.name);
     return true;
   } catch (error) {
     console.log('❌ Failed to switch to database storage, keeping current storage');
+    console.log('❌ Error details:', error);
     return false;
   }
 }
