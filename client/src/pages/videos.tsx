@@ -36,7 +36,10 @@ export default function VideosPage() {
         }
       });
       if (!response.ok) throw new Error('Failed to fetch videos');
-      return response.json();
+      const data = await response.json();
+      console.log('🎥 VIDEOS DEBUG - API Response:', data);
+      console.log('🎥 VIDEOS DEBUG - First video:', data[0]);
+      return data;
     },
   });
 
@@ -53,6 +56,10 @@ export default function VideosPage() {
   });
 
   const allVideos = filteredVideos;
+
+  // Debug what we're actually rendering
+  console.log('🎥 VIDEOS DEBUG - videos state:', videos);
+  console.log('🎥 VIDEOS DEBUG - allVideos:', allVideos);
 
   const getYouTubeEmbedUrl = (youtubeId: string) => {
     return `https://www.youtube.com/embed/${youtubeId}`;
