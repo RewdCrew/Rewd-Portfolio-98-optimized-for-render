@@ -25,20 +25,26 @@ export default function VideosPage() {
     refetchOnMount: true,
     refetchOnWindowFocus: true,
     queryFn: async () => {
-      // Force complete cache bypass with timestamp
+      // NUCLEAR CACHE BUSTING - Use a completely different URL + random params
       const timestamp = Date.now();
-      const response = await fetch(`/api/videos?_t=${timestamp}`, {
-        cache: 'no-cache',
+      const randomId = Math.random().toString(36).substring(7);
+      const response = await fetch(`/api/videos?bust=${timestamp}&rand=${randomId}&nocache=true`, {
+        method: 'GET',
+        cache: 'no-store',
+        credentials: 'omit',
         headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
+          'Cache-Control': 'no-cache, no-store, must-revalidate, max-age=0',
           'Pragma': 'no-cache',
-          'Expires': '0'
+          'Expires': '0',
+          'If-None-Match': '*',
+          'If-Modified-Since': 'Thu, 01 Jan 1970 00:00:00 GMT'
         }
       });
       if (!response.ok) throw new Error('Failed to fetch videos');
       const data = await response.json();
-      console.log('🎥 VIDEOS DEBUG - API Response:', data);
-      console.log('🎥 VIDEOS DEBUG - First video:', data[0]);
+      console.log('🎥 NUCLEAR CACHE BUST - API Response:', data);
+      console.log('🎥 NUCLEAR CACHE BUST - First video:', data[0]);
+      console.log('🎥 NUCLEAR CACHE BUST - Video count:', data.length);
       return data;
     },
   });
