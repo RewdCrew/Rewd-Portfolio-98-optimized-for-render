@@ -1,0 +1,110 @@
+  'sec-ch-ua-mobile': '?0',
+  'sec-ch-ua-platform': '"Windows"',
+  'sec-fetch-dest': 'empty',
+  'sec-fetch-mode': 'cors',
+  'sec-fetch-site': 'same-origin',
+  'true-client-ip': '85.224.59.215',
+  'x-forwarded-for': '85.224.59.215, 172.70.247.120, 10.201.237.65',
+  'x-forwarded-proto': 'https',
+  'x-request-start': '1756424710544158'
+}
+📦 Request body: {}
+🔧 ObjectStorageService created
+🔍 Checking PRIVATE_OBJECT_DIR environment variable...
+🔍 process.env.PRIVATE_OBJECT_DIR: undefined
+🔍 Available env vars with PRIVATE: []
+❌ PRIVATE_OBJECT_DIR is empty or undefined
+❌ DETAILED ERROR getting upload URL:
+❌ Error type: Error
+❌ Error message: PRIVATE_OBJECT_DIR not set. Create a bucket in 'Object Storage' tool and set PRIVATE_OBJECT_DIR env var.
+❌ Error stack: Error: PRIVATE_OBJECT_DIR not set. Create a bucket in 'Object Storage' tool and set PRIVATE_OBJECT_DIR env var.
+    at ObjectStorageService.getPrivateObjectDir (file:///opt/render/project/src/dist/index.js:120:17)
+    at ObjectStorageService.getObjectEntityUploadURL (file:///opt/render/project/src/dist/index.js:167:39)
+    at file:///opt/render/project/src/dist/index.js:840:52
+    at Layer.handle [as handle_request] (/opt/render/project/src/node_modules/express/lib/router/layer.js:95:5)
+    at next (/opt/render/project/src/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/opt/render/project/src/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/opt/render/project/src/node_modules/express/lib/router/layer.js:95:5)
+    at /opt/render/project/src/node_modules/express/lib/router/index.js:284:15
+    at Function.process_params (/opt/render/project/src/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/render/project/src/node_modules/express/lib/router/index.js:280:10)
+❌ Full error object: Error: PRIVATE_OBJECT_DIR not set. Create a bucket in 'Object Storage' tool and set PRIVATE_OBJECT_DIR env var.
+    at ObjectStorageService.getPrivateObjectDir (file:///opt/render/project/src/dist/index.js:120:17)
+    at ObjectStorageService.getObjectEntityUploadURL (file:///opt/render/project/src/dist/index.js:167:39)
+    at file:///opt/render/project/src/dist/index.js:840:52
+    at Layer.handle [as handle_request] (/opt/render/project/src/node_modules/express/lib/router/layer.js:95:5)
+    at next (/opt/render/project/src/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/opt/render/project/src/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/opt/render/project/src/node_modules/express/lib/router/layer.js:95:5)
+    at /opt/render/project/src/node_modules/express/lib/router/index.js:284:15
+    at Function.process_params (/opt/render/project/src/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/render/project/src/node_modules/express/lib/router/index.js:280:10)
+11:45:10 PM [express] POST /api/admin/upload-url 500 in 2ms :: {"message":"Failed to get upload URL"}
+11:45:15 PM [express] GET /api/products 200 in 413ms :: [{"id":"6a43e432-3194-45f2-a991-05f712276772"…
+11:45:16 PM [express] GET /api/admin/merch-signups 304 in 989ms :: []
+11:45:16 PM [express] GET /api/admin/reviews/pending 304 in 1371ms :: []
+11:45:17 PM [express] GET /api/bookings 304 in 1677ms :: [{"id":"f654cfad-eb08-4eef-978a-f8f90b2f3106…
+11:45:17 PM [express] GET /api/reviews 200 in 1680ms :: [{"id":"4565c01c-d2eb-45e1-8588-132d1d3703ee"…
+🚀 Upload URL request received
+📋 Request headers: {
+  host: 'www.rewd.se',
+  'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36',
+  'content-length': '0',
+  accept: '*/*',
+  'accept-encoding': 'gzip, br',
+  'accept-language': 'sv-SE,sv;q=0.9,en-US;q=0.8,en;q=0.7',
+  'cdn-loop': 'cloudflare; loops=1',
+  'cf-connecting-ip': '85.224.59.215',
+  'cf-ipcountry': 'SE',
+  'cf-ray': '9767aeb79a27912c-FRA',
+  'cf-visitor': '{"scheme":"https"}',
+  'content-type': 'application/json',
+  cookie: 'AMP_5724b63d73=JTdCJTIyZGV2aWNlSWQlMjIlM0ElMjI1MGExNmIwNy00ZDI4LTQ1NGYtYWU5NS03YTkyNzY2MWU0NDAlMjIlMkMlMjJzZXNzaW9uSWQlMjIlM0ExNzMzMDExNzY0OTYxJTJDJTIyb3B0T3V0JTIyJTNBZmFsc2UlMkMlMjJsYXN0RXZlbnRUaW1lJTIyJTNBMTczMzAxMTc2NDk2NCUyQyUyMmxhc3RFdmVudElkJTIyJTNBMCUyQyUyMnBhZ2VDb3VudGVyJTIyJTNBMCU3RA==',
+  origin: 'https://www.rewd.se',
+  priority: 'u=1, i',
+  referer: 'https://www.rewd.se/admin',
+  'render-proxy-ttl': '4',
+  'rndr-id': '46c2cd62-5473-499f',
+  'sec-ch-ua': '"Not;A=Brand";v="99", "Google Chrome";v="139", "Chromium";v="139"',
+  'sec-ch-ua-mobile': '?0',
+  'sec-ch-ua-platform': '"Windows"',
+  'sec-fetch-dest': 'empty',
+  'sec-fetch-mode': 'cors',
+  'sec-fetch-site': 'same-origin',
+  'true-client-ip': '85.224.59.215',
+  'x-forwarded-for': '85.224.59.215, 162.158.95.6, 10.201.237.65',
+  'x-forwarded-proto': 'https',
+  'x-request-start': '1756424728268811'
+}
+📦 Request body: {}
+🔧 ObjectStorageService created
+🔍 Checking PRIVATE_OBJECT_DIR environment variable...
+🔍 process.env.PRIVATE_OBJECT_DIR: undefined
+🔍 Available env vars with PRIVATE: []
+❌ PRIVATE_OBJECT_DIR is empty or undefined
+❌ DETAILED ERROR getting upload URL:
+❌ Error type: Error
+❌ Error message: PRIVATE_OBJECT_DIR not set. Create a bucket in 'Object Storage' tool and set PRIVATE_OBJECT_DIR env var.
+❌ Error stack: Error: PRIVATE_OBJECT_DIR not set. Create a bucket in 'Object Storage' tool and set PRIVATE_OBJECT_DIR env var.
+    at ObjectStorageService.getPrivateObjectDir (file:///opt/render/project/src/dist/index.js:120:17)
+    at ObjectStorageService.getObjectEntityUploadURL (file:///opt/render/project/src/dist/index.js:167:39)
+    at file:///opt/render/project/src/dist/index.js:840:52
+    at Layer.handle [as handle_request] (/opt/render/project/src/node_modules/express/lib/router/layer.js:95:5)
+    at next (/opt/render/project/src/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/opt/render/project/src/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/opt/render/project/src/node_modules/express/lib/router/layer.js:95:5)
+    at /opt/render/project/src/node_modules/express/lib/router/index.js:284:15
+    at Function.process_params (/opt/render/project/src/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/render/project/src/node_modules/express/lib/router/index.js:280:10)
+❌ Full error object: Error: PRIVATE_OBJECT_DIR not set. Create a bucket in 'Object Storage' tool and set PRIVATE_OBJECT_DIR env var.
+    at ObjectStorageService.getPrivateObjectDir (file:///opt/render/project/src/dist/index.js:120:17)
+    at ObjectStorageService.getObjectEntityUploadURL (file:///opt/render/project/src/dist/index.js:167:39)
+    at file:///opt/render/project/src/dist/index.js:840:52
+    at Layer.handle [as handle_request] (/opt/render/project/src/node_modules/express/lib/router/layer.js:95:5)
+    at next (/opt/render/project/src/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/opt/render/project/src/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/opt/render/project/src/node_modules/express/lib/router/layer.js:95:5)
+    at /opt/render/project/src/node_modules/express/lib/router/index.js:284:15
+    at Function.process_params (/opt/render/project/src/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/render/project/src/node_modules/express/lib/router/index.js:280:10)
+11:45:28 PM [express] POST /api/admin/upload-url 500 in 2ms :: {"message":"Failed to get upload URL"}

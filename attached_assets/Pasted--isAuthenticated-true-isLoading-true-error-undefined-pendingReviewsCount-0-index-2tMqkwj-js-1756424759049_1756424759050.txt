@@ -1,0 +1,195 @@
+{isAuthenticated: true, isLoading: true, error: undefined, pendingReviewsCount: 0}
+index-2tMqkwj_.js:357 Admin page state: {isAuthenticated: true, isLoading: true, error: undefined, pendingReviewsCount: 0}
+index-2tMqkwj_.js:357 Admin page state: {isAuthenticated: true, isLoading: true, error: undefined, pendingReviewsCount: 0}
+index-2tMqkwj_.js:357 Admin page state: {isAuthenticated: true, isLoading: false, error: undefined, pendingReviewsCount: 0}
+index-2tMqkwj_.js:357 Admin page state: {isAuthenticated: true, isLoading: false, error: undefined, pendingReviewsCount: 0}
+index-2tMqkwj_.js:357 Admin page state: {isAuthenticated: true, isLoading: false, error: undefined, pendingReviewsCount: 0}
+index-2tMqkwj_.js:332 Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+(anonymous) @ index-2tMqkwj_.js:332
+Ah @ index-2tMqkwj_.js:40
+la @ index-2tMqkwj_.js:40
+AD @ index-2tMqkwj_.js:40
+Ai @ index-2tMqkwj_.js:40
+tb @ index-2tMqkwj_.js:40
+Ei @ index-2tMqkwj_.js:38
+(anonymous) @ index-2tMqkwj_.js:40Understand this warning
+index-2tMqkwj_.js:357 📁 File added: adde.png 1771026
+index-2tMqkwj_.js:357 ⬆️ Upload started
+index-2tMqkwj_.js:357 🚀 Getting upload parameters...
+index-2tMqkwj_.js:357 🚀 Requesting upload URL...
+index-2tMqkwj_.js:357  POST https://www.rewd.se/api/admin/upload-url 500 (Internal Server Error)
+c @ index-2tMqkwj_.js:357
+getUploadParameters @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:332
+nv @ index-2tMqkwj_.js:332
+run @ index-2tMqkwj_.js:332
+(anonymous) @ index-2tMqkwj_.js:332
+(anonymous) @ index-2tMqkwj_.js:332
+Ev @ index-2tMqkwj_.js:357
+uploadFile @ index-2tMqkwj_.js:357
+a3 @ index-2tMqkwj_.js:357
+start @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+d3 @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+Ql @ index-2tMqkwj_.js:346
+await in Ql
+(anonymous) @ index-2tMqkwj_.js:346
+Promise.then
+upload @ index-2tMqkwj_.js:346
+(anonymous) @ index-2tMqkwj_.js:355
+(anonymous) @ index-2tMqkwj_.js:341Understand this error
+index-2tMqkwj_.js:357 📡 Response status: 500
+index-2tMqkwj_.js:357 ❌ Upload URL request failed: 500 {"message":"Failed to get upload URL"}
+c @ index-2tMqkwj_.js:357
+await in c
+getUploadParameters @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:332
+nv @ index-2tMqkwj_.js:332
+run @ index-2tMqkwj_.js:332
+(anonymous) @ index-2tMqkwj_.js:332
+(anonymous) @ index-2tMqkwj_.js:332
+Ev @ index-2tMqkwj_.js:357
+uploadFile @ index-2tMqkwj_.js:357
+a3 @ index-2tMqkwj_.js:357
+start @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+d3 @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+Ql @ index-2tMqkwj_.js:346
+await in Ql
+(anonymous) @ index-2tMqkwj_.js:346
+Promise.then
+upload @ index-2tMqkwj_.js:346
+(anonymous) @ index-2tMqkwj_.js:355
+(anonymous) @ index-2tMqkwj_.js:341Understand this error
+index-2tMqkwj_.js:357 ❌ Error getting upload URL: Error: Failed to get upload URL: 500 {"message":"Failed to get upload URL"}
+    at c (index-2tMqkwj_.js:357:44548)
+c @ index-2tMqkwj_.js:357
+await in c
+getUploadParameters @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:332
+nv @ index-2tMqkwj_.js:332
+run @ index-2tMqkwj_.js:332
+(anonymous) @ index-2tMqkwj_.js:332
+(anonymous) @ index-2tMqkwj_.js:332
+Ev @ index-2tMqkwj_.js:357
+uploadFile @ index-2tMqkwj_.js:357
+a3 @ index-2tMqkwj_.js:357
+start @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+d3 @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+Ql @ index-2tMqkwj_.js:346
+await in Ql
+(anonymous) @ index-2tMqkwj_.js:346
+Promise.then
+upload @ index-2tMqkwj_.js:346
+(anonymous) @ index-2tMqkwj_.js:355
+(anonymous) @ index-2tMqkwj_.js:341Understand this error
+index-2tMqkwj_.js:357 ❌ Failed to get upload parameters: Error: Failed to get upload URL: 500 {"message":"Failed to get upload URL"}
+    at c (index-2tMqkwj_.js:357:44548)
+(anonymous) @ index-2tMqkwj_.js:357
+Promise.catch
+getUploadParameters @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:332
+nv @ index-2tMqkwj_.js:332
+run @ index-2tMqkwj_.js:332
+(anonymous) @ index-2tMqkwj_.js:332
+(anonymous) @ index-2tMqkwj_.js:332
+Ev @ index-2tMqkwj_.js:357
+uploadFile @ index-2tMqkwj_.js:357
+a3 @ index-2tMqkwj_.js:357
+start @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+d3 @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+Ql @ index-2tMqkwj_.js:346
+await in Ql
+(anonymous) @ index-2tMqkwj_.js:346
+Promise.then
+upload @ index-2tMqkwj_.js:346
+(anonymous) @ index-2tMqkwj_.js:355
+(anonymous) @ index-2tMqkwj_.js:341Understand this error
+index-2tMqkwj_.js:341 [Uppy] [01:45:28] Failed to get upload URL: 500 {"message":"Failed to get upload URL"}
+error @ index-2tMqkwj_.js:341
+log @ index-2tMqkwj_.js:346
+(anonymous) @ index-2tMqkwj_.js:346
+s @ index-2tMqkwj_.js:341
+e.emit @ index-2tMqkwj_.js:341
+emit @ index-2tMqkwj_.js:341
+o @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+Promise.then
+a3 @ index-2tMqkwj_.js:357
+start @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+d3 @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+Ql @ index-2tMqkwj_.js:346
+await in Ql
+(anonymous) @ index-2tMqkwj_.js:346
+Promise.then
+upload @ index-2tMqkwj_.js:346
+(anonymous) @ index-2tMqkwj_.js:355
+(anonymous) @ index-2tMqkwj_.js:341Understand this error
+index-2tMqkwj_.js:357 ❌ Upload error: Error: Failed to upload adde.png
+    at Function.<anonymous> (index-2tMqkwj_.js:346:7954)
+    at s (index-2tMqkwj_.js:341:30710)
+    at e.emit (index-2tMqkwj_.js:341:30078)
+    at ph.emit (index-2tMqkwj_.js:341:40979)
+    at QK.o (index-2tMqkwj_.js:357:17602)
+    at index-2tMqkwj_.js:357:787
+(anonymous) @ index-2tMqkwj_.js:357
+s @ index-2tMqkwj_.js:341
+e.emit @ index-2tMqkwj_.js:341
+emit @ index-2tMqkwj_.js:341
+Di @ index-2tMqkwj_.js:346
+(anonymous) @ index-2tMqkwj_.js:346
+s @ index-2tMqkwj_.js:341
+e.emit @ index-2tMqkwj_.js:341
+emit @ index-2tMqkwj_.js:341
+o @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+Promise.then
+a3 @ index-2tMqkwj_.js:357
+start @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+d3 @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+Ql @ index-2tMqkwj_.js:346
+await in Ql
+(anonymous) @ index-2tMqkwj_.js:346
+Promise.then
+upload @ index-2tMqkwj_.js:346
+(anonymous) @ index-2tMqkwj_.js:355
+(anonymous) @ index-2tMqkwj_.js:341Understand this error
+index-2tMqkwj_.js:357 ❌ Upload error for file: {source: 'DashboardModal', id: 'uppy-adde/png-1e-image/png-1771026-1683837037682', name: 'adde.png', extension: 'png', meta: {…}, …} Error: Failed to get upload URL: 500 {"message":"Failed to get upload URL"}
+    at c (index-2tMqkwj_.js:357:44548)
+(anonymous) @ index-2tMqkwj_.js:357
+s @ index-2tMqkwj_.js:341
+e.emit @ index-2tMqkwj_.js:341
+emit @ index-2tMqkwj_.js:341
+o @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+Promise.then
+a3 @ index-2tMqkwj_.js:357
+start @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+d3 @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+(anonymous) @ index-2tMqkwj_.js:357
+Ql @ index-2tMqkwj_.js:346
+await in Ql
+(anonymous) @ index-2tMqkwj_.js:346
+Promise.then
+upload @ index-2tMqkwj_.js:346
+(anonymous) @ index-2tMqkwj_.js:355
+(anonymous) @ index-2tMqkwj_.js:341Understand this error
+index-2tMqkwj_.js:357 ✅ Upload complete: {successful: Array(0), failed: Array(1), uploadID: 'hWP8kHeNYGHN_gssE9mIG'}
