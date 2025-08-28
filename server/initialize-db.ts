@@ -113,6 +113,41 @@ export async function initializeDatabase() {
       )
     `);
     console.log('Bookings table created/verified');
+
+    // Create videos table
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS videos (
+        id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
+        title text NOT NULL,
+        description text,
+        youtube_id text NOT NULL,
+        category text NOT NULL,
+        thumbnail_url text,
+        duration text,
+        featured boolean DEFAULT false NOT NULL,
+        sort_order integer DEFAULT 0 NOT NULL,
+        created_at timestamp DEFAULT now() NOT NULL
+      )
+    `);
+    console.log('Videos table created/verified');
+
+    // Create competitions table
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS competitions (
+        id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
+        title text NOT NULL,
+        location text NOT NULL,
+        date timestamp NOT NULL,
+        result text NOT NULL,
+        description text,
+        video_url text,
+        image_url text,
+        category text NOT NULL,
+        sort_order integer DEFAULT 0 NOT NULL,
+        featured boolean DEFAULT false NOT NULL
+      )
+    `);
+    console.log('Competitions table created/verified');
     
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS sessions (
@@ -127,6 +162,19 @@ export async function initializeDatabase() {
       CREATE INDEX IF NOT EXISTS IDX_session_expire ON sessions(expire)
     `);
     console.log('Session index created/verified');
+
+    // Add sample data
+    console.log('Adding sample video data...');
+    await db.execute(sql`
+      INSERT INTO videos (title, description, youtube_id, category, duration, featured, sort_order) 
+      VALUES 
+        ('REWD - World Championship Performance', 'Vincent performing at the World Beatboxing Championship, showcasing his incredible skills and unique style.', 'dQw4w9WgXcQ', 'performance', '4:32', true, 1),
+        ('Behind the Scenes - Studio Session', 'Take a look behind the scenes as REWD creates his signature beats in the studio.', 'dQw4w9WgXcQ', 'behind-scenes', '6:15', false, 2),
+        ('Beatbox Tutorial - Advanced Techniques', 'Learn advanced beatboxing techniques directly from Sweden''s top beatboxer.', 'dQw4w9WgXcQ', 'tutorial', '8:47', true, 3),
+        ('REWD x Artist Collaboration', 'Amazing collaboration between REWD and international hip-hop artists.', 'dQw4w9WgXcQ', 'collaboration', '3:28', false, 4)
+      ON CONFLICT (id) DO NOTHING
+    `);
+    console.log('Sample video data added');
     
     console.log('Database tables initialized successfully');
     return true;
