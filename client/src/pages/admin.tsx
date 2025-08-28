@@ -840,12 +840,16 @@ function ProductModal({ onSubmit }: { onSubmit: (productData: InsertProduct) => 
       const gcsUrl = uploadedFile.uploadURL;
       
       // Convert GCS URL to local serving URL
-      // From: https://storage.googleapis.com/bucket/.private/products/abc123
-      // To: /objects/products/abc123
+      // From: https://storage.googleapis.com/replit-objstore-abc/.private/products/xyz123
+      // To: /objects/products/xyz123
       let localImageUrl = gcsUrl;
-      if (gcsUrl.includes('/.private/products/')) {
-        const productPath = gcsUrl.split('/.private/products/')[1].split('?')[0];
-        localImageUrl = `/objects/products/${productPath}`;
+      if (gcsUrl.includes('storage.googleapis.com') && gcsUrl.includes('.private/products/')) {
+        // Extract just the file ID from the end of the URL
+        const urlParts = gcsUrl.split('/.private/products/');
+        if (urlParts.length > 1) {
+          const fileId = urlParts[1].split('?')[0]; // Remove query params
+          localImageUrl = `/objects/products/${fileId}`;
+        }
       }
       
       console.log('🔄 Converting image URL:', gcsUrl, '→', localImageUrl);
@@ -1046,9 +1050,25 @@ function EditProductModal({ product, onSubmit }: { product: Product; onSubmit: (
   const handleUploadComplete = (result: any) => {
     if (result.successful && result.successful.length > 0) {
       const uploadedFile = result.successful[0];
-      const imageUrl = uploadedFile.uploadURL;
-      setUploadedImageUrl(imageUrl);
-      form.setValue("imageUrl", imageUrl);
+      const gcsUrl = uploadedFile.uploadURL;
+      
+      // Convert GCS URL to local serving URL
+      // From: https://storage.googleapis.com/replit-objstore-abc/.private/products/xyz123
+      // To: /objects/products/xyz123
+      let localImageUrl = gcsUrl;
+      if (gcsUrl.includes('storage.googleapis.com') && gcsUrl.includes('.private/products/')) {
+        // Extract just the file ID from the end of the URL
+        const urlParts = gcsUrl.split('/.private/products/');
+        if (urlParts.length > 1) {
+          const fileId = urlParts[1].split('?')[0]; // Remove query params
+          localImageUrl = `/objects/products/${fileId}`;
+        }
+      }
+      
+      console.log('🔄 Converting image URL:', gcsUrl, '→', localImageUrl);
+      
+      setUploadedImageUrl(localImageUrl);
+      form.setValue("imageUrl", localImageUrl);
       toast({
         title: "Success",
         description: "Image uploaded successfully",

@@ -140,33 +140,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Admin: Serve uploaded images
+  // Admin: Serve uploaded images  
   app.get("/objects/:objectPath(*)", async (req, res) => {
-    const objectStorageService = new ObjectStorageService();
     try {
       const objectPath = req.params.objectPath;
       console.log('🖼️ Serving image:', objectPath);
       
-      // Try to get the file from private storage for uploaded products
-      const objectFile = await objectStorageService.getObjectEntityFile(`/objects/${objectPath}`);
-      if (objectFile) {
-        console.log('✅ Found private image, serving:', objectPath);
-        objectStorageService.downloadObject(objectFile, res);
-        return;
+      // Get the private object directory from environment
+      const privateDir = process.env.PRIVATE_OBJECT_DIR;
+      if (!privateDir) {
+        return res.status(500).json({ error: "Object storage not configured" });
       }
-    } catch (error) {
-      console.log('⚠️ Private image not found, trying public:', error.message);
-    }
-    
-    // Fallback to public files
-    try {
-      const file = await objectStorageService.searchPublicObject(req.params.objectPath);
-      if (!file) {
+      
+      // Construct full path: /bucket/.private/products/abc123
+      const fullPath = `${privateDir}/${objectPath}`;
+      console.log('🔍 Looking for image at:', fullPath);
+      
+      // Parse the object path to get bucket and object name
+      const pathParts = fullPath.split('/');
+      const bucketName = pathParts[1]; // bucket name
+      const objectName = pathParts.slice(2).join('/'); // everything after bucket
+      
+      console.log('📦 Bucket:', bucketName, 'Object:', objectName);
+      
+      // Import the object storage client
+      const { objectStorageClient } = await import('./objectStorage');
+      const bucket = objectStorageClient.bucket(bucketName);
+      const file = bucket.file(objectName);
+      
+      const [exists] = await file.exists();
+      if (!exists) {
+        console.log('❌ File does not exist');
         return res.status(404).json({ error: "File not found" });
       }
-      objectStorageService.downloadObject(file, res);
-    } catch (error) {
-      console.error("Error serving object:", error);
+      
+      console.log('✅ Found image, serving:', objectName);
+      
+      // Get file metadata and stream it
+      const [metadata] = await file.getMetadata();
+      res.set({
+        "Content-Type": metadata.contentType || "application/octet-stream",
+        "Content-Length": metadata.size,
+        "Cache-Control": "public, max-age=3600",
+      });
+
+      const stream = file.createReadStream();
+      stream.on("error", (err) => {
+        console.error("Stream error:", err);
+        if (!res.headersSent) {
+          res.status(500).json({ error: "Error streaming file" });
+        }
+      });
+      stream.pipe(res);
+      
+    } catch (error: any) {
+      console.error("❌ Error serving image:", error.message || error);
       return res.status(500).json({ error: "Internal server error" });
     }
   });
