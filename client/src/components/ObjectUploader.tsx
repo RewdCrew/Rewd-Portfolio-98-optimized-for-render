@@ -98,14 +98,19 @@ export function ObjectUploader({
         console.error("❌ Upload error for file:", file, error);
       })
       .on("upload-success", (file, response) => {
-        console.log("🎉 Upload success for file:", file.name, response);
+        console.log("🎉 Upload success for file:", file?.name, response);
       })
   );
 
   return (
     <div style={{ userSelect: 'none' }}>
       <Button 
-        onClick={() => setShowModal(true)} 
+        type="button"
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setShowModal(true);
+        }} 
         className={buttonClassName}
         style={{ userSelect: 'none' }}
         onMouseDown={(e) => e.preventDefault()}
