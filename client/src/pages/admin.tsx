@@ -837,9 +837,21 @@ function ProductModal({ onSubmit }: { onSubmit: (productData: InsertProduct) => 
   const handleUploadComplete = (result: any) => {
     if (result.successful && result.successful.length > 0) {
       const uploadedFile = result.successful[0];
-      const imageUrl = uploadedFile.uploadURL;
-      setUploadedImageUrl(imageUrl);
-      form.setValue("imageUrl", imageUrl);
+      const gcsUrl = uploadedFile.uploadURL;
+      
+      // Convert GCS URL to local serving URL
+      // From: https://storage.googleapis.com/bucket/.private/products/abc123
+      // To: /objects/products/abc123
+      let localImageUrl = gcsUrl;
+      if (gcsUrl.includes('/.private/products/')) {
+        const productPath = gcsUrl.split('/.private/products/')[1].split('?')[0];
+        localImageUrl = `/objects/products/${productPath}`;
+      }
+      
+      console.log('🔄 Converting image URL:', gcsUrl, '→', localImageUrl);
+      
+      setUploadedImageUrl(localImageUrl);
+      form.setValue("imageUrl", localImageUrl);
       toast({
         title: "Success",
         description: "Image uploaded successfully",

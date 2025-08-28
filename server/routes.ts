@@ -144,8 +144,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/objects/:objectPath(*)", async (req, res) => {
     const objectStorageService = new ObjectStorageService();
     try {
-      const filePath = req.params.objectPath;
-      const file = await objectStorageService.searchPublicObject(filePath);
+      const objectPath = req.params.objectPath;
+      console.log('🖼️ Serving image:', objectPath);
+      
+      // Try to get the file from private storage for uploaded products
+      const objectFile = await objectStorageService.getObjectEntityFile(`/objects/${objectPath}`);
+      if (objectFile) {
+        console.log('✅ Found private image, serving:', objectPath);
+        objectStorageService.downloadObject(objectFile, res);
+        return;
+      }
+    } catch (error) {
+      console.log('⚠️ Private image not found, trying public:', error.message);
+    }
+    
+    // Fallback to public files
+    try {
+      const file = await objectStorageService.searchPublicObject(req.params.objectPath);
       if (!file) {
         return res.status(404).json({ error: "File not found" });
       }
