@@ -19,6 +19,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all reviews
   app.get("/api/reviews", async (req, res) => {
     try {
+      // Prevent aggressive caching
+      res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.set('Pragma', 'no-cache');
+      res.set('Expires', '0');
+      
       const reviews = await storage.getReviews();
       res.json(reviews);
     } catch (error) {
@@ -96,6 +101,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all products
   app.get("/api/products", async (req, res) => {
     try {
+      // Prevent aggressive caching
+      res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.set('Pragma', 'no-cache');
+      res.set('Expires', '0');
+      
       const products = await storage.getProducts();
       res.json(products);
     } catch (error) {
