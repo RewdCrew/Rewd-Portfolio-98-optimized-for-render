@@ -343,7 +343,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get all videos
+  // ORIGINAL videos endpoint (kept for compatibility)
   app.get("/api/videos", async (req, res) => {
     try {
       // Force no caching with aggressive headers
@@ -360,6 +360,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error fetching videos:', error);
       res.status(500).json({ message: "Failed to fetch videos" });
+    }
+  });
+
+  // NUCLEAR CACHE BUSTING - Completely different endpoint
+  app.get("/api/fresh-videos", async (req, res) => {
+    try {
+      // Extreme anti-cache headers
+      res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0');
+      res.set('Pragma', 'no-cache');
+      res.set('Expires', 'Thu, 01 Jan 1970 00:00:00 GMT');
+      res.set('Surrogate-Control', 'no-store');
+      res.set('X-Cache-Control', 'no-cache');
+      res.set('ETag', Math.random().toString());
+      res.set('Last-Modified', new Date().toUTCString());
+      
+      console.log('🚀 FRESH VIDEOS API called - storage type:', storage.constructor.name);
+      const videos = await storage.getVideos();
+      console.log('🚀 FRESH VIDEOS - fetched', videos.length, 'videos');
+      console.log('🚀 FRESH VIDEOS - first video YouTube ID:', videos[0]?.youtubeId);
+      console.log('🚀 FRESH VIDEOS - returning:', videos.map(v => ({id: v.id, title: v.title, youtubeId: v.youtubeId})));
+      res.json(videos);
+    } catch (error) {
+      console.error('Error fetching fresh videos:', error);
+      res.status(500).json({ message: "Failed to fetch fresh videos" });
     }
   });
 

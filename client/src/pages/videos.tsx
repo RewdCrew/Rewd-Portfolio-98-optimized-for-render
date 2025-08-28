@@ -28,8 +28,8 @@ export default function VideosPage() {
       // NUCLEAR CACHE BUSTING - Use a completely different URL + random params
       const timestamp = Date.now();
       const randomId = Math.random().toString(36).substring(7);
-      console.log('🚨 MAKING DIRECT FETCH REQUEST TO:', `/api/videos?bust=${timestamp}&rand=${randomId}&nocache=true`);
-      const response = await fetch(`/api/videos?bust=${timestamp}&rand=${randomId}&nocache=true`, {
+      console.log('🚨 NUCLEAR OPTION - USING FRESH ENDPOINT:', `/api/fresh-videos?bust=${timestamp}&rand=${randomId}&nocache=true`);
+      const response = await fetch(`/api/fresh-videos?bust=${timestamp}&rand=${randomId}&nocache=true`, {
         method: 'GET',
         cache: 'no-store',
         credentials: 'omit',

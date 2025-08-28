@@ -435,38 +435,33 @@ import { DbStorage } from './db-storage';
 // Initialize storage - will be set by useDbStorage() or fallback to MemStorage
 export let storage: IStorage;
 
-// Try to initialize with database storage first, fallback to memory storage
+// FORCE database storage only - no memory fallback
 export function initializeStorage() {
-  if (process.env.DATABASE_URL) {
-    try {
-      storage = new DbStorage();
-      console.log('✅ Initialized with database storage');
-      return true;
-    } catch (error) {
-      console.log('❌ Failed to initialize database storage, using memory storage');
-      storage = new MemStorage();
-      return false;
-    }
-  } else {
-    storage = new MemStorage();
-    console.log('📦 Initialized with memory storage - no DATABASE_URL provided');
-    return false;
+  if (!process.env.DATABASE_URL) {
+    throw new Error('DATABASE_URL is required - no fallback storage allowed');
   }
+  storage = new DbStorage();
+  console.log('✅ FORCED database storage initialization');
+  return true;
 }
 
 // Function to switch to database storage when connection is successful
 export function useDbStorage() {
-  try {
-    console.log('🔄 Attempting to switch to database storage...');
-    storage = new DbStorage();
-    console.log('✅ Switched to database storage');
-    console.log('🔍 Storage type check:', storage.constructor.name);
-    return true;
-  } catch (error) {
-    console.log('❌ Failed to switch to database storage, keeping current storage');
-    console.log('❌ Error details:', error);
-    return false;
-  }
+  console.log('🔄 FORCING database storage switch...');
+  storage = new DbStorage();
+  console.log('✅ FORCED database storage switch');
+  console.log('🔍 Storage type check:', storage.constructor.name);
+  console.log('🔍 Testing storage with getVideos...');
+  
+  // Test the storage immediately
+  storage.getVideos().then(videos => {
+    console.log('🔍 IMMEDIATE STORAGE TEST - video count:', videos.length);
+    console.log('🔍 IMMEDIATE STORAGE TEST - first video ID:', videos[0]?.youtubeId);
+  }).catch(err => {
+    console.log('🔍 IMMEDIATE STORAGE TEST FAILED:', err);
+  });
+  
+  return true;
 }
 
 // Initialize storage immediately
