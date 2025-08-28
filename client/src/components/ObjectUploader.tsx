@@ -69,18 +69,36 @@ export function ObjectUploader({
     })
       .use(AwsS3, {
         shouldUseMultipart: false,
-        getUploadParameters: onGetUploadParameters,
+        getUploadParameters: () => {
+          console.log("🚀 Getting upload parameters...");
+          return onGetUploadParameters().then(result => {
+            console.log("✅ Upload parameters received:", result);
+            return result;
+          }).catch(error => {
+            console.error("❌ Failed to get upload parameters:", error);
+            throw error;
+          });
+        },
+      })
+      .on("file-added", (file) => {
+        console.log("📁 File added:", file.name, file.size);
+      })
+      .on("upload", () => {
+        console.log("⬆️ Upload started");
       })
       .on("complete", (result) => {
-        console.log("Upload complete:", result);
+        console.log("✅ Upload complete:", result);
         onComplete?.(result);
         setShowModal(false);
       })
       .on("error", (error) => {
-        console.error("Upload error:", error);
+        console.error("❌ Upload error:", error);
       })
       .on("upload-error", (file, error) => {
-        console.error("Upload error for file:", file, error);
+        console.error("❌ Upload error for file:", file, error);
+      })
+      .on("upload-success", (file, response) => {
+        console.log("🎉 Upload success for file:", file.name, response);
       })
   );
 
