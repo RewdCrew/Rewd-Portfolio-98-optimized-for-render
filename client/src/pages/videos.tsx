@@ -20,7 +20,10 @@ export default function VideosPage() {
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
 
   const { data: videos = [], isLoading } = useQuery<Video[]>({
-    queryKey: ['/api/videos'],
+    queryKey: ['/api/videos', Date.now()], // Force fresh data with timestamp
+    staleTime: 0, // Never use cached data
+    refetchOnMount: true,
+    refetchOnWindowFocus: true,
   });
 
   const categories = [
