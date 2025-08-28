@@ -803,11 +803,15 @@ function ProductModal({ onSubmit }: { onSubmit: (productData: InsertProduct) => 
   const { toast } = useToast();
 
   const form = useForm<InsertProduct>({
-    resolver: zodResolver(insertProductSchema),
+    resolver: zodResolver(insertProductSchema.extend({
+      price: insertProductSchema.shape.price.refine(val => val !== "", {
+        message: "Price is required"
+      })
+    })),
     defaultValues: {
       name: "",
       description: "",
-      price: "",
+      price: "99",
       currency: "SEK",
       imageUrl: "",
       available: true,
@@ -948,15 +952,20 @@ function ProductModal({ onSubmit }: { onSubmit: (productData: InsertProduct) => 
                 <FormItem>
                   <FormLabel>Product Image</FormLabel>
                   <FormControl>
-                    <div className="space-y-2">
-                      <ObjectUploader
-                        onGetUploadParameters={handleImageUpload}
-                        onComplete={handleUploadComplete}
-                        buttonClassName="w-full"
-                      >
-                        <Package className="w-4 h-4 mr-2" />
-                        Upload Product Image
-                      </ObjectUploader>
+                    <div className="space-y-2" data-testid="product-image-upload-section">
+                      <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
+                        <ObjectUploader
+                          onGetUploadParameters={handleImageUpload}
+                          onComplete={handleUploadComplete}
+                          buttonClassName="w-full bg-red-600 hover:bg-red-700 text-white"
+                        >
+                          <Package className="w-4 h-4 mr-2" />
+                          Upload Product Image
+                        </ObjectUploader>
+                        <p className="text-sm text-gray-500 mt-2">
+                          Click to upload product image (max 10MB)
+                        </p>
+                      </div>
                       {uploadedImageUrl && (
                         <div className="mt-4">
                           <img 
