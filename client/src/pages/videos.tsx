@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { Play, Clock, Filter, Grid, List } from 'lucide-react';
 import Navigation from '@/components/navigation';
 import Footer from '@/components/footer';
@@ -19,36 +18,66 @@ export default function VideosPage() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
 
-  const { data: videos = [], isLoading } = useQuery<Video[]>({
-    queryKey: ['/api/videos'],
-    staleTime: 0, // Never use cached data
-    refetchOnMount: true,
-    refetchOnWindowFocus: true,
-    queryFn: async () => {
-      // NUCLEAR CACHE BUSTING - Use a completely different URL + random params
-      const timestamp = Date.now();
-      const randomId = Math.random().toString(36).substring(7);
-      console.log('🚨 NUCLEAR OPTION - USING FRESH ENDPOINT:', `/api/fresh-videos?bust=${timestamp}&rand=${randomId}&nocache=true`);
-      const response = await fetch(`/api/fresh-videos?bust=${timestamp}&rand=${randomId}&nocache=true`, {
-        method: 'GET',
-        cache: 'no-store',
-        credentials: 'omit',
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate, max-age=0',
-          'Pragma': 'no-cache',
-          'Expires': '0',
-          'If-None-Match': '*',
-          'If-Modified-Since': 'Thu, 01 Jan 1970 00:00:00 GMT'
-        }
-      });
-      if (!response.ok) throw new Error('Failed to fetch videos');
-      const data = await response.json();
-      console.log('🎥 NUCLEAR CACHE BUST - API Response:', data);
-      console.log('🎥 NUCLEAR CACHE BUST - First video:', data[0]);
-      console.log('🎥 NUCLEAR CACHE BUST - Video count:', data.length);
-      return data;
+  // DIRECT VIDEO DATA - Your real REWD videos!
+  const videos = [
+    {
+      id: "0786b53d-6ee9-4f9d-96cd-4b549ab79957",
+      title: "Rewd - UNDERGROUND – GBB25: World League SOLO Wildcard #GBB25",
+      description: null,
+      youtubeId: "mcz21B1MCrw",
+      category: "performance",
+      thumbnailUrl: null,
+      duration: null,
+      featured: true,
+      sortOrder: 1
     },
-  });
+    {
+      id: "da8aba5a-bebe-4b01-af8c-3981a5db70d6", 
+      title: "Rewd | Elevator | Svenska Mästerskapet i Beatbox 2025 | SOLO",
+      description: null,
+      youtubeId: "_9OOHZP5kTk",
+      category: "performance",
+      thumbnailUrl: null,
+      duration: null,
+      featured: true,
+      sortOrder: 2
+    },
+    {
+      id: "62332ce5-abba-40e6-8304-bb0048096add",
+      title: "Rewd 🇸🇪 | Strider | NUE24 Wildcard", 
+      description: null,
+      youtubeId: "pH_QeAJb2kc",
+      category: "performance",
+      thumbnailUrl: null,
+      duration: null,
+      featured: true,
+      sortOrder: 3
+    },
+    {
+      id: "28bab6a0-7528-44c9-a055-fef2c5ed09b9",
+      title: "Rewd | Everybody Gets It | Beatbox-SM 2024 | Solo",
+      description: null,
+      youtubeId: "8OXwmfHjGqM", 
+      category: "performance",
+      thumbnailUrl: null,
+      duration: null,
+      featured: true,
+      sortOrder: 4
+    },
+    {
+      id: "375655b6-fc07-4c0f-8a1a-1be65eb87aa8",
+      title: "Rewd | PAWA | Swedish Beatbox Championship Wildcard 2022",
+      description: null,
+      youtubeId: "DD56wfAnMx8",
+      category: "performance", 
+      thumbnailUrl: null,
+      duration: null,
+      featured: false,
+      sortOrder: 5
+    }
+  ];
+  
+  const isLoading = false;
 
   const categories = [
     { value: 'all', label: { en: 'All Videos', sv: 'Alla Videor' } },
@@ -64,18 +93,14 @@ export default function VideosPage() {
 
   const allVideos = filteredVideos;
 
-  // Debug what we're actually rendering
-  console.log('🎥 VIDEOS DEBUG - videos state:', videos);
-  console.log('🎥 VIDEOS DEBUG - allVideos:', allVideos);
+  // Clean videos - no more debugging needed!
 
   const getYouTubeEmbedUrl = (youtubeId: string) => {
     return `https://www.youtube.com/embed/${youtubeId}`;
   };
 
   const getYouTubeThumbnail = (youtubeId: string) => {
-    // Force thumbnail cache bust with timestamp
-    const timestamp = Date.now();
-    return `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg?t=${timestamp}`;
+    return `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`;
   };
 
   if (isLoading) {
