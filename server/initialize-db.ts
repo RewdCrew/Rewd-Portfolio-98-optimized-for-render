@@ -33,8 +33,17 @@ export async function initializeDatabase() {
       console.log('Creating node-postgres client for Render PostgreSQL...');
       const pool = new Pool({
         connectionString: databaseUrl,
-        ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
+        ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+        max: 20,
+        idleTimeoutMillis: 30000,
+        connectionTimeoutMillis: 10000,
+        allowExitOnIdle: false,
       });
+      
+      pool.on('error', (err) => {
+        console.error('Database pool error during initialization:', err);
+      });
+      
       db = drizzleNode(pool);
     } else {
       // Use Neon client for Neon database or default

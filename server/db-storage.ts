@@ -34,8 +34,18 @@ export class DbStorage implements IStorage {
       console.log('🔗 Using node-postgres client for Render PostgreSQL');
       const pool = new Pool({
         connectionString: databaseUrl,
-        ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
+        ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+        max: 20, // Maximum number of clients in the pool
+        idleTimeoutMillis: 30000, // Close idle clients after 30 seconds
+        connectionTimeoutMillis: 10000, // Return an error after 10 seconds if connection could not be established
+        allowExitOnIdle: false, // Keep pool alive
       });
+      
+      // Handle pool errors
+      pool.on('error', (err) => {
+        console.error('Unexpected database pool error:', err);
+      });
+      
       this.db = drizzleNode(pool);
     } else if (isNeonPostgres) {
       // Use Neon client for Neon database
