@@ -59,6 +59,9 @@ export default function AdminPage() {
     enabled: isAuthenticated,
   });
 
+  // Calculate unread bookings count
+  const unreadBookingsCount = bookings.filter(booking => !booking.isRead).length;
+
   // Handle query errors
   useEffect(() => {
     if (error && isAuthenticated) {
@@ -234,6 +237,26 @@ export default function AdminPage() {
       });
     },
   });
+
+  // Auto-mark bookings as read when viewed
+  useEffect(() => {
+    if (isAuthenticated && bookings.length > 0) {
+      const unreadIds = bookings.filter(b => !b.isRead).map(b => b.id);
+      if (unreadIds.length > 0) {
+        // Mark as read after a short delay (so user sees the notification first)
+        const timer = setTimeout(async () => {
+          try {
+            await apiRequest("POST", "/api/bookings/mark-read", { ids: unreadIds });
+            queryClient.invalidateQueries({ queryKey: ["/api/bookings"] });
+          } catch (error) {
+            console.error('Error marking bookings as read:', error);
+          }
+        }, 2000); // 2 second delay to let user see the badge
+        
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [isAuthenticated, bookings, queryClient]);
 
   const handleLogin = () => {
     setIsAuthenticated(true);
@@ -629,9 +652,16 @@ export default function AdminPage() {
 
         {/* Bookings Section */}
         <div className="mt-16">
-          <h2 className="text-3xl font-bold mb-8 text-center" data-testid="bookings-title">
-            📅 Booking Requests
-          </h2>
+          <div className="flex justify-center items-center gap-4 mb-8">
+            <h2 className="text-3xl font-bold text-center" data-testid="bookings-title">
+              📅 Booking Requests
+            </h2>
+            {unreadBookingsCount > 0 && (
+              <span className="bg-rewd-red text-white px-3 py-1 rounded-full text-sm font-bold animate-pulse" data-testid="unread-bookings-badge">
+                {unreadBookingsCount} New
+              </span>
+            )}
+          </div>
           
           {bookingsLoading ? (
             <Card data-testid="bookings-loading">
@@ -655,12 +685,23 @@ export default function AdminPage() {
               
               <div className="space-y-6">
                 {bookings.map((booking: Booking) => (
-                  <Card key={booking.id} className="shadow-lg" data-testid={`booking-${booking.id}`}>
+                  <Card 
+                    key={booking.id} 
+                    className={`shadow-lg ${!booking.isRead ? 'border-2 border-rewd-red bg-red-50/30' : ''}`}
+                    data-testid={`booking-${booking.id}`}
+                  >
                     <CardHeader className="pb-4">
                       <div className="flex justify-between items-center">
-                        <h3 className="font-bold text-lg" data-testid={`booking-name-${booking.id}`}>
-                          {booking.name}
-                        </h3>
+                        <div className="flex items-center gap-2">
+                          <h3 className="font-bold text-lg" data-testid={`booking-name-${booking.id}`}>
+                            {booking.name}
+                          </h3>
+                          {!booking.isRead && (
+                            <span className="bg-rewd-red text-white text-xs px-2 py-1 rounded-full font-bold" data-testid={`new-badge-${booking.id}`}>
+                              NEW
+                            </span>
+                          )}
+                        </div>
                         <div className="flex items-center space-x-2">
                           <span 
                             className={`px-3 py-1 rounded-full text-sm font-medium ${
