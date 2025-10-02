@@ -36,6 +36,7 @@ export interface IStorage {
   getBookings(): Promise<Booking[]>;
   createBooking(booking: InsertBooking): Promise<Booking>;
   updateBookingStatus(id: string, status: string): Promise<Booking | undefined>;
+  markBookingsAsRead(ids: string[]): Promise<boolean>;
 
   // Competition methods
   getCompetitions(): Promise<Competition[]>;
@@ -338,6 +339,7 @@ export class MemStorage implements IStorage {
       ...insertBooking,
       id,
       status: 'pending',
+      isRead: false,
       createdAt: new Date(),
     };
     this.bookings.set(id, booking);
@@ -356,6 +358,20 @@ export class MemStorage implements IStorage {
     };
     this.bookings.set(id, updated);
     return updated;
+  }
+
+  async markBookingsAsRead(ids: string[]): Promise<boolean> {
+    ids.forEach(id => {
+      const existing = this.bookings.get(id);
+      if (existing) {
+        const updated: Booking = {
+          ...existing,
+          isRead: true,
+        };
+        this.bookings.set(id, updated);
+      }
+    });
+    return true;
   }
 
   // Competition methods

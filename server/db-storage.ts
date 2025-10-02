@@ -1,7 +1,7 @@
 import { drizzle } from 'drizzle-orm/neon-http';
 import { drizzle as drizzleNode } from 'drizzle-orm/node-postgres';
 import { neon } from '@neondatabase/serverless';
-import { eq, asc } from 'drizzle-orm';
+import { eq, asc, inArray } from 'drizzle-orm';
 import { randomUUID } from 'crypto';
 import { Pool } from 'pg';
 import { 
@@ -211,6 +211,14 @@ export class DbStorage implements IStorage {
       .where(eq(bookings.id, id))
       .returning();
     return result[0];
+  }
+
+  async markBookingsAsRead(ids: string[]): Promise<boolean> {
+    if (ids.length === 0) return true;
+    await this.db.update(bookings)
+      .set({ isRead: true })
+      .where(inArray(bookings.id, ids));
+    return true;
   }
 
   // Competition methods

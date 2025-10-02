@@ -322,6 +322,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Mark bookings as read
+  app.post("/api/bookings/mark-read", async (req, res) => {
+    try {
+      const { ids } = req.body;
+      if (!Array.isArray(ids)) {
+        return res.status(400).json({ message: "ids must be an array" });
+      }
+      const success = await storage.markBookingsAsRead(ids);
+      res.json({ success });
+    } catch (error) {
+      console.error('Error marking bookings as read:', error);
+      res.status(500).json({ message: "Failed to mark bookings as read" });
+    }
+  });
+
   // Get all competitions
   app.get("/api/competitions", async (req, res) => {
     try {
