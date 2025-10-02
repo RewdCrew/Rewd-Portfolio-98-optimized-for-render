@@ -118,10 +118,25 @@ export async function initializeDatabase() {
         description text,
         budget decimal(10,2),
         status text NOT NULL DEFAULT 'pending',
+        is_read boolean DEFAULT false NOT NULL,
         created_at timestamp DEFAULT now() NOT NULL
       )
     `);
     console.log('Bookings table created/verified');
+    
+    // Add is_read column if it doesn't exist (for existing databases)
+    await db.execute(sql`
+      DO $$ 
+      BEGIN
+        IF NOT EXISTS (
+          SELECT 1 FROM information_schema.columns 
+          WHERE table_name='bookings' AND column_name='is_read'
+        ) THEN
+          ALTER TABLE bookings ADD COLUMN is_read boolean DEFAULT false NOT NULL;
+        END IF;
+      END $$;
+    `);
+    console.log('Bookings is_read column verified');
 
     // Create videos table
     await db.execute(sql`

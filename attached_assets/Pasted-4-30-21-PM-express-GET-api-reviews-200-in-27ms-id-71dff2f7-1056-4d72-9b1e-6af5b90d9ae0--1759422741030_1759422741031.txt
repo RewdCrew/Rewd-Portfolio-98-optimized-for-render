@@ -1,0 +1,58 @@
+4:30:21 PM [express] GET /api/reviews 200 in 27ms :: [{"id":"71dff2f7-1056-4d72-9b1e-6af5b90d9ae0","…
+4:30:21 PM [express] GET /api/products 200 in 6ms :: []
+4:30:23 PM [express] GET /api/products 200 in 6ms :: []
+4:30:23 PM [express] GET /api/reviews 200 in 28ms :: [{"id":"71dff2f7-1056-4d72-9b1e-6af5b90d9ae0","…
+Error fetching bookings: NeonDbError: column "is_read" does not exist
+    at execute (file:///opt/render/project/src/node_modules/@neondatabase/serverless/index.mjs:1556:55)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async NeonHttpPreparedQuery.execute (file:///opt/render/project/src/node_modules/drizzle-orm/neon-http/session.js:40:20)
+    at async DbStorage.getBookings (file:///opt/render/project/src/dist/index.js:462:12)
+    at async file:///opt/render/project/src/dist/index.js:914:25 {
+  severity: 'ERROR',
+  code: '42703',
+  detail: undefined,
+  hint: undefined,
+  position: '127',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '3716',
+  routine: 'errorMissingColumn',
+  sourceError: undefined
+}
+4:30:38 PM [express] GET /api/bookings 500 in 76ms :: {"message":"Failed to fetch bookings"}
+4:30:38 PM [express] GET /api/reviews 200 in 165ms :: [{"id":"71dff2f7-1056-4d72-9b1e-6af5b90d9ae0",…
+4:30:38 PM [express] GET /api/admin/reviews/pending 200 in 164ms :: []
+4:30:38 PM [express] GET /api/admin/merch-signups 200 in 163ms :: []
+4:30:38 PM [express] GET /api/products 200 in 114ms :: []
+Error fetching bookings: NeonDbError: column "is_read" does not exist
+    at execute (file:///opt/render/project/src/node_modules/@neondatabase/serverless/index.mjs:1556:55)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async NeonHttpPreparedQuery.execute (file:///opt/render/project/src/node_modules/drizzle-orm/neon-http/session.js:40:20)
+    at async DbStorage.getBookings (file:///opt/render/project/src/dist/index.js:462:12)
+    at async file:///opt/render/project/src/dist/index.js:914:25 {
+  severity: 'ERROR',
+  code: '42703',
+  detail: undefined,
+  hint: undefined,
+  position: '127',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '3716',
+  routine: 'errorMissingColumn',
+  sourceError: undefined
+}
+4:30:39 PM [express] GET /api/bookings 500 in 5ms :: {"message":"Failed to fetch bookings"}

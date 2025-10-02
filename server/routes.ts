@@ -498,17 +498,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Download project archive
-  app.get("/download-project", (req, res) => {
-    const filePath = "/home/runner/workspace/rewd-portfolio.tar.gz";
-    res.download(filePath, "rewd-portfolio.tar.gz", (err) => {
-      if (err) {
-        console.error('Error downloading file:', err);
-        res.status(500).send('Error downloading file');
-      }
-    });
-  });
-
   const httpServer = createServer(app);
   return httpServer;
 }
