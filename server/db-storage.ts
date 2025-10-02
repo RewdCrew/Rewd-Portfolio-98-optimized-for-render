@@ -60,7 +60,7 @@ export class DbStorage implements IStorage {
       
       // Only add sample data if database is empty
       if (existingReviews.length === 0) {
-        await this.db.insert(reviews).values([
+        const sampleReviews = [
           {
             id: randomUUID(),
             name: "Marcus Andersson",
@@ -88,7 +88,9 @@ export class DbStorage implements IStorage {
             createdAt: new Date('2023-11-25'),
             updatedAt: new Date('2023-11-25')
           }
-        ]);
+        ];
+        
+        await this.db.insert(reviews).values(sampleReviews);
       }
 
       // Product seeding removed - admin can add products manually via admin panel
