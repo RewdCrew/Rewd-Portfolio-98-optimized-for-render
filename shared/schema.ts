@@ -83,6 +83,7 @@ export const bookings = pgTable("bookings", {
   description: text("description"),
   budget: decimal("budget", { precision: 10, scale: 2 }),
   status: text("status").notNull().default("pending"), // pending, confirmed, cancelled
+  isRead: boolean("is_read").default(false).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
