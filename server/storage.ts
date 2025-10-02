@@ -340,6 +340,9 @@ export class MemStorage implements IStorage {
       id,
       status: 'pending',
       isRead: false,
+      phone: insertBooking.phone ?? null,
+      description: insertBooking.description ?? null,
+      budget: insertBooking.budget ?? null,
       createdAt: new Date(),
     };
     this.bookings.set(id, booking);
@@ -385,6 +388,11 @@ export class MemStorage implements IStorage {
     const competition: Competition = {
       ...insertCompetition,
       id,
+      description: insertCompetition.description ?? null,
+      videoUrl: insertCompetition.videoUrl ?? null,
+      imageUrl: insertCompetition.imageUrl ?? null,
+      sortOrder: insertCompetition.sortOrder ?? 0,
+      featured: insertCompetition.featured ?? false,
     };
     this.competitions.set(id, competition);
     return competition;
@@ -420,6 +428,11 @@ export class MemStorage implements IStorage {
     const video: Video = {
       ...insertVideo,
       id,
+      description: insertVideo.description ?? null,
+      thumbnailUrl: insertVideo.thumbnailUrl ?? null,
+      duration: insertVideo.duration ?? null,
+      sortOrder: insertVideo.sortOrder ?? 0,
+      featured: insertVideo.featured ?? false,
       createdAt: now,
     };
     this.videos.set(id, video);

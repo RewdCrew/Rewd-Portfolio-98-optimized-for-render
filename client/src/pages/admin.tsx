@@ -250,13 +250,18 @@ export default function AdminPage() {
             queryClient.invalidateQueries({ queryKey: ["/api/bookings"] });
           } catch (error) {
             console.error('Error marking bookings as read:', error);
+            toast({
+              title: "Warning",
+              description: "Failed to mark bookings as read. Please refresh the page.",
+              variant: "destructive",
+            });
           }
         }, 2000); // 2 second delay to let user see the badge
         
         return () => clearTimeout(timer);
       }
     }
-  }, [isAuthenticated, bookings, queryClient]);
+  }, [isAuthenticated, bookings, queryClient, toast]);
 
   const handleLogin = () => {
     setIsAuthenticated(true);
