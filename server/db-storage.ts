@@ -57,7 +57,6 @@ export class DbStorage implements IStorage {
     try {
       // Check if we already have data
       const existingReviews = await this.db.select().from(reviews).limit(1);
-      const existingProducts = await this.db.select().from(products).limit(1);
       
       // Only add sample data if database is empty
       if (existingReviews.length === 0) {
@@ -92,49 +91,7 @@ export class DbStorage implements IStorage {
         ]);
       }
 
-      if (existingProducts.length === 0) {
-        await this.db.insert(products).values([
-          {
-            id: randomUUID(),
-            name: "REWD Signature Hoodie",
-            description: "Premium quality hoodie featuring REWD's iconic logo. Perfect for beatbox enthusiasts and fans.",
-            price: "599.00",
-            currency: "SEK",
-            category: "clothing",
-            imageUrl: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&h=800&fit=crop",
-            available: true,
-            sortOrder: 1,
-            createdAt: new Date(),
-            updatedAt: new Date()
-          },
-          {
-            id: randomUUID(),
-            name: "REWD Limited Edition T-Shirt",
-            description: "Exclusive t-shirt from REWD's championship collection. Comfortable fit with premium graphics.",
-            price: "349.00",
-            currency: "SEK", 
-            category: "clothing",
-            imageUrl: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&h=800&fit=crop",
-            available: true,
-            sortOrder: 2,
-            createdAt: new Date(),
-            updatedAt: new Date()
-          },
-          {
-            id: randomUUID(),
-            name: "REWD Beatbox Cap",
-            description: "Stylish cap perfect for beatbox sessions and everyday wear. Adjustable fit with embroidered logo.",
-            price: "249.00",
-            currency: "SEK",
-            category: "accessories",
-            imageUrl: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&h=800&fit=crop",
-            available: true,
-            sortOrder: 3,
-            createdAt: new Date(),
-            updatedAt: new Date()
-          }
-        ]);
-      }
+      // Product seeding removed - admin can add products manually via admin panel
     } catch (error) {
       console.log('Note: Could not initialize sample data (this is normal if data already exists)');
     }
