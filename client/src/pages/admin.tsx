@@ -14,7 +14,6 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package } from "lucide-react";
 import type { Review, MerchSignup, Product, InsertProduct, Booking } from "@shared/schema";
-import { ObjectUploader } from "@/components/ObjectUploader";
 import AdminLogin from "@/components/admin-login";
 
 export default function AdminPage() {
@@ -865,66 +864,6 @@ function ProductModal({ onSubmit }: { onSubmit: (productData: InsertProduct) => 
     },
   });
 
-  const handleImageUpload = async () => {
-    try {
-      console.log('🚀 Requesting upload URL...');
-      const response = await fetch('/api/admin/upload-url', { 
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-      
-      console.log('📡 Response status:', response.status);
-      
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error('❌ Upload URL request failed:', response.status, errorText);
-        throw new Error(`Failed to get upload URL: ${response.status} ${errorText}`);
-      }
-      
-      const data = await response.json();
-      console.log('✅ Upload URL received:', data.uploadURL);
-      
-      return {
-        method: "PUT" as const,
-        url: data.uploadURL,
-      };
-    } catch (error) {
-      console.error('❌ Error getting upload URL:', error);
-      throw error;
-    }
-  };
-
-  const handleUploadComplete = (result: any) => {
-    if (result.successful && result.successful.length > 0) {
-      const uploadedFile = result.successful[0];
-      const gcsUrl = uploadedFile.uploadURL;
-      
-      // Convert GCS URL to local serving URL
-      // From: https://storage.googleapis.com/replit-objstore-abc/.private/products/xyz123
-      // To: /objects/products/xyz123
-      let localImageUrl = gcsUrl;
-      if (gcsUrl.includes('storage.googleapis.com') && gcsUrl.includes('.private/products/')) {
-        // Extract just the file ID from the end of the URL
-        const urlParts = gcsUrl.split('/.private/products/');
-        if (urlParts.length > 1) {
-          const fileId = urlParts[1].split('?')[0]; // Remove query params
-          localImageUrl = `/objects/products/${fileId}`;
-        }
-      }
-      
-      console.log('🔄 Converting image URL:', gcsUrl, '→', localImageUrl);
-      
-      setUploadedImageUrl(localImageUrl);
-      form.setValue("imageUrl", localImageUrl);
-      toast({
-        title: "Success",
-        description: "Image uploaded successfully",
-      });
-    }
-  };
-
   const onFormSubmit = (data: InsertProduct) => {
     onSubmit(data);
     form.reset();
@@ -1028,29 +967,32 @@ function ProductModal({ onSubmit }: { onSubmit: (productData: InsertProduct) => 
               name="imageUrl"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Product Image</FormLabel>
+                  <FormLabel>Product Image URL</FormLabel>
                   <FormControl>
                     <div className="space-y-2" data-testid="product-image-upload-section">
-                      <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
-                        <ObjectUploader
-                          onGetUploadParameters={handleImageUpload}
-                          onComplete={handleUploadComplete}
-                          buttonClassName="w-full bg-red-600 hover:bg-red-700 text-white"
-                        >
-                          <Package className="w-4 h-4 mr-2" />
-                          Upload Product Image
-                        </ObjectUploader>
-                        <p className="text-sm text-gray-500 mt-2">
-                          Click to upload product image (max 10MB)
-                        </p>
-                      </div>
+                      <Input 
+                        {...field}
+                        value={field.value || ""}
+                        placeholder="https://example.com/image.jpg" 
+                        data-testid="product-image-url-input"
+                        onChange={(e) => {
+                          field.onChange(e);
+                          setUploadedImageUrl(e.target.value);
+                        }}
+                      />
+                      <p className="text-sm text-gray-500">
+                        Enter the URL of your product image (upload to Imgur, Cloudinary, or any image host)
+                      </p>
                       {uploadedImageUrl && (
                         <div className="mt-4">
                           <img 
                             src={uploadedImageUrl} 
-                            alt="Uploaded product" 
+                            alt="Product preview" 
                             className="w-32 h-32 object-cover rounded-lg border"
                             data-testid="uploaded-product-image"
+                            onError={(e) => {
+                              e.currentTarget.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100"%3E%3Crect fill="%23ddd" width="100" height="100"/%3E%3Ctext x="50%25" y="50%25" fill="%23999" text-anchor="middle" dy=".3em"%3EInvalid URL%3C/text%3E%3C/svg%3E';
+                            }}
                           />
                         </div>
                       )}
@@ -1093,66 +1035,6 @@ function EditProductModal({ product, onSubmit }: { product: Product; onSubmit: (
       sortOrder: product.sortOrder,
     },
   });
-
-  const handleImageUpload = async () => {
-    try {
-      console.log('🚀 Requesting upload URL...');
-      const response = await fetch('/api/admin/upload-url', { 
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-      
-      console.log('📡 Response status:', response.status);
-      
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error('❌ Upload URL request failed:', response.status, errorText);
-        throw new Error(`Failed to get upload URL: ${response.status} ${errorText}`);
-      }
-      
-      const data = await response.json();
-      console.log('✅ Upload URL received:', data.uploadURL);
-      
-      return {
-        method: "PUT" as const,
-        url: data.uploadURL,
-      };
-    } catch (error) {
-      console.error('❌ Error getting upload URL:', error);
-      throw error;
-    }
-  };
-
-  const handleUploadComplete = (result: any) => {
-    if (result.successful && result.successful.length > 0) {
-      const uploadedFile = result.successful[0];
-      const gcsUrl = uploadedFile.uploadURL;
-      
-      // Convert GCS URL to local serving URL
-      // From: https://storage.googleapis.com/replit-objstore-abc/.private/products/xyz123
-      // To: /objects/products/xyz123
-      let localImageUrl = gcsUrl;
-      if (gcsUrl.includes('storage.googleapis.com') && gcsUrl.includes('.private/products/')) {
-        // Extract just the file ID from the end of the URL
-        const urlParts = gcsUrl.split('/.private/products/');
-        if (urlParts.length > 1) {
-          const fileId = urlParts[1].split('?')[0]; // Remove query params
-          localImageUrl = `/objects/products/${fileId}`;
-        }
-      }
-      
-      console.log('🔄 Converting image URL:', gcsUrl, '→', localImageUrl);
-      
-      setUploadedImageUrl(localImageUrl);
-      form.setValue("imageUrl", localImageUrl);
-      toast({
-        title: "Success",
-        description: "Image uploaded successfully",
-      });
-    }
-  };
 
   const onFormSubmit = (data: InsertProduct) => {
     onSubmit(data);
@@ -1255,24 +1137,32 @@ function EditProductModal({ product, onSubmit }: { product: Product; onSubmit: (
               name="imageUrl"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Product Image</FormLabel>
+                  <FormLabel>Product Image URL</FormLabel>
                   <FormControl>
                     <div className="space-y-2">
-                      <ObjectUploader
-                        onGetUploadParameters={handleImageUpload}
-                        onComplete={handleUploadComplete}
-                        buttonClassName="w-full"
-                      >
-                        <Package className="w-4 h-4 mr-2" />
-                        {uploadedImageUrl ? 'Replace Image' : 'Upload Product Image'}
-                      </ObjectUploader>
+                      <Input 
+                        {...field}
+                        value={field.value || ""}
+                        placeholder="https://example.com/image.jpg" 
+                        data-testid="edit-product-image-url-input"
+                        onChange={(e) => {
+                          field.onChange(e);
+                          setUploadedImageUrl(e.target.value);
+                        }}
+                      />
+                      <p className="text-sm text-gray-500">
+                        Enter the URL of your product image (upload to Imgur, Cloudinary, or any image host)
+                      </p>
                       {uploadedImageUrl && (
                         <div className="mt-4">
                           <img 
                             src={uploadedImageUrl} 
-                            alt="Product" 
+                            alt="Product preview" 
                             className="w-32 h-32 object-cover rounded-lg border"
                             data-testid="edit-uploaded-product-image"
+                            onError={(e) => {
+                              e.currentTarget.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100"%3E%3Crect fill="%23ddd" width="100" height="100"/%3E%3Ctext x="50%25" y="50%25" fill="%23999" text-anchor="middle" dy=".3em"%3EInvalid URL%3C/text%3E%3C/svg%3E';
+                            }}
                           />
                         </div>
                       )}
