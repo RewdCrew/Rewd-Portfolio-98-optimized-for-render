@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 
 interface LoadingScreenProps {
   onLoadingComplete: () => void;
@@ -28,7 +27,7 @@ export default function LoadingScreen({ onLoadingComplete }: LoadingScreenProps)
         <div className="relative">
           <div className="rewd-loader">
             <img 
-              src={rewdLogo} 
+              src="/rewd-logo.png" 
               alt="Rewd Logo" 
               className="rewd-loader-logo object-contain"
             />

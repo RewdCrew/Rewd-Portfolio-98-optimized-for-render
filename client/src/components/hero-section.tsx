@@ -1,5 +1,4 @@
 import heroImage from "@assets/DSC_6557_WEBB_1756159207751.jpg";
-import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 import { useLanguage } from "@/contexts/language-context";
 
 export default function HeroSection() {
@@ -17,7 +16,7 @@ export default function HeroSection() {
       
       <div className="relative z-10 text-center text-rewd-white px-4">
         <div className="mb-6 flex justify-center" data-testid="hero-title">
-          <img src={rewdLogo} alt="REWD" className="h-24 md:h-32 w-auto filter drop-shadow-lg" />
+          <img src="/rewd-logo.png" alt="REWD" className="h-24 md:h-32 w-auto filter drop-shadow-lg" />
         </div>
         <h2 className="text-2xl md:text-4xl font-bold mb-4 text-shadow" data-testid="hero-subtitle">{t('hero.name')}</h2>
         <p className="text-xl md:text-2xl mb-8 text-shadow" data-testid="hero-description">{t('hero.title')}</p>

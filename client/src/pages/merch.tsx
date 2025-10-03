@@ -14,7 +14,6 @@ import { ProductSkeleton } from "@/components/product-skeleton";
 import { LazyImage } from "@/components/lazy-image";
 import { BackToTop } from "@/components/back-to-top";
 import { SEOHead } from "@/components/seo-head";
-import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 
 export default function MerchPage() {
   const [email, setEmail] = useState("");
@@ -83,7 +82,7 @@ export default function MerchPage() {
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-16">
             <div className="flex items-center justify-center gap-4 mb-6" data-testid="merch-page-title">
-              <img src={rewdLogo} alt="REWD Logo" className="h-16 w-auto" />
+              <img src="/rewd-logo.png" alt="REWD Logo" className="h-16 w-auto" />
               <h1 className="text-6xl font-black text-foreground">Store</h1>
             </div>
             <p className="text-2xl text-foreground/70 dark:text-foreground/80 mb-8" data-testid="merch-page-subtitle">

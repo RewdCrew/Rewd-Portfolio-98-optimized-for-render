@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link } from "wouter";
-import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 import LanguageSwitcher from "./language-switcher";
 import ThemeToggle from "./theme-toggle";
 import { useLanguage } from "@/contexts/language-context";
@@ -24,7 +23,7 @@ export default function Navigation() {
         <div className="flex justify-between items-center">
           <div className="flex items-center mr-8">
             <a href="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-              <img src={rewdLogo} alt="REWD Logo" className="h-8 w-auto cursor-pointer" data-testid="nav-logo" />
+              <img src="/rewd-logo.png" alt="REWD Logo" className="h-8 w-auto cursor-pointer" data-testid="nav-logo" />
             </a>
           </div>
           

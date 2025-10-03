@@ -1,5 +1,4 @@
 import aboutImage from "@assets/rewd-1_1755701488976.jpg";
-import rewdLogo from "@assets/Rewd logo_1755702000922.png";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import OptimizedImage from "./optimized-image";
 
