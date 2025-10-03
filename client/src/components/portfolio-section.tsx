@@ -13,10 +13,9 @@ export default function PortfolioSection() {
   const [selectedImage, setSelectedImage] = React.useState<number | null>(null);
   const [touchStart, setTouchStart] = React.useState<number | null>(null);
   const [touchEnd, setTouchEnd] = React.useState<number | null>(null);
-  const [direction, setDirection] = React.useState<number>(0);
   const [loadedImages, setLoadedImages] = React.useState<Set<number>>(new Set());
   const [isAnimating, setIsAnimating] = React.useState<boolean>(false);
-  const [offsetX, setOffsetX] = React.useState<number>(0);
+  const [slidePosition, setSlidePosition] = React.useState<number>(0);
 
   const portfolioImages = [
     {
@@ -73,29 +72,27 @@ export default function PortfolioSection() {
   };
 
   const goToPrevious = () => {
-    if (isAnimating) return;
+    if (isAnimating || selectedImage === null) return;
     setIsAnimating(true);
-    setDirection(-1);
-    setOffsetX(100);
+    setSlidePosition(1);
   };
 
   const goToNext = () => {
-    if (isAnimating) return;
+    if (isAnimating || selectedImage === null) return;
     setIsAnimating(true);
-    setDirection(1);
-    setOffsetX(-100);
+    setSlidePosition(-1);
   };
 
-  const handleAnimationComplete = () => {
-    setSelectedImage((prev) => {
-      if (prev === null) return null;
-      if (direction === 1) {
-        return (prev + 1) % portfolioImages.length;
-      } else {
-        return (prev - 1 + portfolioImages.length) % portfolioImages.length;
-      }
-    });
-    setOffsetX(0);
+  const handleSlideComplete = () => {
+    if (selectedImage === null) return;
+    
+    if (slidePosition === -1) {
+      setSelectedImage((selectedImage + 1) % portfolioImages.length);
+    } else if (slidePosition === 1) {
+      setSelectedImage((selectedImage - 1 + portfolioImages.length) % portfolioImages.length);
+    }
+    
+    setSlidePosition(0);
     setIsAnimating(false);
   };
 
@@ -259,15 +256,14 @@ export default function PortfolioSection() {
                 {/* Images Carousel - Smooth Sliding Track */}
                 <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
                   <motion.div
-                    animate={{ x: `${offsetX}%` }}
+                    animate={{ x: `${slidePosition * 100}%` }}
                     transition={{ 
-                      type: "spring", 
-                      stiffness: 200, 
-                      damping: 25,
-                      mass: 0.8
+                      type: "tween",
+                      ease: [0.32, 0.72, 0, 1],
+                      duration: 0.4
                     }}
-                    onAnimationComplete={handleAnimationComplete}
-                    className="flex items-center justify-center gap-8 w-full h-full"
+                    onAnimationComplete={handleSlideComplete}
+                    className="absolute inset-0 flex items-center justify-center gap-8"
                   >
                     {/* Previous Image (Left Side) */}
                     <div 
@@ -303,7 +299,7 @@ export default function PortfolioSection() {
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
-                          transition={{ duration: 0.3 }}
+                          transition={{ duration: 0.2 }}
                           className="mt-6 text-center max-w-2xl"
                         >
                           <h3 className="text-2xl font-bold text-white mb-2" data-testid="modal-title">
