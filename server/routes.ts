@@ -525,8 +525,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Download fixed project archive
   app.get("/download-fixed", (req, res) => {
-    const filePath = "/home/runner/workspace/rewd-fixed.tar.gz";
-    res.download(filePath, "rewd-fixed.tar.gz", (err) => {
+    const filePath = "/tmp/rewd-portfolio-fixed.tar.gz";
+    res.download(filePath, "rewd-portfolio-fixed.tar.gz", (err) => {
       if (err) {
         console.error('Error downloading file:', err);
         res.status(500).send('Error downloading file');
