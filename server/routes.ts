@@ -131,12 +131,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Admin: Get upload URL for product images
   app.post("/api/admin/upload-url", async (req, res) => {
     try {
+      console.log('📤 Generating upload URL for product image...');
       const objectStorageService = new ObjectStorageService();
+      
+      // Check if required environment variables are set
+      const privateDir = process.env.PRIVATE_OBJECT_DIR || 
+                        (process.env.DEFAULT_OBJECT_STORAGE_BUCKET_ID ? 
+                         `/${process.env.DEFAULT_OBJECT_STORAGE_BUCKET_ID}/.private` : null);
+      
+      if (!privateDir) {
+        console.error('❌ PRIVATE_OBJECT_DIR not configured');
+        return res.status(500).json({ 
+          message: "Object storage not configured. Please set up object storage first." 
+        });
+      }
+      
+      console.log('✅ Private directory:', privateDir);
+      
       const uploadURL = await objectStorageService.getObjectEntityUploadURL();
+      console.log('✅ Upload URL generated successfully');
       res.json({ uploadURL });
-    } catch (error) {
-      console.error('Error getting upload URL:', error);
-      res.status(500).json({ message: "Failed to get upload URL" });
+    } catch (error: any) {
+      console.error('❌ Error getting upload URL:', error);
+      console.error('Error details:', {
+        message: error.message,
+        stack: error.stack,
+        name: error.name
+      });
+      res.status(500).json({ 
+        message: "Failed to get upload URL",
+        error: error.message 
+      });
     }
   });
 

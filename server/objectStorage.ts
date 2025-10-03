@@ -218,23 +218,56 @@ async function signObjectURL({
     method,
     expires_at: new Date(Date.now() + ttlSec * 1000).toISOString(),
   };
-  const response = await fetch(
-    `${REPLIT_SIDECAR_ENDPOINT}/object-storage/signed-object-url`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(request),
-    }
-  );
-  if (!response.ok) {
-    throw new Error(
-      `Failed to sign object URL, errorcode: ${response.status}, ` +
-        `make sure you're running on Replit`
+  
+  console.log('🔐 Signing object URL:', {
+    endpoint: `${REPLIT_SIDECAR_ENDPOINT}/object-storage/signed-object-url`,
+    bucketName,
+    objectName,
+    method
+  });
+  
+  try {
+    const response = await fetch(
+      `${REPLIT_SIDECAR_ENDPOINT}/object-storage/signed-object-url`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(request),
+      }
     );
-  }
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('❌ Sidecar response error:', {
+        status: response.status,
+        statusText: response.statusText,
+        body: errorText
+      });
+      throw new Error(
+        `Failed to sign object URL, status: ${response.status} ${response.statusText}. ` +
+          `Make sure you're running on Replit and object storage is set up.`
+      );
+    }
 
-  const { signed_url: signedURL } = await response.json();
-  return signedURL;
+    const { signed_url: signedURL } = await response.json();
+    console.log('✅ Signed URL generated successfully');
+    return signedURL;
+  } catch (error: any) {
+    console.error('❌ Error in signObjectURL:', {
+      message: error.message,
+      code: error.code,
+      type: error.name
+    });
+    
+    if (error.code === 'ECONNREFUSED' || error.message.includes('ECONNREFUSED')) {
+      throw new Error(
+        'Cannot connect to Replit object storage service. ' +
+          'Make sure you are running on Replit, not locally or on another platform.'
+      );
+    }
+    
+    throw error;
+  }
 }
