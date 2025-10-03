@@ -1,5 +1,6 @@
 import React from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import OptimizedImage from "./optimized-image";
 import rewdPortrait from "@assets/rewd-1_1755701488976.jpg";
 import rewdStudio from "@assets/rewd-3 (1)_1755701492531.jpg";
@@ -12,6 +13,7 @@ export default function PortfolioSection() {
   const [selectedImage, setSelectedImage] = React.useState<number | null>(null);
   const [touchStart, setTouchStart] = React.useState<number | null>(null);
   const [touchEnd, setTouchEnd] = React.useState<number | null>(null);
+  const [direction, setDirection] = React.useState<number>(0);
 
   const portfolioImages = [
     {
@@ -68,12 +70,14 @@ export default function PortfolioSection() {
   };
 
   const goToPrevious = () => {
+    setDirection(-1);
     setSelectedImage((prev) => 
       prev === null ? null : (prev === 0 ? portfolioImages.length - 1 : prev - 1)
     );
   };
 
   const goToNext = () => {
+    setDirection(1);
     setSelectedImage((prev) => 
       prev === null ? null : (prev === portfolioImages.length - 1 ? 0 : prev + 1)
     );
@@ -168,17 +172,22 @@ export default function PortfolioSection() {
         </div>
 
         {/* Image Modal */}
-        {selectedImage !== null && (
-          <div 
-            className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
-            onClick={closeModal}
-            onKeyDown={handleKeyPress}
-            onTouchStart={onTouchStart}
-            onTouchMove={onTouchMove}
-            onTouchEnd={onTouchEnd}
-            tabIndex={0}
-            data-testid="portfolio-modal"
-          >
+        <AnimatePresence mode="wait">
+          {selectedImage !== null && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+              onClick={closeModal}
+              onKeyDown={handleKeyPress}
+              onTouchStart={onTouchStart}
+              onTouchMove={onTouchMove}
+              onTouchEnd={onTouchEnd}
+              tabIndex={0}
+              data-testid="portfolio-modal"
+            >
             {/* Previous Arrow */}
             <button
               onClick={(e) => {
@@ -203,7 +212,11 @@ export default function PortfolioSection() {
               <ChevronRight className="w-6 h-6" />
             </button>
 
-            <div 
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
               className="relative max-w-4xl max-h-[90vh] bg-white rounded-lg overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
@@ -220,30 +233,51 @@ export default function PortfolioSection() {
                 {selectedImage + 1} / {portfolioImages.length}
               </div>
               
-              <img 
-                src={portfolioImages[selectedImage].src}
-                alt={portfolioImages[selectedImage].alt}
-                className="w-full h-auto max-h-[70vh] object-contain select-none"
-                data-testid="modal-image"
-                draggable={false}
-              />
+              <AnimatePresence mode="wait" custom={direction}>
+                <motion.div
+                  key={selectedImage}
+                  custom={direction}
+                  initial={{ x: direction > 0 ? 300 : -300, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  exit={{ x: direction > 0 ? -300 : 300, opacity: 0 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                >
+                  <img 
+                    src={portfolioImages[selectedImage].src}
+                    alt={portfolioImages[selectedImage].alt}
+                    className="w-full h-auto max-h-[70vh] object-contain select-none"
+                    data-testid="modal-image"
+                    draggable={false}
+                  />
+                </motion.div>
+              </AnimatePresence>
               
-              <div className="p-6 bg-white">
-                <h3 className="text-2xl font-bold text-rewd-black mb-2" data-testid="modal-title">
-                  {portfolioImages[selectedImage].title}
-                </h3>
-                <p className="text-gray-600 mb-2" data-testid="modal-location">
-                  {portfolioImages[selectedImage].location}
-                </p>
-                {portfolioImages[selectedImage].photographer && (
-                  <p className="text-sm text-gray-500" data-testid="modal-photographer">
-                    Photo by: {portfolioImages[selectedImage].photographer}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`info-${selectedImage}`}
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -20, opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="p-6 bg-white"
+                >
+                  <h3 className="text-2xl font-bold text-rewd-black mb-2" data-testid="modal-title">
+                    {portfolioImages[selectedImage].title}
+                  </h3>
+                  <p className="text-gray-600 mb-2" data-testid="modal-location">
+                    {portfolioImages[selectedImage].location}
                   </p>
-                )}
-              </div>
-            </div>
-          </div>
+                  {portfolioImages[selectedImage].photographer && (
+                    <p className="text-sm text-gray-500" data-testid="modal-photographer">
+                      Photo by: {portfolioImages[selectedImage].photographer}
+                    </p>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </motion.div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </div>
     </section>
   );
