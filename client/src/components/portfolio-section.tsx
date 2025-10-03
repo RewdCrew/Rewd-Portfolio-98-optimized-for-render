@@ -2,12 +2,13 @@ import React from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import OptimizedImage from "./optimized-image";
-import rewdPortrait from "@assets/rewd-1_1755701488976.jpg";
-import rewdStudio from "@assets/rewd-3 (1)_1755701492531.jpg";
-import rewdCompetition from "@assets/DSC_6158_1755701501054.jpg";
-import rewdPerformance from "@assets/_DSC8111_WEBB_1755701524770.jpg";
-import rewdStage from "@assets/DSC_6541_WEBB (1)_1755701556126.jpg";
-import rewdNew from "@assets/IMG_4690_1755701829353.jpeg";
+
+const rewdPortrait = "/assets/rewd-1_1755701488976.jpg";
+const rewdStudio = "/assets/rewd-3 (1)_1755701492531.jpg";
+const rewdCompetition = "/assets/DSC_6158_1755701501054.jpg";
+const rewdPerformance = "/assets/_DSC8111_WEBB_1755701524770.jpg";
+const rewdStage = "/assets/DSC_6541_WEBB (1)_1755701556126.jpg";
+const rewdNew = "/assets/IMG_4690_1755701829353.jpeg";
 
 export default function PortfolioSection() {
   const [selectedImage, setSelectedImage] = React.useState<number | null>(null);

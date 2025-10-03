@@ -1,5 +1,6 @@
-import heroImage from "@assets/DSC_6557_WEBB_1756159207751.jpg";
 import { useLanguage } from "@/contexts/language-context";
+
+const heroImage = "/assets/DSC_6557_WEBB_1756159207751.jpg";
 
 export default function HeroSection() {
   const { t } = useLanguage();

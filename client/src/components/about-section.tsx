@@ -1,6 +1,7 @@
-import aboutImage from "@assets/rewd-1_1755701488976.jpg";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import OptimizedImage from "./optimized-image";
+
+const aboutImage = "/assets/rewd-1_1755701488976.jpg";
 
 export default function AboutSection() {
   const { ref, hasBeenVisible } = useIntersectionObserver();

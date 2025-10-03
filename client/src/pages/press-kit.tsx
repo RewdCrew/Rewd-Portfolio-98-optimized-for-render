@@ -55,7 +55,7 @@ export default function PressKitPage() {
       id: 1,
       title: 'presskit.photos.photo1.title',
       description: 'presskit.photos.photo1.description',
-      url: new URL('@assets/_DSC1805_WEBB_1755701336935.jpg', import.meta.url).href,
+      url: '/assets/_DSC1805_WEBB_1755701336935.jpg',
       resolution: 'High-res',
       format: 'JPG',
       photographer: 'Maria G Nilsson'
@@ -64,7 +64,7 @@ export default function PressKitPage() {
       id: 2,
       title: 'presskit.photos.photo2.title',
       description: 'presskit.photos.photo2.description',
-      url: new URL('@assets/_DSC8111_WEBB_1755701524770.jpg', import.meta.url).href,
+      url: '/assets/_DSC8111_WEBB_1755701524770.jpg',
       resolution: 'High-res',
       format: 'JPG',
       photographer: 'Maria G Nilsson'
@@ -73,7 +73,7 @@ export default function PressKitPage() {
       id: 3,
       title: 'presskit.photos.photo3.title',
       description: 'presskit.photos.photo3.description',
-      url: new URL('@assets/DSC_6158_1755701501054.jpg', import.meta.url).href,
+      url: '/assets/DSC_6158_1755701501054.jpg',
       resolution: 'High-res',
       format: 'JPG',
       photographer: 'Chrestian Willhans'
@@ -82,7 +82,7 @@ export default function PressKitPage() {
       id: 4,
       title: 'presskit.photos.photo4.title',
       description: 'presskit.photos.photo4.description',
-      url: new URL('@assets/DSC_6541_WEBB (1)_1755701556126.jpg', import.meta.url).href,
+      url: '/assets/DSC_6541_WEBB (1)_1755701556126.jpg',
       resolution: 'High-res',
       format: 'JPG',
       photographer: 'Maria G Nilsson'
@@ -91,7 +91,7 @@ export default function PressKitPage() {
       id: 5,
       title: 'presskit.photos.photo5.title',
       description: 'presskit.photos.photo5.description',
-      url: new URL('@assets/DSC_6557_WEBB_1756159207751.jpg', import.meta.url).href,
+      url: '/assets/DSC_6557_WEBB_1756159207751.jpg',
       resolution: 'High-res',
       format: 'JPG',
       photographer: 'Maria G Nilsson'
@@ -100,7 +100,7 @@ export default function PressKitPage() {
       id: 6,
       title: 'presskit.photos.photo6.title',
       description: 'presskit.photos.photo6.description',
-      url: new URL('@assets/AfterlightImage_1755701546458.jpeg', import.meta.url).href,
+      url: '/assets/AfterlightImage_1755701546458.jpeg',
       resolution: 'High-res',
       format: 'JPEG',
       photographer: 'Yanal'
@@ -109,7 +109,7 @@ export default function PressKitPage() {
       id: 7,
       title: 'presskit.photos.photo7.title',
       description: 'presskit.photos.photo7.description',
-      url: new URL('@assets/rewd-1_1755701488976.jpg', import.meta.url).href,
+      url: '/assets/rewd-1_1755701488976.jpg',
       resolution: 'High-res',
       format: 'JPG',
       photographer: 'Jens Rydén'
@@ -118,7 +118,7 @@ export default function PressKitPage() {
       id: 8,
       title: 'presskit.photos.photo8.title',
       description: 'presskit.photos.photo8.description',
-      url: new URL('@assets/rewd-3 (1)_1755701492531.jpg', import.meta.url).href,
+      url: '/assets/rewd-3 (1)_1755701492531.jpg',
       resolution: 'High-res',
       format: 'JPG',
       photographer: 'Jens Rydén'
@@ -127,7 +127,7 @@ export default function PressKitPage() {
       id: 9,
       title: 'presskit.photos.photo9.title',
       description: 'presskit.photos.photo9.description',
-      url: new URL('@assets/IMG_4690_1755701829353.jpeg', import.meta.url).href,
+      url: '/assets/IMG_4690_1755701829353.jpeg',
       resolution: 'High-res',
       format: 'JPEG',
       photographer: 'Yanal'

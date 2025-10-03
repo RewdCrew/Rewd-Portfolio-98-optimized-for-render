@@ -38,6 +38,7 @@ The backend follows a layered architecture with route handlers, storage abstract
 - **Development Mode**: Hot module replacement with Vite middleware integration
 - **TypeScript Configuration**: Shared tsconfig.json with path mapping for imports
 - **Code Organization**: Monorepo structure with client/, server/, and shared/ directories
+- **Asset Management**: All images stored in `client/public/assets/` for reliable Render.com builds (not in `attached_assets/`)
 
 # External Dependencies
 

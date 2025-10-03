@@ -1,5 +1,6 @@
 import { Mail } from "lucide-react";
-import contactImage from "@assets/rewd-3 (1)_1755701492531.jpg";
+
+const contactImage = "/assets/rewd-3 (1)_1755701492531.jpg";
 
 export default function ContactSection() {
   return (
