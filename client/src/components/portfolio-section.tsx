@@ -241,93 +241,87 @@ export default function PortfolioSection() {
                   <ChevronRight className="w-6 h-6" />
                 </button>
 
-                {/* Images Carousel */}
+                {/* Images Carousel - Sliding Container */}
                 <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
-                  {/* Previous Image (Left Side) */}
-                  <motion.div
-                    key={`prev-${getPrevIndex(selectedImage)}`}
-                    initial={{ opacity: 0, x: -100 }}
-                    animate={{ opacity: 0.3, x: 0 }}
-                    exit={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 0.4, ease: "easeInOut" }}
-                    className="absolute left-0 w-[20%] h-[60%] cursor-pointer"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      goToPrevious();
-                    }}
-                  >
-                    <img
-                      src={portfolioImages[getPrevIndex(selectedImage)].src}
-                      alt="Previous"
-                      className="w-full h-full object-cover rounded-lg"
-                      onLoad={() => handleImageLoad(getPrevIndex(selectedImage))}
-                    />
-                  </motion.div>
-
-                  {/* Current Image (Center) */}
-                  <motion.div
-                    key={`current-${selectedImage}`}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                    transition={{ duration: 0.4, ease: "easeInOut" }}
-                    className="relative w-[50%] max-h-full flex flex-col items-center z-10"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <img
-                      src={portfolioImages[selectedImage].src}
-                      alt={portfolioImages[selectedImage].alt}
-                      className="max-w-full max-h-[60vh] object-contain rounded-lg shadow-2xl"
-                      data-testid="modal-image"
-                      draggable={false}
-                      onLoad={() => handleImageLoad(selectedImage)}
-                    />
-                    
-                    {/* Image Info */}
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={`info-${selectedImage}`}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: 0.3 }}
-                        className="mt-6 text-center max-w-2xl"
+                  <AnimatePresence initial={false} custom={direction}>
+                    <motion.div
+                      key={selectedImage}
+                      custom={direction}
+                      initial={{ x: direction > 0 ? "100%" : "-100%" }}
+                      animate={{ x: 0 }}
+                      exit={{ x: direction > 0 ? "-100%" : "100%" }}
+                      transition={{ type: "tween", ease: "easeInOut", duration: 0.5 }}
+                      className="absolute inset-0 flex items-center justify-center gap-8"
+                    >
+                      {/* Previous Image (Left Side) */}
+                      <div 
+                        className="w-[20%] h-[60%] opacity-30 hover:opacity-50 transition-opacity cursor-pointer flex-shrink-0"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          goToPrevious();
+                        }}
                       >
-                        <h3 className="text-2xl font-bold text-white mb-2" data-testid="modal-title">
-                          {portfolioImages[selectedImage].title}
-                        </h3>
-                        <p className="text-gray-300 mb-1" data-testid="modal-location">
-                          {portfolioImages[selectedImage].location}
-                        </p>
-                        {portfolioImages[selectedImage].photographer && (
-                          <p className="text-sm text-gray-400" data-testid="modal-photographer">
-                            Photo by: {portfolioImages[selectedImage].photographer}
-                          </p>
-                        )}
-                      </motion.div>
-                    </AnimatePresence>
-                  </motion.div>
+                        <img
+                          src={portfolioImages[getPrevIndex(selectedImage)].src}
+                          alt="Previous"
+                          className="w-full h-full object-cover rounded-lg"
+                          onLoad={() => handleImageLoad(getPrevIndex(selectedImage))}
+                        />
+                      </div>
 
-                  {/* Next Image (Right Side) */}
-                  <motion.div
-                    key={`next-${getNextIndex(selectedImage)}`}
-                    initial={{ opacity: 0, x: 100 }}
-                    animate={{ opacity: 0.3, x: 0 }}
-                    exit={{ opacity: 0, x: 100 }}
-                    transition={{ duration: 0.4, ease: "easeInOut" }}
-                    className="absolute right-0 w-[20%] h-[60%] cursor-pointer"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      goToNext();
-                    }}
-                  >
-                    <img
-                      src={portfolioImages[getNextIndex(selectedImage)].src}
-                      alt="Next"
-                      className="w-full h-full object-cover rounded-lg"
-                      onLoad={() => handleImageLoad(getNextIndex(selectedImage))}
-                    />
-                  </motion.div>
+                      {/* Current Image (Center) */}
+                      <div className="flex-shrink-0 flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
+                        <img
+                          src={portfolioImages[selectedImage].src}
+                          alt={portfolioImages[selectedImage].alt}
+                          className="max-w-[50vw] max-h-[60vh] object-contain rounded-lg shadow-2xl"
+                          data-testid="modal-image"
+                          draggable={false}
+                          onLoad={() => handleImageLoad(selectedImage)}
+                        />
+                        
+                        {/* Image Info */}
+                        <AnimatePresence mode="wait">
+                          <motion.div
+                            key={`info-${selectedImage}`}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.3 }}
+                            className="mt-6 text-center max-w-2xl"
+                          >
+                            <h3 className="text-2xl font-bold text-white mb-2" data-testid="modal-title">
+                              {portfolioImages[selectedImage].title}
+                            </h3>
+                            <p className="text-gray-300 mb-1" data-testid="modal-location">
+                              {portfolioImages[selectedImage].location}
+                            </p>
+                            {portfolioImages[selectedImage].photographer && (
+                              <p className="text-sm text-gray-400" data-testid="modal-photographer">
+                                Photo by: {portfolioImages[selectedImage].photographer}
+                              </p>
+                            )}
+                          </motion.div>
+                        </AnimatePresence>
+                      </div>
+
+                      {/* Next Image (Right Side) */}
+                      <div 
+                        className="w-[20%] h-[60%] opacity-30 hover:opacity-50 transition-opacity cursor-pointer flex-shrink-0"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          goToNext();
+                        }}
+                      >
+                        <img
+                          src={portfolioImages[getNextIndex(selectedImage)].src}
+                          alt="Next"
+                          className="w-full h-full object-cover rounded-lg"
+                          onLoad={() => handleImageLoad(getNextIndex(selectedImage))}
+                        />
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
               </div>
               
