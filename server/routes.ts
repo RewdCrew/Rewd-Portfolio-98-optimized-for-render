@@ -523,15 +523,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Download fixed project archive
-  app.get("/download-fixed", (req, res) => {
-    const filePath = "/tmp/rewd-portfolio-fixed.tar.gz";
-    res.download(filePath, "rewd-portfolio-fixed.tar.gz", (err) => {
-      if (err) {
-        console.error('Error downloading file:', err);
-        res.status(500).send('Error downloading file');
-      }
-    });
+  // Download fixed project archive (rebuilds on-demand)
+  app.get("/download-fixed", async (req, res) => {
+    try {
+      const { execSync } = await import('child_process');
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, -5);
+      const filename = `rewd-portfolio-${timestamp}.tar.gz`;
+      const filePath = `/tmp/${filename}`;
+      
+      console.log('Building fresh deployment package...');
+      
+      execSync(
+        `cd /home/runner/\${REPL_SLUG} && tar -czf ${filePath} --exclude='node_modules' --exclude='.git' --exclude='dist' --exclude='.replit' --exclude='.config' --exclude='replit.nix' --exclude='.upm' --exclude='attached_assets' --exclude='/tmp' .`,
+        { shell: '/bin/bash' }
+      );
+      
+      console.log(`Package created: ${filename}`);
+      
+      res.set({
+        'Cache-Control': 'no-store, no-cache, must-revalidate, private',
+        'Pragma': 'no-cache',
+        'Expires': '0'
+      });
+      
+      res.download(filePath, filename, (err) => {
+        if (err) {
+          console.error('Error downloading file:', err);
+          res.status(500).send('Error downloading file');
+        }
+        execSync(`rm -f ${filePath}`);
+      });
+    } catch (error) {
+      console.error('Error building package:', error);
+      res.status(500).send('Error building deployment package');
+    }
   });
 
   const httpServer = createServer(app);
