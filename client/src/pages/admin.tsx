@@ -16,6 +16,8 @@ import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package } from
 import type { Review, MerchSignup, Product, InsertProduct, Booking } from "@shared/schema";
 import AdminLogin from "@/components/admin-login";
 
+const APP_VERSION = "2.1.0"; // Updated: URL-based product images for Render.com
+
 export default function AdminPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -341,9 +343,14 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen bg-background dark:bg-rewd-black py-12">
       <div className="container mx-auto px-4 max-w-4xl">
-        <h1 className="text-4xl font-bold mb-8 text-center text-foreground" data-testid="admin-title">
-          Review Admin
-        </h1>
+        <div className="flex justify-between items-center mb-8">
+          <h1 className="text-4xl font-bold text-foreground flex-1 text-center" data-testid="admin-title">
+            Review Admin
+          </h1>
+          <span className="text-sm text-gray-500 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full whitespace-nowrap" data-testid="app-version">
+            v{APP_VERSION}
+          </span>
+        </div>
         
         {!Array.isArray(pendingReviews) || pendingReviews.length === 0 ? (
           <Card data-testid="no-pending-reviews">
