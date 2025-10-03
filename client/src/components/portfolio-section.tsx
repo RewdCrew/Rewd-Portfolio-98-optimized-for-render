@@ -278,11 +278,11 @@ export default function PortfolioSection() {
                   >
                     {/* Previous Image (Left Side) */}
                     <div 
-                      className="flex items-center justify-center"
+                      className="flex flex-col items-center justify-center"
                       style={{ width: "33.33%", height: "100%" }}
                     >
                       <div 
-                        className="w-[20%] h-[60%] opacity-30 hover:opacity-50 transition-opacity cursor-pointer"
+                        className="opacity-30 cursor-pointer flex flex-col items-center"
                         onClick={(e) => {
                           e.stopPropagation();
                           goToPrevious();
@@ -291,7 +291,7 @@ export default function PortfolioSection() {
                         <img
                           src={portfolioImages[getPrevIndex(selectedImage)].src}
                           alt="Previous"
-                          className="w-full h-full object-cover rounded-lg"
+                          className="max-w-[50vw] max-h-[60vh] object-contain rounded-lg"
                           onLoad={() => handleImageLoad(getPrevIndex(selectedImage))}
                         />
                       </div>
@@ -299,7 +299,7 @@ export default function PortfolioSection() {
 
                     {/* Current Image (Center) */}
                     <div 
-                      className="flex items-center justify-center"
+                      className="flex flex-col items-center justify-center"
                       style={{ width: "33.33%", height: "100%" }}
                     >
                       <div className="flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
@@ -340,11 +340,11 @@ export default function PortfolioSection() {
 
                     {/* Next Image (Right Side) */}
                     <div 
-                      className="flex items-center justify-center"
+                      className="flex flex-col items-center justify-center"
                       style={{ width: "33.33%", height: "100%" }}
                     >
                       <div 
-                        className="w-[20%] h-[60%] opacity-30 hover:opacity-50 transition-opacity cursor-pointer"
+                        className="opacity-30 cursor-pointer flex flex-col items-center"
                         onClick={(e) => {
                           e.stopPropagation();
                           goToNext();
@@ -353,7 +353,7 @@ export default function PortfolioSection() {
                         <img
                           src={portfolioImages[getNextIndex(selectedImage)].src}
                           alt="Next"
-                          className="w-full h-full object-cover rounded-lg"
+                          className="max-w-[50vw] max-h-[60vh] object-contain rounded-lg"
                           onLoad={() => handleImageLoad(getNextIndex(selectedImage))}
                         />
                       </div>
