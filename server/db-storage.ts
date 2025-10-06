@@ -5,7 +5,7 @@ import { eq, asc, inArray } from 'drizzle-orm';
 import { randomUUID } from 'crypto';
 import { Pool } from 'pg';
 import { 
-  users, reviews, merchSignups, products, bookings, competitions, videos, visits,
+  users, reviews, merchSignups, products, bookings, competitions, videos, visits, cartEvents,
   type User, type InsertUser, 
   type Review, type InsertReview, 
   type MerchSignup, type InsertMerchSignup, 
@@ -13,7 +13,8 @@ import {
   type Booking, type InsertBooking,
   type Competition, type InsertCompetition,
   type Video, type InsertVideo,
-  type Visit, type InsertVisit
+  type Visit, type InsertVisit,
+  type CartEvent, type InsertCartEvent
 } from "@shared/schema";
 import { IStorage } from './storage';
 
@@ -339,6 +340,59 @@ export class DbStorage implements IStorage {
       visitsByCountry,
       visitsByCity,
       recentVisits,
+    };
+  }
+
+  async createCartEvent(event: InsertCartEvent): Promise<CartEvent> {
+    const result = await this.db.insert(cartEvents).values(event).returning();
+    return result[0];
+  }
+
+  async getCartAnalytics(): Promise<{
+    totalAddedToCart: number;
+    uniqueSessions: number;
+    popularProducts: { productId: string; productName: string; timesAdded: number }[];
+    recentCartEvents: CartEvent[];
+  }> {
+    // Get all cart events
+    const allEvents = await this.db.select().from(cartEvents);
+    const addedEvents = allEvents.filter(e => e.action === 'added');
+    
+    // Count unique sessions
+    const uniqueSessions = new Set(addedEvents.map(e => e.sessionId));
+    
+    // Count total items added
+    const totalAddedToCart = addedEvents.reduce((sum, event) => sum + event.quantity, 0);
+    
+    // Group by product
+    const productMap = new Map<string, number>();
+    addedEvents.forEach(event => {
+      const current = productMap.get(event.productId) || 0;
+      productMap.set(event.productId, current + event.quantity);
+    });
+    
+    // Get product names and sort by popularity
+    const productsList = await this.db.select().from(products);
+    const popularProducts = Array.from(productMap.entries()).map(([productId, timesAdded]) => {
+      const product = productsList.find(p => p.id === productId);
+      return {
+        productId,
+        productName: product?.name || 'Unknown Product',
+        timesAdded,
+      };
+    });
+    popularProducts.sort((a, b) => b.timesAdded - a.timesAdded);
+    
+    // Get recent events
+    const recentCartEvents = allEvents
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      .slice(0, 50);
+    
+    return {
+      totalAddedToCart,
+      uniqueSessions: uniqueSessions.size,
+      popularProducts: popularProducts.slice(0, 10),
+      recentCartEvents,
     };
   }
 }
