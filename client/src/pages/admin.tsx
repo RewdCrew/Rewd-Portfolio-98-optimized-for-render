@@ -239,6 +239,28 @@ export default function AdminPage() {
     },
   });
 
+  const deleteBookingMutation = useMutation({
+    mutationFn: async (bookingId: string) => {
+      const response = await apiRequest("DELETE", `/api/bookings/${bookingId}`);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/bookings"] });
+      toast({
+        title: "Booking deleted",
+        description: "The booking request has been removed.",
+      });
+    },
+    onError: (error) => {
+      console.error('Error deleting booking:', error);
+      toast({
+        title: "Error",
+        description: "Failed to delete booking",
+        variant: "destructive",
+      });
+    },
+  });
+
   // Auto-mark bookings as read when viewed
   useEffect(() => {
     if (isAuthenticated && bookings.length > 0) {
@@ -771,50 +793,66 @@ export default function AdminPage() {
                         <p className="text-muted-foreground" data-testid={`booking-created-${booking.id}`}>{formatDate(booking.createdAt)}</p>
                       </div>
                       
-                      <div className="flex justify-end space-x-2">
-                        {booking.status === 'pending' && (
-                          <>
-                            <Button
-                              onClick={() => updateBookingStatusMutation.mutate({ bookingId: booking.id, status: 'confirmed' })}
-                              disabled={updateBookingStatusMutation.isPending}
-                              className="bg-green-600 hover:bg-green-700"
-                              data-testid={`confirm-booking-${booking.id}`}
-                            >
-                              <Check className="w-4 h-4 mr-2" />
-                              Confirm
-                            </Button>
+                      <div className="flex justify-between items-center">
+                        <Button
+                          onClick={() => {
+                            if (confirm('Are you sure you want to delete this booking request? This cannot be undone.')) {
+                              deleteBookingMutation.mutate(booking.id);
+                            }
+                          }}
+                          disabled={deleteBookingMutation.isPending}
+                          variant="outline"
+                          className="text-red-600 border-red-600 hover:bg-red-50"
+                          data-testid={`delete-booking-${booking.id}`}
+                        >
+                          <Trash2 className="w-4 h-4 mr-2" />
+                          Delete
+                        </Button>
+                        <div className="flex space-x-2">
+                          {booking.status === 'pending' && (
+                            <>
+                              <Button
+                                onClick={() => updateBookingStatusMutation.mutate({ bookingId: booking.id, status: 'confirmed' })}
+                                disabled={updateBookingStatusMutation.isPending}
+                                className="bg-green-600 hover:bg-green-700"
+                                data-testid={`confirm-booking-${booking.id}`}
+                              >
+                                <Check className="w-4 h-4 mr-2" />
+                                Confirm
+                              </Button>
+                              <Button
+                                onClick={() => updateBookingStatusMutation.mutate({ bookingId: booking.id, status: 'cancelled' })}
+                                disabled={updateBookingStatusMutation.isPending}
+                                variant="destructive"
+                                data-testid={`cancel-booking-${booking.id}`}
+                              >
+                                <X className="w-4 h-4 mr-2" />
+                                Cancel
+                              </Button>
+                            </>
+                          )}
+                          {booking.status === 'confirmed' && (
                             <Button
                               onClick={() => updateBookingStatusMutation.mutate({ bookingId: booking.id, status: 'cancelled' })}
                               disabled={updateBookingStatusMutation.isPending}
                               variant="destructive"
-                              data-testid={`cancel-booking-${booking.id}`}
+                              data-testid={`cancel-confirmed-booking-${booking.id}`}
                             >
                               <X className="w-4 h-4 mr-2" />
-                              Cancel
+                              Cancel Booking
                             </Button>
-                          </>
-                        )}
-                        {booking.status === 'confirmed' && (
-                          <Button
-                            onClick={() => updateBookingStatusMutation.mutate({ bookingId: booking.id, status: 'cancelled' })}
-                            disabled={updateBookingStatusMutation.isPending}
-                            variant="destructive"
-                            data-testid={`cancel-confirmed-booking-${booking.id}`}
-                          >
-                            <X className="w-4 h-4 mr-2" />
-                            Cancel Booking
-                          </Button>
-                        )}
-                        {booking.status === 'cancelled' && (
-                          <Button
-                            onClick={() => updateBookingStatusMutation.mutate({ bookingId: booking.id, status: 'pending' })}
-                            disabled={updateBookingStatusMutation.isPending}
-                            variant="outline"
-                            data-testid={`reopen-booking-${booking.id}`}
-                          >
-                            Reopen
-                          </Button>
-                        )}
+                          )}
+                          {booking.status === 'cancelled' && (
+                            <Button
+                              onClick={() => updateBookingStatusMutation.mutate({ bookingId: booking.id, status: 'pending' })}
+                              disabled={updateBookingStatusMutation.isPending}
+                              variant="outline"
+                              data-testid={`reopen-booking-${booking.id}`}
+                            >
+                              Reopen
+                            </Button>
+                          )}
+                        </div>
                       </div>
                     </CardContent>
                   </Card>

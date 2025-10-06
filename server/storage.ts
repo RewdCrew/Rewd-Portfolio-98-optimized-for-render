@@ -37,6 +37,7 @@ export interface IStorage {
   createBooking(booking: InsertBooking): Promise<Booking>;
   updateBookingStatus(id: string, status: string): Promise<Booking | undefined>;
   markBookingsAsRead(ids: string[]): Promise<boolean>;
+  deleteBooking(id: string): Promise<boolean>;
 
   // Competition methods
   getCompetitions(): Promise<Competition[]>;
@@ -375,6 +376,10 @@ export class MemStorage implements IStorage {
       }
     });
     return true;
+  }
+
+  async deleteBooking(id: string): Promise<boolean> {
+    return this.bookings.delete(id);
   }
 
   // Competition methods

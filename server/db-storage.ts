@@ -231,6 +231,11 @@ export class DbStorage implements IStorage {
     return true;
   }
 
+  async deleteBooking(id: string): Promise<boolean> {
+    const result = await this.db.delete(bookings).where(eq(bookings.id, id));
+    return result.rowCount !== null && result.rowCount > 0;
+  }
+
   // Competition methods
   async getCompetitions(): Promise<Competition[]> {
     return await this.db.select().from(competitions).orderBy(asc(competitions.sortOrder));
