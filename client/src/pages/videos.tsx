@@ -188,18 +188,6 @@ export default function VideosPage() {
                   {t('videos.count')}
                 </div>
               </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-rewd-red">2024</div>
-                <div className="text-gray-400 text-sm uppercase tracking-wider">
-                  {t('videos.viceChampion')}
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-rewd-red">50+</div>
-                <div className="text-gray-400 text-sm uppercase tracking-wider">
-                  {t('videos.shows')}
-                </div>
-              </div>
             </div>
           </div>
         </section>
