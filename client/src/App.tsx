@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/contexts/language-context";
 import { ThemeProvider } from "@/contexts/theme-context";
+import { useVisitorTracking } from "@/hooks/use-visitor-tracking";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import AdminPage from "@/pages/admin";
@@ -18,6 +19,8 @@ import VideosPage from "@/pages/videos";
 import LoadingScreen from "@/components/loading-screen";
 
 function Router() {
+  useVisitorTracking();
+  
   return (
     <Switch>
       <Route path="/" component={Home} />
