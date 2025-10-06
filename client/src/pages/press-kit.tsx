@@ -218,38 +218,37 @@ export default function PressKitPage() {
         <section className="py-20">
           <div className="container mx-auto px-4">
             <Tabs defaultValue="photos" className="space-y-8">
-              <TabsList className="grid w-full grid-cols-1 md:grid-cols-4 gap-2">
-                <TabsTrigger value="photos" className="flex items-center gap-2" data-testid="tab-photos">
+              <TabsList className="grid w-full grid-cols-1 md:grid-cols-4 gap-3 h-auto p-2">
+                <TabsTrigger value="photos" className="flex items-center justify-center gap-2 py-3" data-testid="tab-photos">
                   <Camera className="w-4 h-4" />
-                  {t('presskit.tabs.photos')}
+                  <span className="whitespace-nowrap">{t('presskit.tabs.photos')}</span>
                 </TabsTrigger>
-                <TabsTrigger value="bio" className="flex items-center gap-2" data-testid="tab-bio">
+                <TabsTrigger value="bio" className="flex items-center justify-center gap-2 py-3" data-testid="tab-bio">
                   <FileText className="w-4 h-4" />
-                  {t('presskit.tabs.biography')}
+                  <span className="whitespace-nowrap">{t('presskit.tabs.biography')}</span>
                 </TabsTrigger>
-                <TabsTrigger value="achievements" className="flex items-center gap-2" data-testid="tab-achievements">
+                <TabsTrigger value="achievements" className="flex items-center justify-center gap-2 py-3" data-testid="tab-achievements">
                   <Award className="w-4 h-4" />
-                  {t('presskit.tabs.achievements')}
+                  <span className="whitespace-nowrap">{t('presskit.tabs.achievements')}</span>
                 </TabsTrigger>
-                <TabsTrigger value="technical" className="flex items-center gap-2" data-testid="tab-technical">
+                <TabsTrigger value="technical" className="flex items-center justify-center gap-2 py-3" data-testid="tab-technical">
                   <Music className="w-4 h-4" />
-                  {t('presskit.tabs.technical')}
+                  <span className="whitespace-nowrap">{t('presskit.tabs.technical')}</span>
                 </TabsTrigger>
               </TabsList>
 
               {/* Photos Tab */}
               <TabsContent value="photos" className="space-y-8">
                 <div className="text-center mb-8">
-                  <h3 className="text-2xl font-bold mb-4">
+                  <h3 className="text-xl md:text-2xl font-bold mb-4">
                     {t('presskit.photos.title')}
                   </h3>
-                  <p className="text-gray-600 mb-4">
+                  <p className="text-sm md:text-base text-gray-600 mb-4 px-4">
                     {t('presskit.photos.description')}
                   </p>
-                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-left max-w-2xl mx-auto">
-                    <p className="text-sm text-gray-700">
-                      <strong>{t('presskit.photos.creditRequired')}</strong>
-                      <br />
+                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 md:p-6 text-left max-w-2xl mx-auto">
+                    <p className="text-sm md:text-base text-gray-700 leading-relaxed">
+                      <strong className="block mb-2">{t('presskit.photos.creditRequired')}</strong>
                       {t('presskit.photos.creditDescription')}
                     </p>
                   </div>
@@ -298,10 +297,10 @@ export default function PressKitPage() {
               {/* Biography Tab */}
               <TabsContent value="bio" className="space-y-8">
                 <div className="text-center mb-8">
-                  <h3 className="text-2xl font-bold mb-4">
+                  <h3 className="text-xl md:text-2xl font-bold mb-4">
                     {t('presskit.bio.title')}
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-sm md:text-base text-gray-600 px-4">
                     {t('presskit.bio.description')}
                   </p>
                 </div>
@@ -336,7 +335,7 @@ export default function PressKitPage() {
               {/* Achievements Tab */}
               <TabsContent value="achievements" className="space-y-8">
                 <div className="text-center mb-8">
-                  <h3 className="text-2xl font-bold mb-4">
+                  <h3 className="text-xl md:text-2xl font-bold mb-4">
                     {t('presskit.achievements.title')}
                   </h3>
                 </div>
@@ -365,10 +364,10 @@ export default function PressKitPage() {
               {/* Technical Tab */}
               <TabsContent value="technical" className="space-y-8">
                 <div className="text-center mb-8">
-                  <h3 className="text-2xl font-bold mb-4">
+                  <h3 className="text-xl md:text-2xl font-bold mb-4">
                     {t('presskit.technical.title')}
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-sm md:text-base text-gray-600 px-4">
                     {t('presskit.technical.description')}
                   </p>
                 </div>
