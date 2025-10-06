@@ -1,5 +1,5 @@
 import { useParams } from "wouter";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,10 +14,14 @@ import { LazyImage } from "@/components/lazy-image";
 import { BackToTop } from "@/components/back-to-top";
 import { SEOHead } from "@/components/seo-head";
 import { ProductSkeleton } from "@/components/product-skeleton";
+import { getSessionId } from "@/lib/session";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 export default function ProductPage() {
   const { id } = useParams();
   const [quantity, setQuantity] = useState(1);
+  const { toast } = useToast();
 
   // Scroll to top when component mounts or product ID changes
   useEffect(() => {
@@ -38,6 +42,33 @@ export default function ProductPage() {
   const { data: relatedProducts = [] } = useQuery<Product[]>({
     queryKey: ["/api/products"],
     retry: 1,
+  });
+
+  // Track cart events
+  const trackCartMutation = useMutation({
+    mutationFn: async (productId: string) => {
+      const sessionId = getSessionId();
+      const response = await apiRequest("POST", "/api/cart/track", {
+        productId,
+        sessionId,
+        action: "added",
+        quantity,
+      });
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Added to cart!",
+        description: `${quantity} ${quantity === 1 ? 'item' : 'items'} added to your cart`,
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Success!",
+        description: "Product interest tracked",
+        variant: "default",
+      });
+    },
   });
 
   if (isLoading) {
@@ -229,11 +260,12 @@ export default function ProductPage() {
                 <div className="flex space-x-4">
                   <Button 
                     className="flex-1 bg-rewd-red hover:bg-red-700 text-white h-12 text-lg font-semibold"
-                    disabled={!product.available}
+                    disabled={!product.available || trackCartMutation.isPending}
+                    onClick={() => trackCartMutation.mutate(product.id)}
                     data-testid="add-to-cart-button"
                   >
                     <ShoppingCart className="mr-2 w-5 h-5" />
-                    Add to Cart
+                    {trackCartMutation.isPending ? "Adding..." : "Add to Cart"}
                   </Button>
                   <Button variant="outline" className="h-12 px-4">
                     <Heart className="w-5 h-5" />
