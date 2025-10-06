@@ -12,7 +12,7 @@ import { insertProductSchema } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package } from "lucide-react";
+import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye } from "lucide-react";
 import type { Review, MerchSignup, Product, InsertProduct, Booking } from "@shared/schema";
 import AdminLogin from "@/components/admin-login";
 
@@ -56,6 +56,18 @@ export default function AdminPage() {
 
   const { data: bookings = [], isLoading: bookingsLoading, error: bookingsError } = useQuery<Booking[]>({
     queryKey: ["/api/bookings"],
+    retry: 1,
+    enabled: isAuthenticated,
+  });
+
+  // Fetch visitor statistics
+  const { data: visitStats, isLoading: statsLoading } = useQuery<{
+    totalVisits: number;
+    uniqueVisitors: number;
+    visitsByCountry: { country: string; count: number; countryCode: string | null }[];
+    recentVisits: any[];
+  }>({
+    queryKey: ["/api/admin/visit-stats"],
     retry: 1,
     enabled: isAuthenticated,
   });
@@ -372,6 +384,124 @@ export default function AdminPage() {
           <span className="text-sm text-gray-500 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full whitespace-nowrap" data-testid="app-version">
             v{APP_VERSION}
           </span>
+        </div>
+
+        {/* Visitor Statistics Section */}
+        <div className="mb-16">
+          <h2 className="text-3xl font-bold mb-8 text-center flex items-center justify-center gap-3" data-testid="statistics-title">
+            <BarChart3 className="w-8 h-8 text-rewd-red" />
+            📊 Visitor Statistics
+          </h2>
+          
+          {statsLoading ? (
+            <Card data-testid="stats-loading">
+              <CardContent className="p-6 text-center text-muted-foreground">
+                Loading statistics...
+              </CardContent>
+            </Card>
+          ) : !visitStats ? (
+            <Card data-testid="no-stats">
+              <CardContent className="p-6 text-center text-muted-foreground">
+                No visitor data yet.
+              </CardContent>
+            </Card>
+          ) : (
+            <>
+              {/* Overview Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <Card className="shadow-lg" data-testid="total-visits-card">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm text-muted-foreground mb-1">Total Visits</p>
+                        <p className="text-3xl font-bold text-rewd-red" data-testid="total-visits">
+                          {visitStats.totalVisits}
+                        </p>
+                      </div>
+                      <Eye className="w-12 h-12 text-rewd-red opacity-20" />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="shadow-lg" data-testid="unique-visitors-card">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm text-muted-foreground mb-1">Unique Visitors</p>
+                        <p className="text-3xl font-bold text-blue-600" data-testid="unique-visitors">
+                          {visitStats.uniqueVisitors}
+                        </p>
+                      </div>
+                      <Users className="w-12 h-12 text-blue-600 opacity-20" />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="shadow-lg" data-testid="countries-card">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm text-muted-foreground mb-1">Countries</p>
+                        <p className="text-3xl font-bold text-green-600" data-testid="countries-count">
+                          {visitStats.visitsByCountry.length}
+                        </p>
+                      </div>
+                      <Globe className="w-12 h-12 text-green-600 opacity-20" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Visits by Country */}
+              {visitStats.visitsByCountry.length > 0 && (
+                <Card className="shadow-lg" data-testid="countries-list">
+                  <CardHeader>
+                    <h3 className="font-bold text-lg flex items-center">
+                      <Globe className="w-5 h-5 mr-2 text-rewd-red" />
+                      Visits by Country
+                    </h3>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {visitStats.visitsByCountry.slice(0, 10).map((country, index) => (
+                        <div 
+                          key={index} 
+                          className="flex items-center justify-between p-3 bg-card rounded-lg hover:bg-muted/50 transition-colors"
+                          data-testid={`country-${index}`}
+                        >
+                          <div className="flex items-center gap-3">
+                            {country.countryCode && (
+                              <span className="text-2xl" data-testid={`flag-${index}`}>
+                                {String.fromCodePoint(...country.countryCode.split('').map(c => 127397 + c.charCodeAt(0)))}
+                              </span>
+                            )}
+                            <span className="font-medium" data-testid={`country-name-${index}`}>
+                              {country.country}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <div className="bg-rewd-red/10 px-3 py-1 rounded-full">
+                              <span className="text-rewd-red font-bold" data-testid={`country-count-${index}`}>
+                                {country.count}
+                              </span>
+                            </div>
+                            <div className="w-32 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                              <div 
+                                className="bg-rewd-red h-2 rounded-full transition-all"
+                                style={{ 
+                                  width: `${(country.count / visitStats.totalVisits) * 100}%` 
+                                }}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+            </>
+          )}
         </div>
         
         {!Array.isArray(pendingReviews) || pendingReviews.length === 0 ? (
