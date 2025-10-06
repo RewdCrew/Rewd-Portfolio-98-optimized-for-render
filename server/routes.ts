@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage, useDbStorage } from "./storage";
-import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema } from "@shared/schema";
+import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema } from "@shared/schema";
 import { initializeDatabase } from "./initialize-db";
 import { ObjectStorageService } from "./objectStorage";
 
@@ -563,6 +563,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error fetching visit stats:', error);
       res.status(500).json({ message: "Failed to fetch visit statistics" });
+    }
+  });
+
+  // Track cart event (public endpoint)
+  app.post("/api/cart/track", async (req, res) => {
+    try {
+      const cartEventData = insertCartEventSchema.parse(req.body);
+      const cartEvent = await storage.createCartEvent(cartEventData);
+      res.status(201).json({ message: "Cart event tracked" });
+    } catch (error: any) {
+      if (error.name === "ZodError") {
+        res.status(400).json({ message: "Invalid cart event data", errors: error.errors });
+      } else {
+        console.error('Error tracking cart event:', error);
+        res.status(500).json({ message: "Failed to track cart event" });
+      }
+    }
+  });
+
+  // Get cart analytics (admin endpoint)
+  app.get("/api/admin/cart-analytics", async (req, res) => {
+    try {
+      const analytics = await storage.getCartAnalytics();
+      res.json(analytics);
+    } catch (error) {
+      console.error('Error fetching cart analytics:', error);
+      res.status(500).json({ message: "Failed to fetch cart analytics" });
     }
   });
 
