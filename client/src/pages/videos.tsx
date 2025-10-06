@@ -178,17 +178,6 @@ export default function VideosPage() {
                 <div className="w-16 h-1 bg-gradient-to-r from-red-700 to-transparent"></div>
               </div>
             </div>
-            
-            
-            {/* Stats or Call to Action */}
-            <div className="flex justify-center gap-8 mt-12">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-rewd-red">{allVideos.length}</div>
-                <div className="text-gray-400 text-sm uppercase tracking-wider">
-                  {t('videos.count')}
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
