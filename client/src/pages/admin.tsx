@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertProductSchema } from "@shared/schema";
@@ -376,7 +377,7 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen bg-background dark:bg-rewd-black py-12">
-      <div className="container mx-auto px-4 max-w-4xl">
+      <div className="container mx-auto px-4 max-w-6xl">
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-4xl font-bold text-foreground flex-1 text-center" data-testid="admin-title">
             Review Admin
@@ -386,12 +387,44 @@ export default function AdminPage() {
           </span>
         </div>
 
-        {/* Visitor Statistics Section */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold mb-8 text-center flex items-center justify-center gap-3" data-testid="statistics-title">
-            <BarChart3 className="w-8 h-8 text-rewd-red" />
-            📊 Visitor Statistics
-          </h2>
+        <Tabs defaultValue="statistics" className="w-full">
+          <TabsList className="grid w-full grid-cols-6 mb-8">
+            <TabsTrigger value="statistics" className="flex items-center gap-2" data-testid="tab-statistics">
+              <BarChart3 className="w-4 h-4" />
+              Statistics
+            </TabsTrigger>
+            <TabsTrigger value="pending" className="flex items-center gap-2" data-testid="tab-pending">
+              <Star className="w-4 h-4" />
+              Pending ({pendingReviews.length})
+            </TabsTrigger>
+            <TabsTrigger value="products" className="flex items-center gap-2" data-testid="tab-products">
+              <Package className="w-4 h-4" />
+              Products
+            </TabsTrigger>
+            <TabsTrigger value="published" className="flex items-center gap-2" data-testid="tab-published">
+              <Check className="w-4 h-4" />
+              Published
+            </TabsTrigger>
+            <TabsTrigger value="emails" className="flex items-center gap-2" data-testid="tab-emails">
+              <Mail className="w-4 h-4" />
+              Emails
+            </TabsTrigger>
+            <TabsTrigger value="bookings" className="flex items-center gap-2 relative" data-testid="tab-bookings">
+              📅 Bookings
+              {unreadBookingsCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-rewd-red text-white text-xs px-1.5 py-0.5 rounded-full">
+                  {unreadBookingsCount}
+                </span>
+              )}
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Statistics Tab */}
+          <TabsContent value="statistics">
+            <h2 className="text-3xl font-bold mb-8 text-center flex items-center justify-center gap-3" data-testid="statistics-title">
+              <BarChart3 className="w-8 h-8 text-rewd-red" />
+              📊 Visitor Statistics
+            </h2>
           
           {statsLoading ? (
             <Card data-testid="stats-loading">
@@ -502,8 +535,10 @@ export default function AdminPage() {
               )}
             </>
           )}
-        </div>
-        
+          </TabsContent>
+
+          {/* Pending Reviews Tab */}
+          <TabsContent value="pending">
         {!Array.isArray(pendingReviews) || pendingReviews.length === 0 ? (
           <Card data-testid="no-pending-reviews">
             <CardContent className="p-6 text-center text-gray-500">
@@ -576,15 +611,16 @@ export default function AdminPage() {
             </div>
           </>
         )}
+          </TabsContent>
 
-        {/* Products Section */}
-        <div className="mt-16">
-          <div className="flex justify-between items-center mb-8">
-            <h2 className="text-3xl font-bold text-center" data-testid="products-title">
-              📦 Merch Products
-            </h2>
-            <ProductModal onSubmit={createProductMutation.mutate} />
-          </div>
+          {/* Products Tab */}
+          <TabsContent value="products">
+            <div className="flex justify-between items-center mb-8">
+              <h2 className="text-3xl font-bold text-center" data-testid="products-title">
+                📦 Merch Products
+              </h2>
+              <ProductModal onSubmit={createProductMutation.mutate} />
+            </div>
           
           {productsLoading ? (
             <Card data-testid="products-loading">
@@ -641,13 +677,13 @@ export default function AdminPage() {
               ))}
             </div>
           )}
-        </div>
+          </TabsContent>
 
-        {/* Approved Reviews Section */}
-        <div className="mt-16">
-          <h2 className="text-3xl font-bold mb-8 text-center" data-testid="approved-reviews-title">
-            ✅ Published Reviews
-          </h2>
+          {/* Published Reviews Tab */}
+          <TabsContent value="published">
+            <h2 className="text-3xl font-bold mb-8 text-center" data-testid="approved-reviews-title">
+              ✅ Published Reviews
+            </h2>
           
           {approvedLoading ? (
             <Card data-testid="approved-loading">
@@ -721,13 +757,13 @@ export default function AdminPage() {
               </div>
             </>
           )}
-        </div>
+          </TabsContent>
 
-        {/* Merch Signups Section */}
-        <div className="mt-16">
-          <h2 className="text-3xl font-bold mb-8 text-center" data-testid="merch-signups-title">
-            📧 Merch Email List
-          </h2>
+          {/* Emails Tab */}
+          <TabsContent value="emails">
+            <h2 className="text-3xl font-bold mb-8 text-center" data-testid="merch-signups-title">
+              📧 Merch Email List
+            </h2>
           
           {merchLoading ? (
             <Card data-testid="merch-loading">
@@ -811,20 +847,20 @@ export default function AdminPage() {
               </Card>
             </>
           )}
-        </div>
+          </TabsContent>
 
-        {/* Bookings Section */}
-        <div className="mt-16">
-          <div className="flex justify-center items-center gap-4 mb-8">
-            <h2 className="text-3xl font-bold text-center" data-testid="bookings-title">
-              📅 Booking Requests
-            </h2>
-            {unreadBookingsCount > 0 && (
-              <span className="bg-rewd-red text-white px-3 py-1 rounded-full text-sm font-bold animate-pulse" data-testid="unread-bookings-badge">
-                {unreadBookingsCount} New
-              </span>
-            )}
-          </div>
+          {/* Bookings Tab */}
+          <TabsContent value="bookings">
+            <div className="flex justify-center items-center gap-4 mb-8">
+              <h2 className="text-3xl font-bold text-center" data-testid="bookings-title">
+                📅 Booking Requests
+              </h2>
+              {unreadBookingsCount > 0 && (
+                <span className="bg-rewd-red text-white px-3 py-1 rounded-full text-sm font-bold animate-pulse" data-testid="unread-bookings-badge">
+                  {unreadBookingsCount} New
+                </span>
+              )}
+            </div>
           
           {bookingsLoading ? (
             <Card data-testid="bookings-loading">
@@ -990,7 +1026,8 @@ export default function AdminPage() {
               </div>
             </>
           )}
-        </div>
+          </TabsContent>
+        </Tabs>
         
         <div className="mt-12 text-center space-x-4">
           <Button
