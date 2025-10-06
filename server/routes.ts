@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage, useDbStorage } from "./storage";
-import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema } from "@shared/schema";
+import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema } from "@shared/schema";
 import { initializeDatabase } from "./initialize-db";
 import { ObjectStorageService } from "./objectStorage";
 
@@ -536,6 +536,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error deleting video:', error);
       res.status(500).json({ message: "Failed to delete video" });
+    }
+  });
+
+  // Track visitor (public endpoint)
+  app.post("/api/track-visit", async (req, res) => {
+    try {
+      const visitData = insertVisitSchema.parse(req.body);
+      const visit = await storage.createVisit(visitData);
+      res.status(201).json({ message: "Visit tracked" });
+    } catch (error: any) {
+      if (error.name === "ZodError") {
+        res.status(400).json({ message: "Invalid visit data", errors: error.errors });
+      } else {
+        console.error('Error tracking visit:', error);
+        res.status(500).json({ message: "Failed to track visit" });
+      }
+    }
+  });
+
+  // Get visitor statistics (admin endpoint)
+  app.get("/api/admin/visit-stats", async (req, res) => {
+    try {
+      const stats = await storage.getVisitStats();
+      res.json(stats);
+    } catch (error) {
+      console.error('Error fetching visit stats:', error);
+      res.status(500).json({ message: "Failed to fetch visit statistics" });
     }
   });
 
