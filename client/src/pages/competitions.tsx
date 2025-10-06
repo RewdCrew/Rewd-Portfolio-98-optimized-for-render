@@ -94,7 +94,18 @@ export default function CompetitionsPage() {
           {/* Section Background */}
           <div className="absolute inset-0 bg-gradient-to-br from-gray-900/90 via-black/80 to-rewd-black/90"></div>
           
-          <div className="container mx-auto px-4 relative z-10">
+          {/* Coming Soon Overlay Banner */}
+          <div className="absolute top-0 left-0 right-0 bg-gradient-to-r from-yellow-500/90 to-rewd-red/90 py-4 z-20 shadow-2xl">
+            <div className="container mx-auto px-4">
+              <p className="text-center text-white font-bold text-2xl md:text-3xl uppercase tracking-wider flex items-center justify-center gap-3">
+                <Trophy className="w-8 h-8" />
+                Coming Soon
+                <Trophy className="w-8 h-8" />
+              </p>
+            </div>
+          </div>
+          
+          <div className="container mx-auto px-4 relative z-10 pt-16">
             <div className="text-center max-w-4xl mx-auto">
               {/* Main Content */}
               <div className="mb-16">
