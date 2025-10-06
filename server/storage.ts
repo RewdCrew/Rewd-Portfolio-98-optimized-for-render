@@ -5,7 +5,8 @@ import {
   type Product, type InsertProduct,
   type Booking, type InsertBooking,
   type Competition, type InsertCompetition,
-  type Video, type InsertVideo
+  type Video, type InsertVideo,
+  type Visit, type InsertVisit
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -50,6 +51,15 @@ export interface IStorage {
   createVideo(video: InsertVideo): Promise<Video>;
   updateVideo(id: string, video: Partial<InsertVideo>): Promise<Video | undefined>;
   deleteVideo(id: string): Promise<boolean>;
+
+  // Visit tracking methods
+  createVisit(visit: InsertVisit): Promise<Visit>;
+  getVisitStats(): Promise<{
+    totalVisits: number;
+    uniqueVisitors: number;
+    visitsByCountry: { country: string; count: number; countryCode: string | null }[];
+    recentVisits: Visit[];
+  }>;
 }
 
 export class MemStorage implements IStorage {
@@ -60,6 +70,7 @@ export class MemStorage implements IStorage {
   private bookings: Map<string, Booking>;
   private competitions: Map<string, Competition>;
   private videos: Map<string, Video>;
+  private visits: Map<string, Visit>;
 
   constructor() {
     this.users = new Map();
@@ -69,6 +80,7 @@ export class MemStorage implements IStorage {
     this.bookings = new Map();
     this.competitions = new Map();
     this.videos = new Map();
+    this.visits = new Map();
     console.log('📦 Memory storage initialized - data will persist during app runtime');
     this.initializeSampleData();
   }
@@ -460,6 +472,60 @@ export class MemStorage implements IStorage {
 
   async deleteVideo(id: string): Promise<boolean> {
     return this.videos.delete(id);
+  }
+
+  // Visit tracking methods
+  async createVisit(insertVisit: InsertVisit): Promise<Visit> {
+    const id = randomUUID();
+    const now = new Date();
+    const visit: Visit = {
+      ...insertVisit,
+      id,
+      ipAddress: insertVisit.ipAddress ?? null,
+      country: insertVisit.country ?? null,
+      countryCode: insertVisit.countryCode ?? null,
+      city: insertVisit.city ?? null,
+      userAgent: insertVisit.userAgent ?? null,
+      createdAt: now,
+    };
+    this.visits.set(id, visit);
+    return visit;
+  }
+
+  async getVisitStats(): Promise<{
+    totalVisits: number;
+    uniqueVisitors: number;
+    visitsByCountry: { country: string; count: number; countryCode: string | null }[];
+    recentVisits: Visit[];
+  }> {
+    const allVisits = Array.from(this.visits.values());
+    
+    // Count unique IPs
+    const uniqueIPs = new Set(allVisits.filter(v => v.ipAddress).map(v => v.ipAddress));
+    
+    // Group by country
+    const countryMap = new Map<string, { count: number; countryCode: string | null }>();
+    allVisits.forEach(visit => {
+      const country = visit.country || 'Unknown';
+      const existing = countryMap.get(country) || { count: 0, countryCode: visit.countryCode };
+      countryMap.set(country, { count: existing.count + 1, countryCode: existing.countryCode });
+    });
+    
+    const visitsByCountry = Array.from(countryMap.entries())
+      .map(([country, data]) => ({ country, count: data.count, countryCode: data.countryCode }))
+      .sort((a, b) => b.count - a.count);
+    
+    // Get recent visits (last 50)
+    const recentVisits = allVisits
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      .slice(0, 50);
+    
+    return {
+      totalVisits: allVisits.length,
+      uniqueVisitors: uniqueIPs.size,
+      visitsByCountry,
+      recentVisits,
+    };
   }
 }
 

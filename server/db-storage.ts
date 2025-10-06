@@ -5,14 +5,15 @@ import { eq, asc, inArray } from 'drizzle-orm';
 import { randomUUID } from 'crypto';
 import { Pool } from 'pg';
 import { 
-  users, reviews, merchSignups, products, bookings, competitions, videos,
+  users, reviews, merchSignups, products, bookings, competitions, videos, visits,
   type User, type InsertUser, 
   type Review, type InsertReview, 
   type MerchSignup, type InsertMerchSignup, 
   type Product, type InsertProduct,
   type Booking, type InsertBooking,
   type Competition, type InsertCompetition,
-  type Video, type InsertVideo
+  type Video, type InsertVideo,
+  type Visit, type InsertVisit
 } from "@shared/schema";
 import { IStorage } from './storage';
 
@@ -280,5 +281,48 @@ export class DbStorage implements IStorage {
   async deleteVideo(id: string): Promise<boolean> {
     const result = await this.db.delete(videos).where(eq(videos.id, id));
     return result.rowCount !== null && result.rowCount > 0;
+  }
+
+  // Visit tracking methods
+  async createVisit(visit: InsertVisit): Promise<Visit> {
+    const result = await this.db.insert(visits).values(visit).returning();
+    return result[0];
+  }
+
+  async getVisitStats(): Promise<{
+    totalVisits: number;
+    uniqueVisitors: number;
+    visitsByCountry: { country: string; count: number; countryCode: string | null }[];
+    recentVisits: Visit[];
+  }> {
+    // Get all visits
+    const allVisits = await this.db.select().from(visits);
+    
+    // Count unique IPs
+    const uniqueIPs = new Set(allVisits.filter(v => v.ipAddress).map(v => v.ipAddress));
+    
+    // Group by country manually
+    const countryMap = new Map<string, { count: number; countryCode: string | null }>();
+    allVisits.forEach(visit => {
+      const country = visit.country || 'Unknown';
+      const existing = countryMap.get(country) || { count: 0, countryCode: visit.countryCode };
+      countryMap.set(country, { count: existing.count + 1, countryCode: existing.countryCode });
+    });
+    
+    const visitsByCountry = Array.from(countryMap.entries())
+      .map(([country, data]) => ({ country, count: data.count, countryCode: data.countryCode }))
+      .sort((a, b) => b.count - a.count);
+    
+    // Get recent visits
+    const recentVisits = allVisits
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      .slice(0, 50);
+    
+    return {
+      totalVisits: allVisits.length,
+      uniqueVisitors: uniqueIPs.size,
+      visitsByCountry,
+      recentVisits,
+    };
   }
 }
