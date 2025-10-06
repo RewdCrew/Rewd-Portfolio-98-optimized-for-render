@@ -148,6 +148,21 @@ export const insertVisitSchema = createInsertSchema(visits).omit({
   createdAt: true,
 });
 
+// Cart tracking schema
+export const cartEvents = pgTable("cart_events", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  productId: varchar("product_id").notNull().references(() => products.id),
+  sessionId: text("session_id").notNull(), // browser session ID
+  action: text("action").notNull(), // "added", "removed"
+  quantity: integer("quantity").default(1).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertCartEventSchema = createInsertSchema(cartEvents).omit({
+  id: true,
+  createdAt: true,
+});
+
 export type InsertBooking = z.infer<typeof insertBookingSchema>;
 export type Booking = typeof bookings.$inferSelect;
 export type InsertCompetition = z.infer<typeof insertCompetitionSchema>;
@@ -156,3 +171,5 @@ export type InsertVideo = z.infer<typeof insertVideoSchema>;
 export type Video = typeof videos.$inferSelect;
 export type InsertVisit = z.infer<typeof insertVisitSchema>;
 export type Visit = typeof visits.$inferSelect;
+export type InsertCartEvent = z.infer<typeof insertCartEventSchema>;
+export type CartEvent = typeof cartEvents.$inferSelect;
