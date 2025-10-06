@@ -222,17 +222,17 @@ export default function PortfolioSection() {
               </div>
 
               {/* Carousel Container */}
-              <div className="relative w-full max-w-7xl h-[80vh] flex items-center justify-center overflow-hidden px-20">
+              <div className="relative w-full max-w-7xl h-[80vh] flex items-center justify-center overflow-hidden px-4 md:px-20">
                 {/* Previous Arrow */}
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     goToPrevious();
                   }}
-                  className="absolute left-4 z-20 bg-rewd-red/80 hover:bg-rewd-red text-white p-3 rounded-full transition-all duration-300"
+                  className="absolute left-2 md:left-4 z-20 bg-rewd-red/80 hover:bg-rewd-red text-white p-2 md:p-3 rounded-full transition-all duration-300"
                   data-testid="modal-prev-button"
                 >
-                  <ChevronLeft className="w-6 h-6" />
+                  <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
                 </button>
 
                 {/* Next Arrow */}
@@ -241,10 +241,10 @@ export default function PortfolioSection() {
                     e.stopPropagation();
                     goToNext();
                   }}
-                  className="absolute right-4 z-20 bg-rewd-red/80 hover:bg-rewd-red text-white p-3 rounded-full transition-all duration-300"
+                  className="absolute right-2 md:right-4 z-20 bg-rewd-red/80 hover:bg-rewd-red text-white p-2 md:p-3 rounded-full transition-all duration-300"
                   data-testid="modal-next-button"
                 >
-                  <ChevronRight className="w-6 h-6" />
+                  <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
                 </button>
 
                 {/* Images Carousel - Smooth Sliding */}
@@ -266,22 +266,22 @@ export default function PortfolioSection() {
                       <img
                         src={portfolioImages[selectedImage].src}
                         alt={portfolioImages[selectedImage].alt}
-                        className="max-w-[50vw] max-h-[60vh] object-contain rounded-lg shadow-2xl"
+                        className="max-w-[90vw] md:max-w-[50vw] max-h-[50vh] md:max-h-[60vh] object-contain rounded-lg shadow-2xl"
                         data-testid="modal-image"
                         draggable={false}
                         onLoad={() => handleImageLoad(selectedImage)}
                       />
                       
                       {/* Image Info */}
-                      <div className="mt-6 text-center max-w-2xl">
-                        <h3 className="text-2xl font-bold text-white mb-2" data-testid="modal-title">
+                      <div className="mt-4 md:mt-6 text-center max-w-2xl px-4">
+                        <h3 className="text-xl md:text-2xl font-bold text-white mb-2" data-testid="modal-title">
                           {portfolioImages[selectedImage].title}
                         </h3>
-                        <p className="text-gray-300 mb-1" data-testid="modal-location">
+                        <p className="text-sm md:text-base text-gray-300 mb-1" data-testid="modal-location">
                           {portfolioImages[selectedImage].location}
                         </p>
                         {portfolioImages[selectedImage].photographer && (
-                          <p className="text-sm text-gray-400" data-testid="modal-photographer">
+                          <p className="text-xs md:text-sm text-gray-400" data-testid="modal-photographer">
                             Photo by: {portfolioImages[selectedImage].photographer}
                           </p>
                         )}
@@ -289,8 +289,8 @@ export default function PortfolioSection() {
                     </motion.div>
                   </AnimatePresence>
                   
-                  {/* Side Preview Images */}
-                  <div className="absolute left-8 top-1/2 -translate-y-1/2 opacity-30 hover:opacity-50 transition-opacity cursor-pointer"
+                  {/* Side Preview Images - Hidden on mobile */}
+                  <div className="hidden md:block absolute left-8 top-1/2 -translate-y-1/2 opacity-30 hover:opacity-50 transition-opacity cursor-pointer"
                     onClick={(e) => {
                       e.stopPropagation();
                       goToPrevious();
@@ -304,7 +304,7 @@ export default function PortfolioSection() {
                     />
                   </div>
                   
-                  <div className="absolute right-8 top-1/2 -translate-y-1/2 opacity-30 hover:opacity-50 transition-opacity cursor-pointer"
+                  <div className="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 opacity-30 hover:opacity-50 transition-opacity cursor-pointer"
                     onClick={(e) => {
                       e.stopPropagation();
                       goToNext();
