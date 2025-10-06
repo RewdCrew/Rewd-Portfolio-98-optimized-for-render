@@ -74,6 +74,18 @@ export default function AdminPage() {
     enabled: isAuthenticated,
   });
 
+  // Fetch cart analytics
+  const { data: cartAnalytics, isLoading: cartLoading } = useQuery<{
+    totalAddedToCart: number;
+    uniqueSessions: number;
+    popularProducts: { productId: string; productName: string; timesAdded: number }[];
+    recentCartEvents: any[];
+  }>({
+    queryKey: ["/api/admin/cart-analytics"],
+    retry: 1,
+    enabled: isAuthenticated,
+  });
+
   // Calculate unread bookings count
   const unreadBookingsCount = bookings.filter(booking => !booking.isRead).length;
 
@@ -579,6 +591,92 @@ export default function AdminPage() {
                   </Card>
                 )}
               </div>
+
+              {/* Cart Analytics Section */}
+              {!cartLoading && cartAnalytics && (
+                <>
+                  <div className="mt-12">
+                    <h2 className="text-2xl font-bold mb-6 flex items-center">
+                      <ShoppingCart className="w-6 h-6 mr-2 text-rewd-red" />
+                      Shopping Cart Analytics
+                    </h2>
+                  </div>
+
+                  {/* Cart Overview Cards */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <Card className="shadow-lg" data-testid="total-cart-items-card">
+                      <CardContent className="p-6">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="text-sm text-muted-foreground mb-1">Items Added to Cart</p>
+                            <p className="text-3xl font-bold text-rewd-red" data-testid="total-cart-items">
+                              {cartAnalytics.totalAddedToCart}
+                            </p>
+                          </div>
+                          <ShoppingCart className="w-12 h-12 text-rewd-red opacity-20" />
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="shadow-lg" data-testid="unique-cart-sessions-card">
+                      <CardContent className="p-6">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="text-sm text-muted-foreground mb-1">Unique Shoppers</p>
+                            <p className="text-3xl font-bold text-purple-600" data-testid="unique-cart-sessions">
+                              {cartAnalytics.uniqueSessions}
+                            </p>
+                          </div>
+                          <Users className="w-12 h-12 text-purple-600 opacity-20" />
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Popular Products */}
+                  {cartAnalytics.popularProducts.length > 0 && (
+                    <Card className="shadow-lg" data-testid="popular-products-list">
+                      <CardHeader>
+                        <h3 className="font-bold text-lg flex items-center">
+                          🔥 Most Added Products
+                        </h3>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          {cartAnalytics.popularProducts.map((product, index) => (
+                            <div 
+                              key={index} 
+                              className="flex items-center justify-between p-3 bg-card rounded-lg hover:bg-muted/50 transition-colors"
+                              data-testid={`popular-product-${index}`}
+                            >
+                              <div className="flex-1">
+                                <span className="font-medium" data-testid={`product-name-${index}`}>
+                                  {product.productName}
+                                </span>
+                              </div>
+                              <div className="flex items-center gap-3">
+                                <div className="bg-purple-600/10 px-3 py-1 rounded-full">
+                                  <span className="text-purple-600 font-bold" data-testid={`product-times-added-${index}`}>
+                                    {product.timesAdded}
+                                  </span>
+                                </div>
+                                <div className="w-32 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                  <div 
+                                    className="bg-purple-600 h-2 rounded-full transition-all"
+                                    style={{ 
+                                      width: `${(product.timesAdded / cartAnalytics.totalAddedToCart) * 100}%` 
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+                </>
+              )}
             </>
           )}
           </TabsContent>
