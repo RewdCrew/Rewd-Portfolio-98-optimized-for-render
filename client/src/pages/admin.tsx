@@ -13,7 +13,7 @@ import { insertProductSchema } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye } from "lucide-react";
+import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye, ShoppingCart } from "lucide-react";
 import type { Review, MerchSignup, Product, InsertProduct, Booking } from "@shared/schema";
 import AdminLogin from "@/components/admin-login";
 
