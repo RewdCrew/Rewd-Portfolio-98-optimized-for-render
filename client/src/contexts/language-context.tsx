@@ -67,7 +67,7 @@ const translations: Record<Language, Record<string, string>> = {
     'navigation.pressKit': 'Press Kit',
     'navigation.booking': 'Booking',
     'navigation.reviews': 'Reviews',
-    'navigation.merch': 'Merch',
+    'navigation.merch': 'Apparel',
     
     // Hero Section
     'hero.name': 'Vincent Söder Willhans',
@@ -259,7 +259,7 @@ const translations: Record<Language, Record<string, string>> = {
     'navigation.pressKit': 'Presskit',
     'navigation.booking': 'Bokning',
     'navigation.reviews': 'Recensioner',
-    'navigation.merch': 'Merch',
+    'navigation.merch': 'Kläder',
     
     // Hero Section
     'hero.name': 'Vincent Söder Willhans',
@@ -451,7 +451,7 @@ const translations: Record<Language, Record<string, string>> = {
     'navigation.pressKit': 'Kit de Prensa',
     'navigation.booking': 'Reservas',
     'navigation.reviews': 'Reseñas',
-    'navigation.merch': 'Merch',
+    'navigation.merch': 'Ropa',
     
     // Hero Section
     'hero.name': 'Vincent Söder Willhans',
@@ -549,7 +549,7 @@ const translations: Record<Language, Record<string, string>> = {
     'navigation.pressKit': 'Dossier de Presse',
     'navigation.booking': 'Réservation',
     'navigation.reviews': 'Avis',
-    'navigation.merch': 'Merch',
+    'navigation.merch': 'Vêtements',
     
     // Hero Section
     'hero.name': 'Vincent Söder Willhans',
@@ -647,7 +647,7 @@ const translations: Record<Language, Record<string, string>> = {
     'navigation.pressKit': 'Pressekit',
     'navigation.booking': 'Buchung',
     'navigation.reviews': 'Bewertungen',
-    'navigation.merch': 'Merch',
+    'navigation.merch': 'Bekleidung',
     
     // Hero Section
     'hero.name': 'Vincent Söder Willhans',
@@ -745,7 +745,7 @@ const translations: Record<Language, Record<string, string>> = {
     'navigation.pressKit': 'Kit de Imprensa',
     'navigation.booking': 'Reservas',
     'navigation.reviews': 'Avaliações',
-    'navigation.merch': 'Merch',
+    'navigation.merch': 'Vestuário',
     
     // Hero Section
     'hero.name': 'Vincent Söder Willhans',
@@ -843,7 +843,7 @@ const translations: Record<Language, Record<string, string>> = {
     'navigation.pressKit': 'プレスキット',
     'navigation.booking': '予約',
     'navigation.reviews': 'レビュー',
-    'navigation.merch': 'グッズ',
+    'navigation.merch': 'アパレル',
     
     // Hero Section
     'hero.name': 'Vincent Söder Willhans',
@@ -941,7 +941,7 @@ const translations: Record<Language, Record<string, string>> = {
     'navigation.pressKit': 'Пресс-кит',
     'navigation.booking': 'Бронирование',
     'navigation.reviews': 'Отзывы',
-    'navigation.merch': 'Мерч',
+    'navigation.merch': 'Одежда',
     
     // Hero Section
     'hero.name': 'Vincent Söder Willhans',
@@ -1039,7 +1039,7 @@ const translations: Record<Language, Record<string, string>> = {
     'navigation.pressKit': '媒体资料',
     'navigation.booking': '预订',
     'navigation.reviews': '评价',
-    'navigation.merch': '商品',
+    'navigation.merch': '服装',
     
     // Hero Section
     'hero.name': 'Vincent Söder Willhans',
