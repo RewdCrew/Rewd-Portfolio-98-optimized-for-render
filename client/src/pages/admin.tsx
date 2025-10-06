@@ -66,6 +66,7 @@ export default function AdminPage() {
     totalVisits: number;
     uniqueVisitors: number;
     visitsByCountry: { country: string; count: number; countryCode: string | null }[];
+    visitsByCity: { city: string; country: string; count: number }[];
     recentVisits: any[];
   }>({
     queryKey: ["/api/admin/visit-stats"],
@@ -486,53 +487,98 @@ export default function AdminPage() {
               </div>
 
               {/* Visits by Country */}
-              {visitStats.visitsByCountry.length > 0 && (
-                <Card className="shadow-lg" data-testid="countries-list">
-                  <CardHeader>
-                    <h3 className="font-bold text-lg flex items-center">
-                      <Globe className="w-5 h-5 mr-2 text-rewd-red" />
-                      Visits by Country
-                    </h3>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      {visitStats.visitsByCountry.slice(0, 10).map((country, index) => (
-                        <div 
-                          key={index} 
-                          className="flex items-center justify-between p-3 bg-card rounded-lg hover:bg-muted/50 transition-colors"
-                          data-testid={`country-${index}`}
-                        >
-                          <div className="flex items-center gap-3">
-                            {country.countryCode && (
-                              <span className="text-2xl" data-testid={`flag-${index}`}>
-                                {String.fromCodePoint(...country.countryCode.split('').map(c => 127397 + c.charCodeAt(0)))}
-                              </span>
-                            )}
-                            <span className="font-medium" data-testid={`country-name-${index}`}>
-                              {country.country}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-3">
-                            <div className="bg-rewd-red/10 px-3 py-1 rounded-full">
-                              <span className="text-rewd-red font-bold" data-testid={`country-count-${index}`}>
-                                {country.count}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {visitStats.visitsByCountry.length > 0 && (
+                  <Card className="shadow-lg" data-testid="countries-list">
+                    <CardHeader>
+                      <h3 className="font-bold text-lg flex items-center">
+                        <Globe className="w-5 h-5 mr-2 text-rewd-red" />
+                        Visits by Country
+                      </h3>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {visitStats.visitsByCountry.slice(0, 10).map((country, index) => (
+                          <div 
+                            key={index} 
+                            className="flex items-center justify-between p-3 bg-card rounded-lg hover:bg-muted/50 transition-colors"
+                            data-testid={`country-${index}`}
+                          >
+                            <div className="flex items-center gap-3">
+                              {country.countryCode && (
+                                <span className="text-2xl" data-testid={`flag-${index}`}>
+                                  {String.fromCodePoint(...country.countryCode.split('').map(c => 127397 + c.charCodeAt(0)))}
+                                </span>
+                              )}
+                              <span className="font-medium" data-testid={`country-name-${index}`}>
+                                {country.country}
                               </span>
                             </div>
-                            <div className="w-32 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                              <div 
-                                className="bg-rewd-red h-2 rounded-full transition-all"
-                                style={{ 
-                                  width: `${(country.count / visitStats.totalVisits) * 100}%` 
-                                }}
-                              />
+                            <div className="flex items-center gap-3">
+                              <div className="bg-rewd-red/10 px-3 py-1 rounded-full">
+                                <span className="text-rewd-red font-bold" data-testid={`country-count-${index}`}>
+                                  {country.count}
+                                </span>
+                              </div>
+                              <div className="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div 
+                                  className="bg-rewd-red h-2 rounded-full transition-all"
+                                  style={{ 
+                                    width: `${(country.count / visitStats.totalVisits) * 100}%` 
+                                  }}
+                                />
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* Visits by City */}
+                {visitStats.visitsByCity.length > 0 && (
+                  <Card className="shadow-lg" data-testid="cities-list">
+                    <CardHeader>
+                      <h3 className="font-bold text-lg flex items-center">
+                        📍 Visits by City
+                      </h3>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {visitStats.visitsByCity.slice(0, 10).map((city, index) => (
+                          <div 
+                            key={index} 
+                            className="flex items-center justify-between p-3 bg-card rounded-lg hover:bg-muted/50 transition-colors"
+                            data-testid={`city-${index}`}
+                          >
+                            <div className="flex-1">
+                              <span className="font-medium" data-testid={`city-name-${index}`}>
+                                {city.city}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <div className="bg-blue-600/10 px-3 py-1 rounded-full">
+                                <span className="text-blue-600 font-bold" data-testid={`city-count-${index}`}>
+                                  {city.count}
+                                </span>
+                              </div>
+                              <div className="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div 
+                                  className="bg-blue-600 h-2 rounded-full transition-all"
+                                  style={{ 
+                                    width: `${(city.count / visitStats.totalVisits) * 100}%` 
+                                  }}
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+              </div>
             </>
           )}
           </TabsContent>

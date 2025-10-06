@@ -293,6 +293,7 @@ export class DbStorage implements IStorage {
     totalVisits: number;
     uniqueVisitors: number;
     visitsByCountry: { country: string; count: number; countryCode: string | null }[];
+    visitsByCity: { city: string; country: string; count: number }[];
     recentVisits: Visit[];
   }> {
     // Get all visits
@@ -313,6 +314,20 @@ export class DbStorage implements IStorage {
       .map(([country, data]) => ({ country, count: data.count, countryCode: data.countryCode }))
       .sort((a, b) => b.count - a.count);
     
+    // Group by city
+    const cityMap = new Map<string, { country: string; count: number }>();
+    allVisits.forEach(visit => {
+      if (visit.city) {
+        const key = `${visit.city}, ${visit.country || 'Unknown'}`;
+        const existing = cityMap.get(key) || { country: visit.country || 'Unknown', count: 0 };
+        cityMap.set(key, { country: existing.country, count: existing.count + 1 });
+      }
+    });
+    
+    const visitsByCity = Array.from(cityMap.entries())
+      .map(([city, data]) => ({ city, country: data.country, count: data.count }))
+      .sort((a, b) => b.count - a.count);
+    
     // Get recent visits
     const recentVisits = allVisits
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
@@ -322,6 +337,7 @@ export class DbStorage implements IStorage {
       totalVisits: allVisits.length,
       uniqueVisitors: uniqueIPs.size,
       visitsByCountry,
+      visitsByCity,
       recentVisits,
     };
   }
