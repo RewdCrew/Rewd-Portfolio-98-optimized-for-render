@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Download, Camera, FileText, Music, Video, Award, Users, Calendar } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Download, Camera, FileText, Music, Video, Award, Users, Calendar, Lock } from 'lucide-react';
 import Navigation from '@/components/navigation';
 import Footer from '@/components/footer';
 import { BackToTop } from '@/components/back-to-top';
@@ -8,11 +8,34 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
 import { useLanguage } from '@/hooks/use-language';
 
 export default function PressKitPage() {
   const { t } = useLanguage();
   const [downloadingAsset, setDownloadingAsset] = useState<string | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+
+  // Check if already authenticated
+  useEffect(() => {
+    const auth = localStorage.getItem('presskit_authenticated');
+    if (auth === 'true') {
+      setIsAuthenticated(true);
+    }
+  }, []);
+
+  const handlePasswordSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (password === 'presskit-access') {
+      localStorage.setItem('presskit_authenticated', 'true');
+      setIsAuthenticated(true);
+      setError('');
+    } else {
+      setError('Incorrect password');
+    }
+  };
 
   const handleDownload = async (url: string, filename: string) => {
     setDownloadingAsset(filename);
@@ -148,6 +171,71 @@ export default function PressKitPage() {
       content: 'presskit.bio.comingSoon'
     }
   ];
+
+  // Show password gate if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-background dark:bg-rewd-black">
+        <SEOHead 
+          title="Press Kit Access"
+          description="Access to REWD's press kit"
+        />
+        <Navigation />
+        
+        <main className="pt-20">
+          <div className="container mx-auto px-4 max-w-md py-20">
+            <Card className="shadow-2xl">
+              <CardHeader className="text-center pb-4">
+                <div className="mx-auto w-16 h-16 bg-rewd-red rounded-full flex items-center justify-center mb-4">
+                  <Lock className="w-8 h-8 text-white" />
+                </div>
+                <CardTitle className="text-2xl font-bold">Press Kit Access</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-sm text-gray-700">
+                  <p className="leading-relaxed">
+                    Access to the press kit is available upon request. Please email me and specify how you plan to use the materials.
+                  </p>
+                </div>
+                
+                <form onSubmit={handlePasswordSubmit} className="space-y-4">
+                  <div>
+                    <label htmlFor="password" className="block text-sm font-medium mb-2">
+                      Password
+                    </label>
+                    <Input
+                      id="password"
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Enter access password"
+                      className="w-full"
+                      data-testid="presskit-password-input"
+                    />
+                    {error && (
+                      <p className="text-red-600 text-sm mt-2" data-testid="presskit-error">
+                        {error}
+                      </p>
+                    )}
+                  </div>
+                  
+                  <Button 
+                    type="submit" 
+                    className="w-full bg-rewd-red hover:bg-red-700"
+                    data-testid="presskit-submit-button"
+                  >
+                    Access Press Kit
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+        </main>
+        
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background dark:bg-rewd-black">
