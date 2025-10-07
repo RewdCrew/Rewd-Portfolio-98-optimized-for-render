@@ -25,6 +25,7 @@ const bookingSchema = z.object({
   eventType: z.string().min(1, 'Please select an event type'),
   eventDate: z.string().min(1, 'Please select a date'),
   duration: z.string().min(1, 'Please select duration'),
+  customDuration: z.string().optional(),
   location: z.string().min(3, 'Location must be at least 3 characters'),
   description: z.string().optional(),
   budget: z.string().optional(),
@@ -36,6 +37,7 @@ export default function BookingPage() {
   const { t } = useLanguage();
   const { toast } = useToast();
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [showCustomDuration, setShowCustomDuration] = useState(false);
 
   const form = useForm<BookingForm>({
     resolver: zodResolver(bookingSchema),
@@ -46,6 +48,7 @@ export default function BookingPage() {
       eventType: '',
       eventDate: '',
       duration: '',
+      customDuration: '',
       location: '',
       description: '',
       budget: '',
@@ -54,10 +57,11 @@ export default function BookingPage() {
 
   const mutation = useMutation({
     mutationFn: async (data: BookingForm) => {
+      const finalDuration = data.duration === 'custom' ? data.customDuration : data.duration;
       const bookingData = {
         ...data,
         eventDate: data.eventDate, // Send as string, backend will convert
-        duration: data.duration, // Send as string, backend will convert
+        duration: finalDuration, // Send as string, backend will convert
         budget: data.budget || undefined,
       };
       return apiRequest('POST', '/api/bookings', bookingData);
@@ -266,7 +270,13 @@ export default function BookingPage() {
                           render={({ field }) => (
                             <FormItem>
                               <FormLabel>{t('booking.form.duration')}</FormLabel>
-                              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <Select 
+                                onValueChange={(value) => {
+                                  field.onChange(value);
+                                  setShowCustomDuration(value === 'custom');
+                                }} 
+                                defaultValue={field.value}
+                              >
                                 <FormControl>
                                   <SelectTrigger data-testid="select-duration">
                                     <SelectValue placeholder={t('booking.form.selectDuration')} />
@@ -285,6 +295,28 @@ export default function BookingPage() {
                           )}
                         />
                       </div>
+
+                      {showCustomDuration && (
+                        <FormField
+                          control={form.control}
+                          name="customDuration"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>{t('booking.form.customDuration')}</FormLabel>
+                              <FormControl>
+                                <Input 
+                                  type="number" 
+                                  min="1"
+                                  {...field} 
+                                  placeholder={t('booking.form.customDurationPlaceholder')}
+                                  data-testid="input-custom-duration" 
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      )}
 
                       <FormField
                         control={form.control}
