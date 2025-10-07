@@ -12,22 +12,42 @@ export function useVisitorTracking() {
         return;
       }
 
-      try {
-        // Get geolocation data from ipapi.co (free tier: 1000 requests/day)
-        const geoResponse = await fetch('https://ipapi.co/json/');
-        const geoData = await geoResponse.json();
+      let geoData: any = null;
 
-        // Track the visit
+      try {
+        // Try to get geolocation data with a timeout
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 second timeout
+        
+        const geoResponse = await fetch('https://ipapi.co/json/', {
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        
+        if (geoResponse.ok) {
+          geoData = await geoResponse.json();
+          // Check if we got an error response from ipapi
+          if (geoData.error) {
+            console.warn('Geolocation API error:', geoData.reason || geoData.error);
+            geoData = null;
+          }
+        }
+      } catch (error) {
+        console.warn('Geolocation fetch failed, will track without location:', error);
+      }
+
+      // Always track the visit (with or without geo data)
+      try {
         await fetch('/api/track-visit', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            ipAddress: geoData.ip || null,
-            country: geoData.country_name || null,
-            countryCode: geoData.country_code || null,
-            city: geoData.city || null,
+            ipAddress: geoData?.ip || null,
+            country: geoData?.country_name || null,
+            countryCode: geoData?.country_code || null,
+            city: geoData?.city || null,
             userAgent: navigator.userAgent,
             path: location,
           }),
@@ -37,23 +57,6 @@ export function useVisitorTracking() {
         sessionStorage.setItem('visit_tracked', 'true');
       } catch (error) {
         console.error('Failed to track visit:', error);
-        
-        // Even if geolocation fails, track basic visit
-        try {
-          await fetch('/api/track-visit', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              userAgent: navigator.userAgent,
-              path: location,
-            }),
-          });
-          sessionStorage.setItem('visit_tracked', 'true');
-        } catch (fallbackError) {
-          console.error('Failed to track basic visit:', fallbackError);
-        }
       }
     };
 
