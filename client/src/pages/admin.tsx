@@ -401,29 +401,30 @@ export default function AdminPage() {
         </div>
 
         <Tabs defaultValue="statistics" className="w-full">
-          <TabsList className="grid w-full grid-cols-6 mb-8">
-            <TabsTrigger value="statistics" className="flex items-center gap-2" data-testid="tab-statistics">
+          <TabsList className="grid w-full grid-cols-6 gap-2 mb-8">
+            <TabsTrigger value="statistics" className="flex items-center gap-1 px-2" data-testid="tab-statistics">
               <BarChart3 className="w-4 h-4" />
-              Statistics
+              <span className="hidden sm:inline">Statistics</span>
             </TabsTrigger>
-            <TabsTrigger value="pending" className="flex items-center gap-2" data-testid="tab-pending">
+            <TabsTrigger value="pending" className="flex items-center gap-1 px-2" data-testid="tab-pending">
               <Star className="w-4 h-4" />
-              Pending ({pendingReviews.length})
+              <span className="hidden sm:inline">Pending ({pendingReviews.length})</span>
+              <span className="sm:hidden">({pendingReviews.length})</span>
             </TabsTrigger>
-            <TabsTrigger value="products" className="flex items-center gap-2" data-testid="tab-products">
+            <TabsTrigger value="products" className="flex items-center gap-1 px-2" data-testid="tab-products">
               <Package className="w-4 h-4" />
-              Products
+              <span className="hidden sm:inline">Products</span>
             </TabsTrigger>
-            <TabsTrigger value="published" className="flex items-center gap-2" data-testid="tab-published">
+            <TabsTrigger value="published" className="flex items-center gap-1 px-2" data-testid="tab-published">
               <Check className="w-4 h-4" />
-              Published
+              <span className="hidden sm:inline">Published</span>
             </TabsTrigger>
-            <TabsTrigger value="emails" className="flex items-center gap-2" data-testid="tab-emails">
+            <TabsTrigger value="emails" className="flex items-center gap-1 px-2" data-testid="tab-emails">
               <Mail className="w-4 h-4" />
-              Emails
+              <span className="hidden sm:inline">Emails</span>
             </TabsTrigger>
-            <TabsTrigger value="bookings" className="flex items-center gap-2 relative" data-testid="tab-bookings">
-              📅 Bookings
+            <TabsTrigger value="bookings" className="flex items-center gap-1 px-2 relative" data-testid="tab-bookings">
+              📅 <span className="hidden sm:inline">Bookings</span>
               {unreadBookingsCount > 0 && (
                 <span className="absolute -top-1 -right-1 bg-rewd-red text-white text-xs px-1.5 py-0.5 rounded-full">
                   {unreadBookingsCount}
