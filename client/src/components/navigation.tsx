@@ -21,9 +21,9 @@ export default function Navigation() {
     <nav className="fixed top-0 left-0 right-0 bg-rewd-black/95 backdrop-blur-lg border-b border-white/20 z-50 shadow-xl">
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
-          <div className="flex items-center mr-8">
+          <div className="flex items-center mr-8 flex-shrink-0">
             <a href="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-              <img src="/rewd-logo.png" alt="REWD Logo" className="h-8 w-auto cursor-pointer" data-testid="nav-logo" />
+              <img src="/rewd-logo.png" alt="REWD Logo" className="h-8 w-auto cursor-pointer object-contain" data-testid="nav-logo" />
             </a>
           </div>
           
