@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -1216,7 +1216,7 @@ export default function AdminPage() {
         </div>
 
         <Tabs defaultValue="statistics" className="w-full">
-          <TabsList className="grid w-full grid-cols-7 gap-2 mb-8">
+          <TabsList className="grid w-full grid-cols-8 gap-2 mb-8">
             <TabsTrigger value="statistics" className="flex items-center gap-1 px-2" data-testid="tab-statistics">
               <BarChart3 className="w-4 h-4" />
               <span className="hidden sm:inline">Statistics</span>
@@ -1249,6 +1249,10 @@ export default function AdminPage() {
                   {unreadBookingsCount}
                 </span>
               )}
+            </TabsTrigger>
+            <TabsTrigger value="users" className="flex items-center gap-1 px-2" data-testid="tab-users">
+              <Users className="w-4 h-4" />
+              <span className="hidden sm:inline">Users</span>
             </TabsTrigger>
           </TabsList>
 
@@ -2006,6 +2010,26 @@ export default function AdminPage() {
             </>
           )}
           </TabsContent>
+
+          {/* Users Tab - Create Team Accounts */}
+          <TabsContent value="users">
+            <h2 className="text-3xl font-bold mb-8 text-center flex items-center justify-center gap-3" data-testid="users-title">
+              <Users className="w-8 h-8 text-rewd-red" />
+              User Management
+            </h2>
+            
+            <Card className="max-w-md mx-auto">
+              <CardHeader>
+                <CardTitle>Create New User Account</CardTitle>
+                <CardDescription>
+                  Create accounts for your team members. They will be able to view and moderate content but cannot create new users.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <CreateUserForm />
+              </CardContent>
+            </Card>
+          </TabsContent>
         </Tabs>
         
         <div className="mt-12 text-center space-x-4">
@@ -2029,6 +2053,86 @@ export default function AdminPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+// CreateUserForm component
+function CreateUserForm() {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    try {
+      await apiRequest("POST", "/api/auth/register", {
+        username,
+        password,
+      });
+
+      toast({
+        title: "User Created Successfully",
+        description: `Account created for ${username}. They can now login with their credentials.`,
+      });
+
+      // Reset form
+      setUsername('');
+      setPassword('');
+    } catch (error: any) {
+      toast({
+        title: "Failed to Create User",
+        description: error.message || "An error occurred while creating the user account.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="space-y-2">
+        <label htmlFor="new-username" className="text-sm font-medium">
+          Username
+        </label>
+        <Input
+          id="new-username"
+          type="text"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          placeholder="Enter username"
+          data-testid="new-user-username-input"
+          required
+        />
+      </div>
+
+      <div className="space-y-2">
+        <label htmlFor="new-password" className="text-sm font-medium">
+          Password
+        </label>
+        <Input
+          id="new-password"
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Enter password"
+          data-testid="new-user-password-input"
+          required
+        />
+      </div>
+
+      <Button
+        type="submit"
+        className="w-full bg-rewd-red hover:bg-red-700"
+        disabled={isLoading || !username || !password}
+        data-testid="create-user-button"
+      >
+        {isLoading ? "Creating User..." : "Create User Account"}
+      </Button>
+    </form>
   );
 }
 
