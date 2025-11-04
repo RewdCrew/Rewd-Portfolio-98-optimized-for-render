@@ -128,6 +128,16 @@ export class DbStorage implements IStorage {
     return result[0];
   }
 
+  async getAllUsers(): Promise<User[]> {
+    const result = await this.db.select().from(users);
+    return result;
+  }
+
+  async deleteUser(id: string): Promise<boolean> {
+    const result = await this.db.delete(users).where(eq(users.id, id));
+    return result.rowCount !== null && result.rowCount > 0;
+  }
+
   async getReviews(): Promise<Review[]> {
     return await this.db.select().from(reviews)
       .where(eq(reviews.approved, true))

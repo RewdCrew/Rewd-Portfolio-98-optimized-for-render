@@ -2,14 +2,17 @@ import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Lock, Eye, EyeOff } from 'lucide-react';
+import { Label } from "@/components/ui/label";
+import { Lock, Eye, EyeOff, User } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 
 interface AdminLoginProps {
   onLogin: () => void;
 }
 
 export default function AdminLogin({ onLogin }: AdminLoginProps) {
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -19,24 +22,27 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
     e.preventDefault();
     setIsLoading(true);
     
-    // Simple password check
-    if (password === 'Dragon11') {
-      // Store authentication in localStorage
-      localStorage.setItem('admin_authenticated', 'true');
+    try {
+      const response = await apiRequest("POST", "/api/auth/login", {
+        username,
+        password,
+      });
+
+      // Login successful
       toast({
         title: "Login Successful",
-        description: "Welcome to the admin panel.",
+        description: `Welcome back, ${response.username}!`,
       });
       onLogin();
-    } else {
+    } catch (error: any) {
       toast({
-        title: "Incorrect Password",
-        description: "Please check your password and try again.",
+        title: "Login Failed",
+        description: error.message || "Please check your credentials and try again.",
         variant: "destructive",
       });
+    } finally {
+      setIsLoading(false);
     }
-    
-    setIsLoading(false);
   };
 
   return (
@@ -52,16 +58,31 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <label htmlFor="password" className="text-sm font-medium">
-                Password
-              </label>
+              <Label htmlFor="username">Username</Label>
+              <div className="relative">
+                <Input
+                  id="username"
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Enter username"
+                  className="pl-10"
+                  data-testid="admin-username-input"
+                  required
+                />
+                <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
               <div className="relative">
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter admin password"
+                  placeholder="Enter password"
                   className="pr-10"
                   data-testid="admin-password-input"
                   required
@@ -80,7 +101,7 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
             <Button
               type="submit"
               className="w-full bg-rewd-red hover:bg-red-700"
-              disabled={isLoading || !password}
+              disabled={isLoading || !username || !password}
               data-testid="admin-login-submit"
             >
               {isLoading ? "Logging in..." : "Login"}

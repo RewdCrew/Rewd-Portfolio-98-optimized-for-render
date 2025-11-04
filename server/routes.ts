@@ -1,10 +1,11 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage, useDbStorage } from "./storage";
-import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema, insertDailyQuestSchema, updateDailyQuestSchema, insertPushSubscriptionSchema } from "@shared/schema";
+import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema, insertDailyQuestSchema, updateDailyQuestSchema, insertPushSubscriptionSchema, insertUserSchema } from "@shared/schema";
 import { initializeDatabase } from "./initialize-db";
 import { ObjectStorageService } from "./objectStorage";
 import { sendTestNotification, sendDailyQuestReminder } from "./push-notifications";
+import bcrypt from "bcrypt";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize database tables on startup
@@ -17,6 +18,197 @@ export async function registerRoutes(app: Express): Promise<Server> {
   } else {
     console.log('⚠️ Database failed - using memory storage fallback');
   }
+
+  // Authentication routes
+  // Setup initial admin (only works when no users exist)
+  app.post("/api/auth/setup", async (req, res) => {
+    try {
+      const users = await storage.getAllUsers();
+      
+      if (users.length > 0) {
+        return res.status(400).json({ message: "Admin already exists" });
+      }
+
+      const { username, password } = insertUserSchema.parse(req.body);
+      
+      // Hash password
+      const hashedPassword = await bcrypt.hash(password, 10);
+      
+      const admin = await storage.createUser({
+        username,
+        password: hashedPassword,
+      });
+
+      // Auto-login the new admin
+      (req.session as any).userId = admin.id;
+
+      res.status(201).json({ 
+        id: admin.id, 
+        username: admin.username 
+      });
+    } catch (error: any) {
+      if (error.name === "ZodError") {
+        res.status(400).json({ message: "Invalid user data", errors: error.errors });
+      } else {
+        console.error('Setup error:', error);
+        res.status(500).json({ message: "Failed to create admin" });
+      }
+    }
+  });
+
+  // Login
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const { username, password } = req.body;
+      
+      if (!username || !password) {
+        return res.status(400).json({ message: "Username and password required" });
+      }
+
+      const user = await storage.getUserByUsername(username);
+      
+      if (!user) {
+        return res.status(401).json({ message: "Invalid username or password" });
+      }
+
+      const passwordMatch = await bcrypt.compare(password, user.password);
+      
+      if (!passwordMatch) {
+        return res.status(401).json({ message: "Invalid username or password" });
+      }
+
+      // Store user ID in session
+      (req.session as any).userId = user.id;
+      
+      res.json({ 
+        id: user.id, 
+        username: user.username 
+      });
+    } catch (error) {
+      console.error('Login error:', error);
+      res.status(500).json({ message: "Login failed" });
+    }
+  });
+
+  // Register new user (admin only)
+  app.post("/api/auth/register", async (req, res) => {
+    try {
+      // Check if user is logged in
+      const userId = (req.session as any).userId;
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+
+      const { username, password } = insertUserSchema.parse(req.body);
+      
+      // Check if username already exists
+      const existingUser = await storage.getUserByUsername(username);
+      if (existingUser) {
+        return res.status(400).json({ message: "Username already exists" });
+      }
+
+      // Hash password
+      const hashedPassword = await bcrypt.hash(password, 10);
+      
+      const newUser = await storage.createUser({
+        username,
+        password: hashedPassword,
+      });
+
+      res.status(201).json({ 
+        id: newUser.id, 
+        username: newUser.username 
+      });
+    } catch (error: any) {
+      if (error.name === "ZodError") {
+        res.status(400).json({ message: "Invalid user data", errors: error.errors });
+      } else {
+        console.error('Register error:', error);
+        res.status(500).json({ message: "Failed to create user" });
+      }
+    }
+  });
+
+  // Get current user
+  app.get("/api/auth/me", async (req, res) => {
+    try {
+      const userId = (req.session as any).userId;
+      
+      if (!userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+
+      const user = await storage.getUser(userId);
+      
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      res.json({ 
+        id: user.id, 
+        username: user.username 
+      });
+    } catch (error) {
+      console.error('Get current user error:', error);
+      res.status(500).json({ message: "Failed to get user" });
+    }
+  });
+
+  // Logout
+  app.post("/api/auth/logout", (req, res) => {
+    req.session.destroy((err) => {
+      if (err) {
+        return res.status(500).json({ message: "Logout failed" });
+      }
+      res.json({ message: "Logged out successfully" });
+    });
+  });
+
+  // Get all users (admin only)
+  app.get("/api/admin/users", async (req, res) => {
+    try {
+      const userId = (req.session as any).userId;
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+
+      const users = await storage.getAllUsers();
+      // Don't send passwords
+      const safeUsers = users.map(u => ({ id: u.id, username: u.username }));
+      res.json(safeUsers);
+    } catch (error) {
+      console.error('Get users error:', error);
+      res.status(500).json({ message: "Failed to get users" });
+    }
+  });
+
+  // Delete user (admin only)
+  app.delete("/api/admin/users/:id", async (req, res) => {
+    try {
+      const userId = (req.session as any).userId;
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+
+      const { id } = req.params;
+      
+      // Prevent deleting yourself
+      if (id === userId) {
+        return res.status(400).json({ message: "Cannot delete your own account" });
+      }
+
+      const deleted = await storage.deleteUser(id);
+      if (deleted) {
+        res.json({ message: "User deleted successfully" });
+      } else {
+        res.status(404).json({ message: "User not found" });
+      }
+    } catch (error) {
+      console.error('Delete user error:', error);
+      res.status(500).json({ message: "Failed to delete user" });
+    }
+  });
+
   // Get all reviews
   app.get("/api/reviews", async (req, res) => {
     try {
