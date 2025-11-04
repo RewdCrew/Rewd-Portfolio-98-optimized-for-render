@@ -1,0 +1,69 @@
+🔗 Using Neon client for Neon database
+✅ FORCED database storage initialization
+Setting up database connection...
+Environment: production
+Database URL exists: true
+The `fetchConnectionCache` option is deprecated (now always `true`)
+⚠️  VAPID keys not configured - push notifications will not work
+=== Starting database initialization ===
+Initializing database tables...
+Using HTTP-based connection for production...
+NODE_ENV: production
+Database URL format: postgresql://neondb_owner:****@ep-blue-breeze-agd7l0h3-pooler.c-2.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+URL starts with postgresql: true
+URL contains frankfurt: false
+Creating Neon client...
+Testing database connection...
+Database connection successful, test result: {
+  fields: [
+    {
+      name: 'test',
+      dataTypeID: 23,
+      tableID: 0,
+      columnID: 0,
+      dataTypeSize: 4,
+      dataTypeModifier: -1,
+      format: 'text'
+    }
+  ],
+  rows: [ { test: 1 } ],
+  command: 'SELECT',
+  rowCount: 1,
+  rowAsArray: false,
+  viaNeonFetch: true,
+  _parsers: [ [Function: parseInteger] ],
+  _types: TypeOverrides {
+    _types: {
+      getTypeParser: [Function: getTypeParser],
+      setTypeParser: [Function: setTypeParser],
+      arrayParser: [Object],
+      builtins: [Object]
+    },
+    text: {},
+    binary: {}
+  }
+}
+Reviews table created/verified
+Merch signups table created/verified
+Products table created/verified
+Bookings table created/verified
+Bookings is_read column verified
+Videos table created/verified
+Competitions table created/verified
+Sessions table created/verified
+Session index created/verified
+Visits table created/verified
+Cart events table created/verified
+Daily quests table created/verified
+Push subscriptions table created/verified
+Video table ready for real data
+Database tables initialized successfully
+✅ Database connected - using PostgreSQL storage
+🔄 FORCING database storage switch...
+🔗 Using Neon client for Neon database
+✅ FORCED database storage switch
+🔍 Storage type check: DbStorage
+🔍 Testing storage with getVideos...
+3:48:55 PM [express] serving on port 10000
+🔍 IMMEDIATE STORAGE TEST - video count: 0
+🔍 IMMEDIATE STORAGE TEST - first video ID: undefined
