@@ -888,7 +888,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Daily Quests API routes
   app.get("/api/admin/daily-quests", async (req, res) => {
     try {
-      const quests = await storage.getDailyQuests();
+      const { userId } = req.query;
+      
+      let quests;
+      if (userId && typeof userId === 'string') {
+        // Filter by specific user
+        quests = await storage.getDailyQuestsByUser(userId);
+      } else {
+        // Get all quests (admin view)
+        quests = await storage.getDailyQuests();
+      }
+      
       res.json(quests);
     } catch (error) {
       console.error('Error fetching daily quests:', error);
