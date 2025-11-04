@@ -28,22 +28,22 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
         password,
       });
 
+      // Store authentication state in localStorage
+      localStorage.setItem('admin_authenticated', 'true');
+      
       // Store admin status in session storage
       sessionStorage.setItem('isAdmin', response.isAdmin ? 'true' : 'false');
 
-      // Login successful
+      // Login successful - show toast
       toast({
         title: "Login Successful",
         description: `Welcome back, ${response.username}!`,
       });
       
-      // Call onLogin and then reload to pick up admin status
-      onLogin();
-      
-      // Force page reload to update admin status
+      // Reload page to update admin status and load the admin panel
       setTimeout(() => {
         window.location.reload();
-      }, 100);
+      }, 300);
     } catch (error: any) {
       toast({
         title: "Login Failed",
