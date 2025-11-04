@@ -173,3 +173,25 @@ export type InsertVisit = z.infer<typeof insertVisitSchema>;
 export type Visit = typeof visits.$inferSelect;
 export type InsertCartEvent = z.infer<typeof insertCartEventSchema>;
 export type CartEvent = typeof cartEvents.$inferSelect;
+
+// Daily quests schema (Solo Leveling-inspired personal task tracker)
+export const dailyQuests = pgTable("daily_quests", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  notes: text("notes"),
+  status: text("status").notNull().default("pending"), // "pending" | "completed"
+  completedAt: timestamp("completed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertDailyQuestSchema = createInsertSchema(dailyQuests).omit({
+  id: true,
+  status: true,
+  completedAt: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertDailyQuest = z.infer<typeof insertDailyQuestSchema>;
+export type DailyQuest = typeof dailyQuests.$inferSelect;
