@@ -14,7 +14,7 @@ import {
 import { randomUUID } from "crypto";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
+  getUserById(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
   getAllUsers(): Promise<User[]>;
@@ -243,7 +243,7 @@ export class MemStorage implements IStorage {
     sampleVideos.forEach(video => this.videos.set(video.id, video));
   }
 
-  async getUser(id: string): Promise<User | undefined> {
+  async getUserById(id: string): Promise<User | undefined> {
     return this.users.get(id);
   }
 
