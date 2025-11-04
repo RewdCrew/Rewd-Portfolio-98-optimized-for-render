@@ -8,7 +8,8 @@ import {
   type Video, type InsertVideo,
   type Visit, type InsertVisit,
   type CartEvent, type InsertCartEvent,
-  type DailyQuest, type InsertDailyQuest
+  type DailyQuest, type InsertDailyQuest,
+  type PushSubscription, type InsertPushSubscription
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -78,6 +79,10 @@ export interface IStorage {
   createDailyQuest(quest: InsertDailyQuest): Promise<DailyQuest>;
   updateDailyQuest(id: string, quest: Partial<DailyQuest>): Promise<DailyQuest | undefined>;
   deleteDailyQuest(id: string): Promise<boolean>;
+
+  // Push subscription methods
+  createPushSubscription(subscription: InsertPushSubscription): Promise<PushSubscription>;
+  deletePushSubscriptionByEndpoint(endpoint: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -662,6 +667,26 @@ export class MemStorage implements IStorage {
 
   async deleteDailyQuest(id: string): Promise<boolean> {
     return this.dailyQuests.delete(id);
+  }
+
+  async createPushSubscription(subscription: InsertPushSubscription): Promise<PushSubscription> {
+    const newSubscription: PushSubscription = {
+      id: randomUUID(),
+      endpoint: subscription.endpoint,
+      p256dh: subscription.p256dh,
+      auth: subscription.auth,
+      userAgent: subscription.userAgent || null,
+      notificationTime: subscription.notificationTime || '09:00',
+      enabled: subscription.enabled ?? true,
+      createdAt: new Date(),
+    };
+    // Note: MemStorage doesn't actually persist push subscriptions
+    return newSubscription;
+  }
+
+  async deletePushSubscriptionByEndpoint(endpoint: string): Promise<boolean> {
+    // Note: MemStorage doesn't actually persist push subscriptions
+    return true;
   }
 }
 

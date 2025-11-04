@@ -5,7 +5,7 @@ import { eq, asc, inArray } from 'drizzle-orm';
 import { randomUUID } from 'crypto';
 import { Pool } from 'pg';
 import { 
-  users, reviews, merchSignups, products, bookings, competitions, videos, visits, cartEvents, dailyQuests,
+  users, reviews, merchSignups, products, bookings, competitions, videos, visits, cartEvents, dailyQuests, pushSubscriptions,
   type User, type InsertUser, 
   type Review, type InsertReview, 
   type MerchSignup, type InsertMerchSignup, 
@@ -15,7 +15,8 @@ import {
   type Video, type InsertVideo,
   type Visit, type InsertVisit,
   type CartEvent, type InsertCartEvent,
-  type DailyQuest, type InsertDailyQuest
+  type DailyQuest, type InsertDailyQuest,
+  type PushSubscription, type InsertPushSubscription
 } from "@shared/schema";
 import { IStorage } from './storage';
 
@@ -419,6 +420,16 @@ export class DbStorage implements IStorage {
 
   async deleteDailyQuest(id: string): Promise<boolean> {
     const result = await this.db.delete(dailyQuests).where(eq(dailyQuests.id, id));
+    return result.rowCount !== null && result.rowCount > 0;
+  }
+
+  async createPushSubscription(subscription: InsertPushSubscription): Promise<PushSubscription> {
+    const [newSubscription] = await this.db.insert(pushSubscriptions).values(subscription).returning();
+    return newSubscription!;
+  }
+
+  async deletePushSubscriptionByEndpoint(endpoint: string): Promise<boolean> {
+    const result = await this.db.delete(pushSubscriptions).where(eq(pushSubscriptions.endpoint, endpoint));
     return result.rowCount !== null && result.rowCount > 0;
   }
 }

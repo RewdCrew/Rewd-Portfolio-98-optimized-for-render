@@ -210,3 +210,23 @@ export const updateDailyQuestSchema = z.object({
 export type InsertDailyQuest = z.infer<typeof insertDailyQuestSchema>;
 export type UpdateDailyQuest = z.infer<typeof updateDailyQuestSchema>;
 export type DailyQuest = typeof dailyQuests.$inferSelect;
+
+// Push subscriptions for web push notifications
+export const pushSubscriptions = pgTable("push_subscriptions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  endpoint: text("endpoint").notNull().unique(),
+  p256dh: text("p256dh").notNull(),
+  auth: text("auth").notNull(),
+  userAgent: text("user_agent"),
+  notificationTime: text("notification_time").default("09:00"), // Time to send daily reminder (HH:mm)
+  enabled: boolean("enabled").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertPushSubscriptionSchema = createInsertSchema(pushSubscriptions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertPushSubscription = z.infer<typeof insertPushSubscriptionSchema>;
+export type PushSubscription = typeof pushSubscriptions.$inferSelect;

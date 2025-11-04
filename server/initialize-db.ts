@@ -231,6 +231,21 @@ export async function initializeDatabase() {
     `);
     console.log('Daily quests table created/verified');
 
+    // Create push_subscriptions table for web push notifications
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS push_subscriptions (
+        id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
+        endpoint text NOT NULL UNIQUE,
+        p256dh text NOT NULL,
+        auth text NOT NULL,
+        user_agent text,
+        notification_time text DEFAULT '09:00',
+        enabled boolean DEFAULT true NOT NULL,
+        created_at timestamp DEFAULT now() NOT NULL
+      )
+    `);
+    console.log('Push subscriptions table created/verified');
+
     // Sample data removed - using real video data only
     console.log('Video table ready for real data');
     

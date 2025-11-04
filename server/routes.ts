@@ -1,9 +1,10 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage, useDbStorage } from "./storage";
-import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema, insertDailyQuestSchema, updateDailyQuestSchema } from "@shared/schema";
+import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema, insertDailyQuestSchema, updateDailyQuestSchema, insertPushSubscriptionSchema } from "@shared/schema";
 import { initializeDatabase } from "./initialize-db";
 import { ObjectStorageService } from "./objectStorage";
+import { sendTestNotification, sendDailyQuestReminder } from "./push-notifications";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize database tables on startup
@@ -701,6 +702,65 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('Error deleting daily quest:', error);
       res.status(500).json({ message: "Failed to delete daily quest" });
     }
+  });
+
+  // Push notification routes
+  app.post("/api/push/subscribe", async (req, res) => {
+    try {
+      const subscriptionData = insertPushSubscriptionSchema.parse(req.body);
+      const subscription = await storage.createPushSubscription(subscriptionData);
+      res.status(201).json(subscription);
+    } catch (error: any) {
+      if (error.name === "ZodError") {
+        res.status(400).json({ message: "Invalid subscription data", errors: error.errors });
+      } else {
+        console.error('Error creating push subscription:', error);
+        res.status(500).json({ message: "Failed to create push subscription" });
+      }
+    }
+  });
+
+  app.delete("/api/push/subscribe", async (req, res) => {
+    try {
+      const { endpoint } = req.body;
+      if (!endpoint) {
+        return res.status(400).json({ message: "Endpoint is required" });
+      }
+      const deleted = await storage.deletePushSubscriptionByEndpoint(endpoint);
+      if (deleted) {
+        res.json({ message: "Subscription removed successfully" });
+      } else {
+        res.status(404).json({ message: "Subscription not found" });
+      }
+    } catch (error) {
+      console.error('Error deleting push subscription:', error);
+      res.status(500).json({ message: "Failed to delete push subscription" });
+    }
+  });
+
+  app.post("/api/push/test/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      await sendTestNotification(id);
+      res.json({ message: "Test notification sent" });
+    } catch (error) {
+      console.error('Error sending test notification:', error);
+      res.status(500).json({ message: "Failed to send test notification" });
+    }
+  });
+
+  app.post("/api/admin/push/send-reminders", async (req, res) => {
+    try {
+      await sendDailyQuestReminder();
+      res.json({ message: "Reminders sent successfully" });
+    } catch (error) {
+      console.error('Error sending reminders:', error);
+      res.status(500).json({ message: "Failed to send reminders" });
+    }
+  });
+
+  app.get("/api/push/vapid-public-key", async (req, res) => {
+    res.json({ publicKey: process.env.VAPID_PUBLIC_KEY || '' });
   });
 
   const httpServer = createServer(app);

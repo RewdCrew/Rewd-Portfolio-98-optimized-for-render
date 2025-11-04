@@ -87,3 +87,88 @@ self.addEventListener('message', (event) => {
     self.skipWaiting();
   }
 });
+
+// Handle push notifications
+self.addEventListener('push', (event) => {
+  console.log('[SW] Push notification received');
+  
+  let data = {
+    title: 'REWD - Daily Quests',
+    body: 'You have unfinished quests today!',
+    icon: '/pwa-icon-192.png',
+    badge: '/pwa-icon-192.png',
+    url: '/admin#daily-quests'
+  };
+  
+  if (event.data) {
+    try {
+      data = event.data.json();
+    } catch (e) {
+      console.error('[SW] Failed to parse push data:', e);
+    }
+  }
+  
+  const options = {
+    body: data.body,
+    icon: data.icon || '/pwa-icon-192.png',
+    badge: data.badge || '/pwa-icon-192.png',
+    vibrate: [200, 100, 200],
+    tag: 'daily-quest-reminder',
+    requireInteraction: false,
+    data: {
+      url: data.url || '/admin#daily-quests',
+      dateOfArrival: Date.now(),
+    },
+    actions: [
+      {
+        action: 'open',
+        title: 'View Quests',
+      },
+      {
+        action: 'close',
+        title: 'Close',
+      }
+    ]
+  };
+  
+  event.waitUntil(
+    self.registration.showNotification(data.title, options)
+  );
+});
+
+// Handle notification clicks
+self.addEventListener('notificationclick', (event) => {
+  console.log('[SW] Notification clicked:', event.action);
+  
+  event.notification.close();
+  
+  if (event.action === 'close') {
+    return;
+  }
+  
+  const urlToOpen = event.notification.data.url || '/admin#daily-quests';
+  
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      // Check if there's already a window open
+      for (let i = 0; i < clientList.length; i++) {
+        const client = clientList[i];
+        if (client.url.includes(urlToOpen.split('#')[0]) && 'focus' in client) {
+          return client.focus().then(() => {
+            if (urlToOpen.includes('#')) {
+              client.postMessage({
+                type: 'NAVIGATE_TO',
+                url: urlToOpen
+              });
+            }
+          });
+        }
+      }
+      
+      // If no window is open, open a new one
+      if (clients.openWindow) {
+        return clients.openWindow(urlToOpen);
+      }
+    })
+  );
+});
