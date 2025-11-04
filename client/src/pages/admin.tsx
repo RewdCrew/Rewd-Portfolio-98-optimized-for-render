@@ -467,6 +467,12 @@ function NotificationSettings({ toast, queryClient }: { toast: any; queryClient:
   const [notificationTime, setNotificationTime] = useState("09:00");
   const [isLoading, setIsLoading] = useState(false);
 
+  // Debug: fetch subscriptions from database
+  const { data: subscriptions = [] } = useQuery<any[]>({
+    queryKey: ["/api/admin/push/subscriptions"],
+    enabled: isSubscribed,
+  });
+
   useEffect(() => {
     // Check if push notifications are supported
     if ('serviceWorker' in navigator && 'PushManager' in window) {
@@ -720,6 +726,20 @@ function NotificationSettings({ toast, queryClient }: { toast: any; queryClient:
             >
               {isLoading ? "Unsubscribing..." : "Disable Notifications"}
             </Button>
+
+            {/* Debug info */}
+            {subscriptions.length > 0 && (
+              <div className="mt-4 p-3 bg-gray-100 dark:bg-gray-800 rounded-lg text-xs">
+                <p className="font-semibold mb-2">Debug Info:</p>
+                {subscriptions.map((sub: any, idx: number) => (
+                  <div key={idx} className="mb-2">
+                    <p>Time in DB: <span className="font-mono">{sub.notificationTime}</span></p>
+                    <p>Enabled: {sub.enabled ? "✅" : "❌"}</p>
+                    <p>Created: {new Date(sub.createdAt).toLocaleString()}</p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </CardContent>

@@ -83,6 +83,7 @@ export interface IStorage {
   // Push subscription methods
   createPushSubscription(subscription: InsertPushSubscription): Promise<PushSubscription>;
   deletePushSubscriptionByEndpoint(endpoint: string): Promise<boolean>;
+  getAllPushSubscriptions(): Promise<PushSubscription[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -689,6 +690,11 @@ export class MemStorage implements IStorage {
   async deletePushSubscriptionByEndpoint(endpoint: string): Promise<boolean> {
     // Note: MemStorage doesn't actually persist push subscriptions
     return true;
+  }
+
+  async getAllPushSubscriptions(): Promise<PushSubscription[]> {
+    // Note: MemStorage doesn't actually persist push subscriptions
+    return [];
   }
 }
 

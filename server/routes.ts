@@ -719,6 +719,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get all subscriptions (for debugging)
+  app.get("/api/admin/push/subscriptions", async (req, res) => {
+    try {
+      const subs = await storage.getAllPushSubscriptions();
+      res.json(subs);
+    } catch (error) {
+      console.error('Error getting subscriptions:', error);
+      res.status(500).json({ message: "Failed to get subscriptions" });
+    }
+  });
+
   app.post("/api/push/subscribe", async (req, res) => {
     try {
       const subscriptionData = insertPushSubscriptionSchema.parse(req.body);

@@ -432,4 +432,9 @@ export class DbStorage implements IStorage {
     const result = await this.db.delete(pushSubscriptions).where(eq(pushSubscriptions.endpoint, endpoint));
     return result.rowCount !== null && result.rowCount > 0;
   }
+
+  async getAllPushSubscriptions(): Promise<PushSubscription[]> {
+    const subs = await this.db.select().from(pushSubscriptions);
+    return subs;
+  }
 }
