@@ -634,7 +634,8 @@ export class MemStorage implements IStorage {
   async createDailyQuest(quest: InsertDailyQuest): Promise<DailyQuest> {
     const newQuest: DailyQuest = {
       id: randomUUID(),
-      ...quest,
+      title: quest.title,
+      notes: quest.notes ?? null,
       status: 'pending',
       completedAt: null,
       createdAt: new Date(),

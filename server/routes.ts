@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage, useDbStorage } from "./storage";
-import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema } from "@shared/schema";
+import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema, insertDailyQuestSchema } from "@shared/schema";
 import { initializeDatabase } from "./initialize-db";
 import { ObjectStorageService } from "./objectStorage";
 
@@ -626,6 +626,62 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error building package:', error);
       res.status(500).send('Error building deployment package');
+    }
+  });
+
+  // Daily Quests API routes
+  app.get("/api/admin/daily-quests", async (req, res) => {
+    try {
+      const quests = await storage.getDailyQuests();
+      res.json(quests);
+    } catch (error) {
+      console.error('Error fetching daily quests:', error);
+      res.status(500).json({ message: "Failed to fetch daily quests" });
+    }
+  });
+
+  app.post("/api/admin/daily-quests", async (req, res) => {
+    try {
+      const questData = insertDailyQuestSchema.parse(req.body);
+      const quest = await storage.createDailyQuest(questData);
+      res.status(201).json(quest);
+    } catch (error: any) {
+      if (error.name === "ZodError") {
+        res.status(400).json({ message: "Invalid quest data", errors: error.errors });
+      } else {
+        console.error('Error creating daily quest:', error);
+        res.status(500).json({ message: "Failed to create daily quest" });
+      }
+    }
+  });
+
+  app.patch("/api/admin/daily-quests/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const quest = await storage.updateDailyQuest(id, req.body);
+      if (quest) {
+        res.json(quest);
+      } else {
+        res.status(404).json({ message: "Quest not found" });
+      }
+    } catch (error) {
+      console.error('Error updating daily quest:', error);
+      res.status(500).json({ message: "Failed to update daily quest" });
+    }
+  });
+
+  app.delete("/api/admin/daily-quests/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteDailyQuest(id);
+      if (deleted) {
+        res.json({ message: "Quest deleted successfully" });
+      } else {
+        res.status(404).json({ message: "Quest not found" });
+      }
+    } catch (error) {
+      console.error('Error deleting daily quest:', error);
+      res.status(500).json({ message: "Failed to delete daily quest" });
     }
   });
 
