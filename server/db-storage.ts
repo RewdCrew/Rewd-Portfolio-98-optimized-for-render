@@ -414,6 +414,15 @@ export class DbStorage implements IStorage {
     return quests;
   }
 
+  async getDailyQuestsByUser(userId: string): Promise<DailyQuest[]> {
+    const quests = await this.db
+      .select()
+      .from(dailyQuests)
+      .where(eq(dailyQuests.userId, userId))
+      .orderBy(asc(dailyQuests.createdAt));
+    return quests;
+  }
+
   async createDailyQuest(quest: InsertDailyQuest): Promise<DailyQuest> {
     const [newQuest] = await this.db.insert(dailyQuests).values(quest).returning();
     return newQuest;
