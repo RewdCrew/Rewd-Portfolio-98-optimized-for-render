@@ -7,7 +7,8 @@ import {
   type Competition, type InsertCompetition,
   type Video, type InsertVideo,
   type Visit, type InsertVisit,
-  type CartEvent, type InsertCartEvent
+  type CartEvent, type InsertCartEvent,
+  type DailyQuest, type InsertDailyQuest
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -71,6 +72,12 @@ export interface IStorage {
     popularProducts: { productId: string; productName: string; timesAdded: number }[];
     recentCartEvents: CartEvent[];
   }>;
+
+  // Daily quest methods
+  getDailyQuests(): Promise<DailyQuest[]>;
+  createDailyQuest(quest: InsertDailyQuest): Promise<DailyQuest>;
+  updateDailyQuest(id: string, quest: Partial<DailyQuest>): Promise<DailyQuest | undefined>;
+  deleteDailyQuest(id: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -83,6 +90,7 @@ export class MemStorage implements IStorage {
   private videos: Map<string, Video>;
   private visits: Map<string, Visit>;
   private cartEvents: Map<string, CartEvent>;
+  private dailyQuests: Map<string, DailyQuest>;
 
   constructor() {
     this.users = new Map();
@@ -94,6 +102,7 @@ export class MemStorage implements IStorage {
     this.videos = new Map();
     this.visits = new Map();
     this.cartEvents = new Map();
+    this.dailyQuests = new Map();
     console.log('📦 Memory storage initialized - data will persist during app runtime');
     this.initializeSampleData();
   }
@@ -614,6 +623,44 @@ export class MemStorage implements IStorage {
       popularProducts: popularProducts.slice(0, 10),
       recentCartEvents,
     };
+  }
+
+  // Daily quest methods
+  async getDailyQuests(): Promise<DailyQuest[]> {
+    const quests = Array.from(this.dailyQuests.values());
+    return quests.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+  }
+
+  async createDailyQuest(quest: InsertDailyQuest): Promise<DailyQuest> {
+    const newQuest: DailyQuest = {
+      id: randomUUID(),
+      ...quest,
+      status: 'pending',
+      completedAt: null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.dailyQuests.set(newQuest.id, newQuest);
+    return newQuest;
+  }
+
+  async updateDailyQuest(id: string, questUpdate: Partial<DailyQuest>): Promise<DailyQuest | undefined> {
+    const quest = this.dailyQuests.get(id);
+    if (!quest) return undefined;
+
+    const updatedQuest: DailyQuest = {
+      ...quest,
+      ...questUpdate,
+      id: quest.id,
+      updatedAt: new Date(),
+    };
+
+    this.dailyQuests.set(id, updatedQuest);
+    return updatedQuest;
+  }
+
+  async deleteDailyQuest(id: string): Promise<boolean> {
+    return this.dailyQuests.delete(id);
   }
 }
 

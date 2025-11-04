@@ -5,7 +5,7 @@ import { eq, asc, inArray } from 'drizzle-orm';
 import { randomUUID } from 'crypto';
 import { Pool } from 'pg';
 import { 
-  users, reviews, merchSignups, products, bookings, competitions, videos, visits, cartEvents,
+  users, reviews, merchSignups, products, bookings, competitions, videos, visits, cartEvents, dailyQuests,
   type User, type InsertUser, 
   type Review, type InsertReview, 
   type MerchSignup, type InsertMerchSignup, 
@@ -14,7 +14,8 @@ import {
   type Competition, type InsertCompetition,
   type Video, type InsertVideo,
   type Visit, type InsertVisit,
-  type CartEvent, type InsertCartEvent
+  type CartEvent, type InsertCartEvent,
+  type DailyQuest, type InsertDailyQuest
 } from "@shared/schema";
 import { IStorage } from './storage';
 
@@ -394,5 +395,30 @@ export class DbStorage implements IStorage {
       popularProducts: popularProducts.slice(0, 10),
       recentCartEvents,
     };
+  }
+
+  // Daily quest methods
+  async getDailyQuests(): Promise<DailyQuest[]> {
+    const quests = await this.db.select().from(dailyQuests).orderBy(asc(dailyQuests.createdAt));
+    return quests;
+  }
+
+  async createDailyQuest(quest: InsertDailyQuest): Promise<DailyQuest> {
+    const [newQuest] = await this.db.insert(dailyQuests).values(quest).returning();
+    return newQuest;
+  }
+
+  async updateDailyQuest(id: string, questUpdate: Partial<DailyQuest>): Promise<DailyQuest | undefined> {
+    const [updated] = await this.db
+      .update(dailyQuests)
+      .set({ ...questUpdate, updatedAt: new Date() })
+      .where(eq(dailyQuests.id, id))
+      .returning();
+    return updated;
+  }
+
+  async deleteDailyQuest(id: string): Promise<boolean> {
+    const result = await this.db.delete(dailyQuests).where(eq(dailyQuests.id, id));
+    return result.rowCount !== null && result.rowCount > 0;
   }
 }
