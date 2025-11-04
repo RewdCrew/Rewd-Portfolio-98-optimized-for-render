@@ -730,6 +730,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get subscription by endpoint
+  app.get("/api/push/subscription/:endpoint", async (req, res) => {
+    try {
+      const endpoint = decodeURIComponent(req.params.endpoint);
+      const sub = await storage.getPushSubscriptionByEndpoint(endpoint);
+      if (sub) {
+        res.json(sub);
+      } else {
+        res.status(404).json({ message: "Subscription not found" });
+      }
+    } catch (error) {
+      console.error('Error getting subscription:', error);
+      res.status(500).json({ message: "Failed to get subscription" });
+    }
+  });
+
+  // Update subscription (notification time or enabled status)
+  app.patch("/api/push/subscription/:endpoint", async (req, res) => {
+    try {
+      const endpoint = decodeURIComponent(req.params.endpoint);
+      const updates = req.body;
+      const updated = await storage.updatePushSubscription(endpoint, updates);
+      if (updated) {
+        res.json(updated);
+      } else {
+        res.status(404).json({ message: "Subscription not found" });
+      }
+    } catch (error) {
+      console.error('Error updating subscription:', error);
+      res.status(500).json({ message: "Failed to update subscription" });
+    }
+  });
+
   app.post("/api/push/subscribe", async (req, res) => {
     try {
       const subscriptionData = insertPushSubscriptionSchema.parse(req.body);

@@ -466,6 +466,7 @@ function NotificationSettings({ toast, queryClient }: { toast: any; queryClient:
   const [permission, setPermission] = useState<NotificationPermission>("default");
   const [notificationTime, setNotificationTime] = useState("09:00");
   const [isLoading, setIsLoading] = useState(false);
+  const [subscriptionEndpoint, setSubscriptionEndpoint] = useState<string | null>(null);
 
   // Debug: fetch subscriptions from database
   const { data: subscriptions = [] } = useQuery<any[]>({
@@ -484,13 +485,66 @@ function NotificationSettings({ toast, queryClient }: { toast: any; queryClient:
     }
   }, []);
 
+  // Fetch saved notification time when subscribed
+  useEffect(() => {
+    if (isSubscribed && subscriptionEndpoint) {
+      fetchNotificationTime();
+    }
+  }, [isSubscribed, subscriptionEndpoint]);
+
   const checkSubscriptionStatus = async () => {
     try {
       const registration = await navigator.serviceWorker.ready;
       const subscription = await registration.pushManager.getSubscription();
       setIsSubscribed(!!subscription);
+      if (subscription) {
+        setSubscriptionEndpoint(subscription.endpoint);
+      }
     } catch (error) {
       console.error('Error checking subscription status:', error);
+    }
+  };
+
+  const fetchNotificationTime = async () => {
+    if (!subscriptionEndpoint) return;
+    
+    try {
+      const response = await fetch(`/api/push/subscription/${encodeURIComponent(subscriptionEndpoint)}`);
+      if (response.ok) {
+        const data = await response.json();
+        setNotificationTime(data.notificationTime || "09:00");
+      }
+    } catch (error) {
+      console.error('Error fetching notification time:', error);
+    }
+  };
+
+  const updateNotificationTime = async (newTime: string) => {
+    if (!subscriptionEndpoint) return;
+    
+    try {
+      const response = await fetch(`/api/push/subscription/${encodeURIComponent(subscriptionEndpoint)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ notificationTime: newTime }),
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Time Updated",
+          description: `You'll now receive reminders at ${newTime}`,
+        });
+        queryClient.invalidateQueries({ queryKey: ["/api/admin/push/subscriptions"] });
+      } else {
+        throw new Error('Failed to update');
+      }
+    } catch (error) {
+      console.error('Error updating notification time:', error);
+      toast({
+        title: "Update Failed",
+        description: "Failed to update notification time. Please try again.",
+        variant: "destructive",
+      });
     }
   };
 
@@ -544,6 +598,7 @@ function NotificationSettings({ toast, queryClient }: { toast: any; queryClient:
       });
 
       setIsSubscribed(true);
+      setSubscriptionEndpoint(subscription.endpoint);
       toast({
         title: "Subscribed!",
         description: "You'll receive daily quest reminders at " + notificationTime,
@@ -674,6 +729,30 @@ function NotificationSettings({ toast, queryClient }: { toast: any; queryClient:
               <p className="text-sm text-green-600 dark:text-green-400 flex items-center gap-2">
                 <Check className="w-4 h-4" />
                 Notifications enabled! You'll receive reminders at {notificationTime}
+              </p>
+            </div>
+
+            <div>
+              <Label htmlFor="notification-time-update">Change Reminder Time</Label>
+              <div className="flex gap-2 mt-2">
+                <Input
+                  id="notification-time-update"
+                  type="time"
+                  value={notificationTime}
+                  onChange={(e) => setNotificationTime(e.target.value)}
+                  className="flex-1"
+                  data-testid="input-notification-time-update"
+                />
+                <Button
+                  onClick={() => updateNotificationTime(notificationTime)}
+                  size="sm"
+                  data-testid="button-update-notification-time"
+                >
+                  Update
+                </Button>
+              </div>
+              <p className="text-xs text-muted-foreground mt-1">
+                Change when you want to receive daily quest reminders
               </p>
             </div>
 

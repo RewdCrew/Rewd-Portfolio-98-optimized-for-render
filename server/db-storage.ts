@@ -437,4 +437,18 @@ export class DbStorage implements IStorage {
     const subs = await this.db.select().from(pushSubscriptions);
     return subs;
   }
+
+  async getPushSubscriptionByEndpoint(endpoint: string): Promise<PushSubscription | null> {
+    const [sub] = await this.db.select().from(pushSubscriptions).where(eq(pushSubscriptions.endpoint, endpoint));
+    return sub || null;
+  }
+
+  async updatePushSubscription(endpoint: string, updates: Partial<PushSubscription>): Promise<PushSubscription | null> {
+    const [updated] = await this.db
+      .update(pushSubscriptions)
+      .set(updates)
+      .where(eq(pushSubscriptions.endpoint, endpoint))
+      .returning();
+    return updated || null;
+  }
 }
