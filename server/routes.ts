@@ -99,8 +99,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Login
-  app.post("/api/auth/login", async (req, res) => {
+  // Login (with rate limiting)
+  app.post("/api/auth/login", loginLimiter, async (req, res) => {
     try {
       const { username, password } = req.body;
       
