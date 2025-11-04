@@ -36,7 +36,14 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
         title: "Login Successful",
         description: `Welcome back, ${response.username}!`,
       });
+      
+      // Call onLogin and then reload to pick up admin status
       onLogin();
+      
+      // Force page reload to update admin status
+      setTimeout(() => {
+        window.location.reload();
+      }, 100);
     } catch (error: any) {
       toast({
         title: "Login Failed",
