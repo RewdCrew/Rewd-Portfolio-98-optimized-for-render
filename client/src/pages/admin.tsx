@@ -15,6 +15,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye, ShoppingCart, Swords, Bell } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
 import type { Review, MerchSignup, Product, InsertProduct, Booking, DailyQuest, InsertDailyQuest, User } from "@shared/schema";
 import AdminLogin from "@/components/admin-login";
 
@@ -164,6 +165,12 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, curren
     updateProgressMutation.mutate({ id: questId, currentProgress: finalProgress });
   };
 
+  // Helper function to get username by userId
+  const getUsernameById = (userId: string): string => {
+    const user = users.find(u => u.id === userId);
+    return user?.username || "Unknown User";
+  };
+
   const pendingQuests = dailyQuests.filter(q => q.status === "pending");
   const completedQuests = dailyQuests.filter(q => q.status === "completed");
 
@@ -296,7 +303,12 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, curren
                           data-testid={`button-complete-${quest.id}`}
                         />
                         <div className="flex-1">
-                          <h4 className="font-medium" data-testid={`quest-title-${quest.id}`}>{quest.title}</h4>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <h4 className="font-medium" data-testid={`quest-title-${quest.id}`}>{quest.title}</h4>
+                            <Badge variant="outline" className="text-xs" data-testid={`quest-user-${quest.id}`}>
+                              👤 {getUsernameById(quest.userId)}
+                            </Badge>
+                          </div>
                           {quest.notes && (
                             <p className="text-sm text-muted-foreground mt-1" data-testid={`quest-notes-${quest.id}`}>
                               {quest.notes}
@@ -416,9 +428,14 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, curren
                         <Check className="w-4 h-4 text-white" />
                       </button>
                       <div className="flex-1">
-                        <h4 className="font-medium line-through" data-testid={`quest-completed-title-${quest.id}`}>
-                          {quest.title}
-                        </h4>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h4 className="font-medium line-through" data-testid={`quest-completed-title-${quest.id}`}>
+                            {quest.title}
+                          </h4>
+                          <Badge variant="outline" className="text-xs" data-testid={`quest-completed-user-${quest.id}`}>
+                            👤 {getUsernameById(quest.userId)}
+                          </Badge>
+                        </div>
                         {quest.notes && (
                           <p className="text-sm text-muted-foreground mt-1 line-through" data-testid={`quest-completed-notes-${quest.id}`}>
                             {quest.notes}
