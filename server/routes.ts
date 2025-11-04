@@ -1,5 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import session from "express-session";
 import { storage, useDbStorage } from "./storage";
 import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema, insertDailyQuestSchema, updateDailyQuestSchema, insertPushSubscriptionSchema, insertUserSchema } from "@shared/schema";
 import { initializeDatabase } from "./initialize-db";
@@ -8,6 +9,18 @@ import { sendTestNotification, sendDailyQuestReminder } from "./push-notificatio
 import bcrypt from "bcrypt";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Set up session middleware
+  app.use(session({
+    secret: process.env.SESSION_SECRET || 'rewd-beatbox-secret-key-change-in-production',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      secure: process.env.NODE_ENV === 'production',
+      httpOnly: true,
+      maxAge: 24 * 60 * 60 * 1000 // 24 hours
+    }
+  }));
+
   // Initialize database tables on startup
   console.log('=== Starting database initialization ===');
   const dbConnected = await initializeDatabase();
