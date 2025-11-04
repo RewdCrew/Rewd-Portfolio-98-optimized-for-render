@@ -180,6 +180,8 @@ export const dailyQuests = pgTable("daily_quests", {
   title: text("title").notNull(),
   notes: text("notes"),
   status: text("status").notNull().default("pending"), // "pending" | "completed"
+  targetAmount: integer("target_amount"), // e.g., 100 push-ups
+  currentProgress: integer("current_progress").default(0), // e.g., 50 push-ups done
   completedAt: timestamp("completed_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
@@ -188,6 +190,7 @@ export const dailyQuests = pgTable("daily_quests", {
 export const insertDailyQuestSchema = createInsertSchema(dailyQuests).omit({
   id: true,
   status: true,
+  currentProgress: true,
   completedAt: true,
   createdAt: true,
   updatedAt: true,
