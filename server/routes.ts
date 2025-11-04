@@ -21,11 +21,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const users = await storage.getAllUsers();
       if (users.length === 0) {
         const hashedPassword = await bcrypt.hash('Dragon11', 10);
+        // Note: isAdmin will be set manually via SQL after first creation
         await storage.createUser({
           username: 'Rewd',
           password: hashedPassword,
         });
         console.log('✅ Admin user "Rewd" created automatically (username: Rewd, password: Dragon11)');
+        console.log('⚠️ Remember to set isAdmin=true for Rewd user via SQL: UPDATE users SET is_admin = true WHERE username = \'Rewd\';');
       } else {
         console.log(`ℹ️ Found ${users.length} existing user(s) - skipping admin creation`);
       }
@@ -99,7 +101,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json({ 
         id: user.id, 
-        username: user.username 
+        username: user.username,
+        isAdmin: user.isAdmin
       });
     } catch (error) {
       console.error('Login error:', error);
@@ -114,6 +117,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = (req.session as any).userId;
       if (!userId) {
         return res.status(401).json({ message: "Unauthorized" });
+      }
+
+      // Check if user is admin
+      const currentUser = await storage.getUserById(userId);
+      if (!currentUser || !currentUser.isAdmin) {
+        return res.status(403).json({ message: "Forbidden: Only administrators can create new users" });
       }
 
       const { username, password } = insertUserSchema.parse(req.body);

@@ -28,6 +28,9 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
         password,
       });
 
+      // Store admin status in session storage
+      sessionStorage.setItem('isAdmin', response.isAdmin ? 'true' : 'false');
+
       // Login successful
       toast({
         title: "Login Successful",

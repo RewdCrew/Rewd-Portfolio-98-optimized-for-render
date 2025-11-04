@@ -831,11 +831,14 @@ export default function AdminPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   // Check authentication status on mount
   useEffect(() => {
     const authStatus = localStorage.getItem('admin_authenticated');
+    const adminStatus = sessionStorage.getItem('isAdmin');
     setIsAuthenticated(authStatus === 'true');
+    setIsAdmin(adminStatus === 'true');
   }, []);
 
   // ALL HOOKS MUST BE CALLED BEFORE ANY CONDITIONAL RETURNS
@@ -1216,7 +1219,7 @@ export default function AdminPage() {
         </div>
 
         <Tabs defaultValue="statistics" className="w-full">
-          <TabsList className="grid w-full grid-cols-8 gap-2 mb-8">
+          <TabsList className={`grid w-full ${isAdmin ? 'grid-cols-8' : 'grid-cols-7'} gap-2 mb-8`}>
             <TabsTrigger value="statistics" className="flex items-center gap-1 px-2" data-testid="tab-statistics">
               <BarChart3 className="w-4 h-4" />
               <span className="hidden sm:inline">Statistics</span>
@@ -1250,10 +1253,12 @@ export default function AdminPage() {
                 </span>
               )}
             </TabsTrigger>
-            <TabsTrigger value="users" className="flex items-center gap-1 px-2" data-testid="tab-users">
-              <Users className="w-4 h-4" />
-              <span className="hidden sm:inline">Users</span>
-            </TabsTrigger>
+            {isAdmin && (
+              <TabsTrigger value="users" className="flex items-center gap-1 px-2" data-testid="tab-users">
+                <Users className="w-4 h-4" />
+                <span className="hidden sm:inline">Users</span>
+              </TabsTrigger>
+            )}
           </TabsList>
 
           {/* Statistics Tab */}
@@ -2011,25 +2016,27 @@ export default function AdminPage() {
           )}
           </TabsContent>
 
-          {/* Users Tab - Create Team Accounts */}
-          <TabsContent value="users">
-            <h2 className="text-3xl font-bold mb-8 text-center flex items-center justify-center gap-3" data-testid="users-title">
-              <Users className="w-8 h-8 text-rewd-red" />
-              User Management
-            </h2>
-            
-            <Card className="max-w-md mx-auto">
-              <CardHeader>
-                <CardTitle>Create New User Account</CardTitle>
-                <CardDescription>
-                  Create accounts for your team members. They will be able to view and moderate content but cannot create new users.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <CreateUserForm />
-              </CardContent>
-            </Card>
-          </TabsContent>
+          {/* Users Tab - Create Team Accounts (Admin Only) */}
+          {isAdmin && (
+            <TabsContent value="users">
+              <h2 className="text-3xl font-bold mb-8 text-center flex items-center justify-center gap-3" data-testid="users-title">
+                <Users className="w-8 h-8 text-rewd-red" />
+                User Management
+              </h2>
+              
+              <Card className="max-w-md mx-auto">
+                <CardHeader>
+                  <CardTitle>Create New User Account</CardTitle>
+                  <CardDescription>
+                    Create accounts for your team members. They will be able to view and moderate content but cannot create new users.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <CreateUserForm />
+                </CardContent>
+              </Card>
+            </TabsContent>
+          )}
         </Tabs>
         
         <div className="mt-12 text-center space-x-4">
