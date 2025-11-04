@@ -57,7 +57,7 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
     mutationFn: async ({ id, completed }: { id: string; completed: boolean }) => {
       return await apiRequest("PATCH", `/api/admin/daily-quests/${id}`, {
         status: completed ? "completed" : "pending",
-        completedAt: completed ? new Date() : null,
+        completedAt: completed ? new Date().toISOString() : null,
       });
     },
     onSuccess: () => {
