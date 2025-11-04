@@ -705,6 +705,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Push notification routes
+  // Get VAPID public key for frontend
+  app.get("/api/push/vapid-public-key", async (req, res) => {
+    try {
+      const publicKey = process.env.VAPID_PUBLIC_KEY;
+      if (!publicKey) {
+        return res.status(500).json({ message: "VAPID public key not configured" });
+      }
+      res.json({ publicKey });
+    } catch (error) {
+      console.error('Error getting VAPID public key:', error);
+      res.status(500).json({ message: "Failed to get VAPID public key" });
+    }
+  });
+
   app.post("/api/push/subscribe", async (req, res) => {
     try {
       const subscriptionData = insertPushSubscriptionSchema.parse(req.body);
@@ -720,7 +734,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/push/subscribe", async (req, res) => {
+  app.post("/api/push/unsubscribe", async (req, res) => {
     try {
       const { endpoint } = req.body;
       if (!endpoint) {

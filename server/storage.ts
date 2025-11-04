@@ -641,6 +641,8 @@ export class MemStorage implements IStorage {
       id: randomUUID(),
       title: quest.title,
       notes: quest.notes ?? null,
+      targetAmount: quest.targetAmount ?? null,
+      currentProgress: quest.currentProgress ?? null,
       status: 'pending',
       completedAt: null,
       createdAt: new Date(),

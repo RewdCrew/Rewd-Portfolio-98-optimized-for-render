@@ -13,7 +13,7 @@ import { insertProductSchema, insertDailyQuestSchema } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye, ShoppingCart, Swords } from "lucide-react";
+import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye, ShoppingCart, Swords, Bell } from "lucide-react";
 import type { Review, MerchSignup, Product, InsertProduct, Booking, DailyQuest, InsertDailyQuest } from "@shared/schema";
 import AdminLogin from "@/components/admin-login";
 
@@ -223,6 +223,9 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
           </Button>
         </CardContent>
       </Card>
+
+      {/* Notification Settings */}
+      <NotificationSettings toast={toast} queryClient={queryClient} />
 
       {/* Quest Lists */}
       {isLoading ? (
@@ -453,6 +456,234 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
         </div>
       )}
     </div>
+  );
+}
+
+// Notification Settings Component for Daily Quest Reminders
+function NotificationSettings({ toast, queryClient }: { toast: any; queryClient: any }) {
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  const [isSupported, setIsSupported] = useState(false);
+  const [permission, setPermission] = useState<NotificationPermission>("default");
+  const [notificationTime, setNotificationTime] = useState("09:00");
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    // Check if push notifications are supported
+    if ('serviceWorker' in navigator && 'PushManager' in window) {
+      setIsSupported(true);
+      setPermission(Notification.permission);
+      
+      // Check if already subscribed
+      checkSubscriptionStatus();
+    }
+  }, []);
+
+  const checkSubscriptionStatus = async () => {
+    try {
+      const registration = await navigator.serviceWorker.ready;
+      const subscription = await registration.pushManager.getSubscription();
+      setIsSubscribed(!!subscription);
+    } catch (error) {
+      console.error('Error checking subscription status:', error);
+    }
+  };
+
+  const requestPermissionAndSubscribe = async () => {
+    if (!isSupported) {
+      toast({
+        title: "Not Supported",
+        description: "Push notifications are not supported in this browser.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      // Request permission
+      const permission = await Notification.requestPermission();
+      setPermission(permission);
+
+      if (permission !== 'granted') {
+        toast({
+          title: "Permission Denied",
+          description: "Please enable notifications in your browser settings.",
+          variant: "destructive",
+        });
+        setIsLoading(false);
+        return;
+      }
+
+      // Get service worker registration
+      const registration = await navigator.serviceWorker.ready;
+
+      // Fetch VAPID public key from server
+      const vapidResponse = await fetch('/api/push/vapid-public-key');
+      const { publicKey: vapidPublicKey } = await vapidResponse.json();
+
+      // Subscribe to push notifications
+      const subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
+      });
+
+      // Send subscription to server
+      await apiRequest("POST", "/api/push/subscribe", {
+        endpoint: subscription.endpoint,
+        p256dh: arrayBufferToBase64(subscription.getKey('p256dh')!),
+        auth: arrayBufferToBase64(subscription.getKey('auth')!),
+        userAgent: navigator.userAgent,
+        notificationTime,
+        enabled: true,
+      });
+
+      setIsSubscribed(true);
+      toast({
+        title: "Subscribed!",
+        description: "You'll receive daily quest reminders at " + notificationTime,
+      });
+    } catch (error) {
+      console.error('Error subscribing to push notifications:', error);
+      toast({
+        title: "Subscription Failed",
+        description: "Failed to enable notifications. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const unsubscribe = async () => {
+    setIsLoading(true);
+    try {
+      const registration = await navigator.serviceWorker.ready;
+      const subscription = await registration.pushManager.getSubscription();
+      
+      if (subscription) {
+        await subscription.unsubscribe();
+        
+        // Remove from server
+        await apiRequest("POST", "/api/push/unsubscribe", {
+          endpoint: subscription.endpoint,
+        });
+      }
+
+      setIsSubscribed(false);
+      toast({
+        title: "Unsubscribed",
+        description: "You won't receive quest reminder notifications anymore.",
+      });
+    } catch (error) {
+      console.error('Error unsubscribing:', error);
+      toast({
+        title: "Error",
+        description: "Failed to unsubscribe. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Helper function to convert VAPID key
+  const urlBase64ToUint8Array = (base64String: string) => {
+    const padding = '='.repeat((4 - base64String.length % 4) % 4);
+    const base64 = (base64String + padding)
+      .replace(/\-/g, '+')
+      .replace(/_/g, '/');
+
+    const rawData = window.atob(base64);
+    const outputArray = new Uint8Array(rawData.length);
+
+    for (let i = 0; i < rawData.length; ++i) {
+      outputArray[i] = rawData.charCodeAt(i);
+    }
+    return outputArray;
+  };
+
+  const arrayBufferToBase64 = (buffer: ArrayBuffer) => {
+    const bytes = new Uint8Array(buffer);
+    let binary = '';
+    for (let i = 0; i < bytes.byteLength; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return window.btoa(binary);
+  };
+
+  if (!isSupported) {
+    return null; // Don't show if not supported
+  }
+
+  return (
+    <Card className="border-2 border-blue-500/20 shadow-xl" data-testid="notification-settings-card">
+      <CardHeader>
+        <h3 className="text-xl font-bold flex items-center gap-2">
+          <Bell className="w-5 h-5 text-blue-500" />
+          Quest Reminder Notifications
+        </h3>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <p className="text-sm text-muted-foreground">
+          Get daily reminders to complete your quests. Works even when the app is closed!
+        </p>
+        
+        {permission === 'denied' && (
+          <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-4">
+            <p className="text-sm text-red-500">
+              Notifications are blocked. Please enable them in your browser settings.
+            </p>
+          </div>
+        )}
+
+        {!isSubscribed ? (
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="notification-time">Reminder Time</Label>
+              <Input
+                id="notification-time"
+                type="time"
+                value={notificationTime}
+                onChange={(e) => setNotificationTime(e.target.value)}
+                className="mt-2"
+                data-testid="input-notification-time"
+              />
+              <p className="text-xs text-muted-foreground mt-1">
+                Choose when you want to receive daily quest reminders
+              </p>
+            </div>
+
+            <Button
+              onClick={requestPermissionAndSubscribe}
+              disabled={isLoading || permission === 'denied'}
+              className="w-full bg-blue-500 hover:bg-blue-600"
+              data-testid="button-subscribe-notifications"
+            >
+              {isLoading ? "Subscribing..." : "🔔 Enable Notifications"}
+            </Button>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
+              <p className="text-sm text-green-600 dark:text-green-400 flex items-center gap-2">
+                <Check className="w-4 h-4" />
+                Notifications enabled! You'll receive reminders at {notificationTime}
+              </p>
+            </div>
+
+            <Button
+              onClick={unsubscribe}
+              disabled={isLoading}
+              variant="outline"
+              className="w-full"
+              data-testid="button-unsubscribe-notifications"
+            >
+              {isLoading ? "Unsubscribing..." : "Disable Notifications"}
+            </Button>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 
