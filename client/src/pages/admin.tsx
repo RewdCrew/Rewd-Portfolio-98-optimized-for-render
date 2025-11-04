@@ -28,6 +28,7 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
 }) {
   const [newQuestTitle, setNewQuestTitle] = useState("");
   const [newQuestNotes, setNewQuestNotes] = useState("");
+  const [newQuestTarget, setNewQuestTarget] = useState("");
 
   // Create quest mutation
   const createQuestMutation = useMutation({
@@ -38,6 +39,7 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/daily-quests"] });
       setNewQuestTitle("");
       setNewQuestNotes("");
+      setNewQuestTarget("");
       toast({
         title: "Quest Created!",
         description: "New quest added to your daily tasks.",
@@ -49,6 +51,18 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
         description: "Failed to create quest.",
         variant: "destructive",
       });
+    },
+  });
+
+  // Update progress mutation
+  const updateProgressMutation = useMutation({
+    mutationFn: async ({ id, currentProgress }: { id: string; currentProgress: number }) => {
+      return await apiRequest("PATCH", `/api/admin/daily-quests/${id}`, {
+        currentProgress,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/daily-quests"] });
     },
   });
 
@@ -89,10 +103,19 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
       return;
     }
 
+    const targetAmount = newQuestTarget.trim() ? parseInt(newQuestTarget, 10) : null;
+
     createQuestMutation.mutate({
       title: newQuestTitle.trim(),
       notes: newQuestNotes.trim() || null,
+      targetAmount: targetAmount && !isNaN(targetAmount) ? targetAmount : null,
     });
+  };
+
+  const handleProgressChange = (questId: string, currentProgress: number, targetAmount: number | null) => {
+    const newProgress = Math.max(0, currentProgress);
+    const finalProgress = targetAmount ? Math.min(newProgress, targetAmount) : newProgress;
+    updateProgressMutation.mutate({ id: questId, currentProgress: finalProgress });
   };
 
   const pendingQuests = dailyQuests.filter(q => q.status === "pending");
@@ -115,7 +138,7 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
               id="quest-title"
               value={newQuestTitle}
               onChange={(e) => setNewQuestTitle(e.target.value)}
-              placeholder="Train for 1 hour"
+              placeholder="Do push-ups"
               className="mt-2"
               data-testid="input-quest-title"
               onKeyDown={(e) => {
@@ -125,6 +148,22 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
                 }
               }}
             />
+          </div>
+          <div>
+            <Label htmlFor="quest-target">Target Amount (Optional)</Label>
+            <Input
+              id="quest-target"
+              type="number"
+              value={newQuestTarget}
+              onChange={(e) => setNewQuestTarget(e.target.value)}
+              placeholder="e.g., 100 push-ups"
+              className="mt-2"
+              data-testid="input-quest-target"
+              min="1"
+            />
+            <p className="text-xs text-muted-foreground mt-1">
+              Set a target amount to track progress (e.g., 100 push-ups, 10 rounds)
+            </p>
           </div>
           <div>
             <Label htmlFor="quest-notes">Notes (Optional)</Label>
@@ -171,36 +210,109 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
                   No active quests. Add some above!
                 </p>
               ) : (
-                pendingQuests.map((quest) => (
-                  <div
-                    key={quest.id}
-                    className="flex items-start gap-3 p-4 bg-orange-50 dark:bg-orange-950/20 rounded-lg border-2 border-orange-200 dark:border-orange-800 hover:shadow-md transition-all"
-                    data-testid={`quest-pending-${quest.id}`}
-                  >
-                    <button
-                      onClick={() => toggleQuestMutation.mutate({ id: quest.id, completed: true })}
-                      className="mt-0.5 w-6 h-6 rounded border-2 border-orange-500 hover:bg-orange-100 dark:hover:bg-orange-900/50 flex-shrink-0"
-                      data-testid={`button-complete-${quest.id}`}
-                    />
-                    <div className="flex-1">
-                      <h4 className="font-medium" data-testid={`quest-title-${quest.id}`}>{quest.title}</h4>
-                      {quest.notes && (
-                        <p className="text-sm text-muted-foreground mt-1" data-testid={`quest-notes-${quest.id}`}>
-                          {quest.notes}
-                        </p>
+                pendingQuests.map((quest) => {
+                  const current = quest.currentProgress || 0;
+                  const target = quest.targetAmount;
+                  const remaining = target ? Math.max(0, target - current) : null;
+                  const progressPercent = target ? Math.min(100, (current / target) * 100) : 0;
+                  
+                  return (
+                    <div
+                      key={quest.id}
+                      className="flex flex-col gap-3 p-4 bg-orange-50 dark:bg-orange-950/20 rounded-lg border-2 border-orange-200 dark:border-orange-800 hover:shadow-md transition-all"
+                      data-testid={`quest-pending-${quest.id}`}
+                    >
+                      <div className="flex items-start gap-3">
+                        <button
+                          onClick={() => toggleQuestMutation.mutate({ id: quest.id, completed: true })}
+                          className="mt-0.5 w-6 h-6 rounded border-2 border-orange-500 hover:bg-orange-100 dark:hover:bg-orange-900/50 flex-shrink-0"
+                          data-testid={`button-complete-${quest.id}`}
+                        />
+                        <div className="flex-1">
+                          <h4 className="font-medium" data-testid={`quest-title-${quest.id}`}>{quest.title}</h4>
+                          {quest.notes && (
+                            <p className="text-sm text-muted-foreground mt-1" data-testid={`quest-notes-${quest.id}`}>
+                              {quest.notes}
+                            </p>
+                          )}
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => deleteQuestMutation.mutate(quest.id)}
+                          className="hover:bg-red-100 dark:hover:bg-red-900/50 hover:text-red-600"
+                          data-testid={`button-delete-${quest.id}`}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                      
+                      {/* Progress Tracking */}
+                      {target && (
+                        <div className="space-y-2 pl-9">
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="font-medium text-orange-700 dark:text-orange-400">
+                              Progress: {current} / {target}
+                            </span>
+                            <span className="text-muted-foreground">
+                              {remaining} remaining
+                            </span>
+                          </div>
+                          
+                          {/* Progress Bar */}
+                          <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                            <div 
+                              className="bg-orange-500 h-full transition-all duration-300"
+                              style={{ width: `${progressPercent}%` }}
+                              data-testid={`progress-bar-${quest.id}`}
+                            />
+                          </div>
+                          
+                          {/* Progress Controls */}
+                          <div className="flex items-center gap-2">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => handleProgressChange(quest.id, current - 1, target)}
+                              disabled={current <= 0}
+                              className="h-8 px-2"
+                              data-testid={`button-decrease-${quest.id}`}
+                            >
+                              −
+                            </Button>
+                            <Input
+                              type="number"
+                              value={current}
+                              onChange={(e) => {
+                                const val = parseInt(e.target.value, 10);
+                                if (!isNaN(val)) {
+                                  handleProgressChange(quest.id, val, target);
+                                }
+                              }}
+                              className="h-8 text-center w-20"
+                              data-testid={`input-progress-${quest.id}`}
+                              min="0"
+                              max={target || undefined}
+                            />
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => handleProgressChange(quest.id, current + 1, target)}
+                              disabled={current >= target}
+                              className="h-8 px-2"
+                              data-testid={`button-increase-${quest.id}`}
+                            >
+                              +
+                            </Button>
+                            <span className="text-sm text-muted-foreground ml-2">
+                              ({Math.round(progressPercent)}%)
+                            </span>
+                          </div>
+                        </div>
                       )}
                     </div>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => deleteQuestMutation.mutate(quest.id)}
-                      className="hover:bg-red-100 dark:hover:bg-red-900/50 hover:text-red-600"
-                      data-testid={`button-delete-${quest.id}`}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
-                  </div>
-                ))
+                  );
+                })
               )}
             </CardContent>
           </Card>
@@ -219,45 +331,55 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
                   No completed quests yet. Get leveling up!
                 </p>
               ) : (
-                completedQuests.map((quest) => (
-                  <div
-                    key={quest.id}
-                    className="flex items-start gap-3 p-4 bg-green-50 dark:bg-green-950/20 rounded-lg border-2 border-green-200 dark:border-green-800 hover:shadow-md transition-all opacity-75"
-                    data-testid={`quest-completed-${quest.id}`}
-                  >
-                    <button
-                      onClick={() => toggleQuestMutation.mutate({ id: quest.id, completed: false })}
-                      className="mt-0.5 w-6 h-6 rounded border-2 border-green-500 bg-green-500 hover:bg-green-600 flex-shrink-0 flex items-center justify-center"
-                      data-testid={`button-uncomplete-${quest.id}`}
+                completedQuests.map((quest) => {
+                  const current = quest.currentProgress || 0;
+                  const target = quest.targetAmount;
+                  
+                  return (
+                    <div
+                      key={quest.id}
+                      className="flex items-start gap-3 p-4 bg-green-50 dark:bg-green-950/20 rounded-lg border-2 border-green-200 dark:border-green-800 hover:shadow-md transition-all opacity-75"
+                      data-testid={`quest-completed-${quest.id}`}
                     >
-                      <Check className="w-4 h-4 text-white" />
-                    </button>
-                    <div className="flex-1">
-                      <h4 className="font-medium line-through" data-testid={`quest-completed-title-${quest.id}`}>
-                        {quest.title}
-                      </h4>
-                      {quest.notes && (
-                        <p className="text-sm text-muted-foreground mt-1 line-through" data-testid={`quest-completed-notes-${quest.id}`}>
-                          {quest.notes}
-                        </p>
-                      )}
-                      {quest.completedAt && (
-                        <p className="text-xs text-green-600 dark:text-green-400 mt-1" data-testid={`quest-completed-at-${quest.id}`}>
-                          ✓ Completed {new Date(quest.completedAt).toLocaleString()}
-                        </p>
-                      )}
+                      <button
+                        onClick={() => toggleQuestMutation.mutate({ id: quest.id, completed: false })}
+                        className="mt-0.5 w-6 h-6 rounded border-2 border-green-500 bg-green-500 hover:bg-green-600 flex-shrink-0 flex items-center justify-center"
+                        data-testid={`button-uncomplete-${quest.id}`}
+                      >
+                        <Check className="w-4 h-4 text-white" />
+                      </button>
+                      <div className="flex-1">
+                        <h4 className="font-medium line-through" data-testid={`quest-completed-title-${quest.id}`}>
+                          {quest.title}
+                        </h4>
+                        {quest.notes && (
+                          <p className="text-sm text-muted-foreground mt-1 line-through" data-testid={`quest-completed-notes-${quest.id}`}>
+                            {quest.notes}
+                          </p>
+                        )}
+                        {target && (
+                          <p className="text-xs text-green-600 dark:text-green-400 mt-1" data-testid={`quest-completed-progress-${quest.id}`}>
+                            🎯 Final: {current} / {target} ({Math.round((current / target) * 100)}%)
+                          </p>
+                        )}
+                        {quest.completedAt && (
+                          <p className="text-xs text-green-600 dark:text-green-400 mt-1" data-testid={`quest-completed-at-${quest.id}`}>
+                            ✓ Completed {new Date(quest.completedAt).toLocaleString()}
+                          </p>
+                        )}
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => deleteQuestMutation.mutate(quest.id)}
+                        className="hover:bg-red-100 dark:hover:bg-red-900/50 hover:text-red-600"
+                        data-testid={`button-delete-completed-${quest.id}`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
                     </div>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => deleteQuestMutation.mutate(quest.id)}
-                      className="hover:bg-red-100 dark:hover:bg-red-900/50 hover:text-red-600"
-                      data-testid={`button-delete-completed-${quest.id}`}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
-                  </div>
-                ))
+                  );
+                })
               )}
             </CardContent>
           </Card>
