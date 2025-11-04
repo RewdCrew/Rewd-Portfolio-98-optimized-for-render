@@ -833,12 +833,25 @@ export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
 
-  // Check authentication status on mount
+  // Check authentication status and admin status from API on mount
   useEffect(() => {
     const authStatus = localStorage.getItem('admin_authenticated');
-    const adminStatus = sessionStorage.getItem('isAdmin');
     setIsAuthenticated(authStatus === 'true');
-    setIsAdmin(adminStatus === 'true');
+
+    // Fetch current user info to check admin status
+    if (authStatus === 'true') {
+      fetch('/api/auth/me')
+        .then(res => res.json())
+        .then(data => {
+          if (data.isAdmin !== undefined) {
+            setIsAdmin(data.isAdmin);
+            console.log('User admin status:', data.isAdmin);
+          }
+        })
+        .catch(err => {
+          console.error('Failed to fetch user info:', err);
+        });
+    }
   }, []);
 
   // ALL HOOKS MUST BE CALLED BEFORE ANY CONDITIONAL RETURNS
