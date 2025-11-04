@@ -1,0 +1,86 @@
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '1449',
+  routine: 'parserOpenTable',
+  sourceError: undefined
+}
+6:33:40 AM [express] GET /api/admin/cart-analytics 500 in 5ms :: {"message":"Failed to fetch cart an…
+Error fetching visit stats: NeonDbError: relation "visits" does not exist
+    at execute (file:///opt/render/project/src/node_modules/@neondatabase/serverless/index.mjs:1556:55)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async NeonHttpPreparedQuery.execute (file:///opt/render/project/src/node_modules/drizzle-orm/neon-http/session.js:40:20)
+    at async DbStorage.getVisitStats (file:///opt/render/project/src/dist/index.js:618:23)
+    at async file:///opt/render/project/src/dist/index.js:1361:21 {
+  severity: 'ERROR',
+  code: '42P01',
+  detail: undefined,
+  hint: undefined,
+  position: '103',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '1449',
+  routine: 'parserOpenTable',
+  sourceError: undefined
+}
+6:33:41 AM [express] GET /api/admin/visit-stats 500 in 7ms :: {"message":"Failed to fetch visit stat…
+Error fetching daily quests: NeonDbError: relation "daily_quests" does not exist
+    at execute (file:///opt/render/project/src/node_modules/@neondatabase/serverless/index.mjs:1556:55)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async NeonHttpPreparedQuery.execute (file:///opt/render/project/src/node_modules/drizzle-orm/neon-http/session.js:40:20)
+    at async DbStorage.getDailyQuests (file:///opt/render/project/src/dist/index.js:679:20)
+    at async file:///opt/render/project/src/dist/index.js:1422:22 {
+  severity: 'ERROR',
+  code: '42P01',
+  detail: undefined,
+  hint: undefined,
+  position: '127',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '1449',
+  routine: 'parserOpenTable',
+  sourceError: undefined
+}
+6:33:41 AM [express] GET /api/admin/daily-quests 500 in 10ms :: {"message":"Failed to fetch daily qu…
+Error fetching cart analytics: NeonDbError: relation "cart_events" does not exist
+    at execute (file:///opt/render/project/src/node_modules/@neondatabase/serverless/index.mjs:1556:55)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async NeonHttpPreparedQuery.execute (file:///opt/render/project/src/node_modules/drizzle-orm/neon-http/session.js:40:20)
+    at async DbStorage.getCartAnalytics (file:///opt/render/project/src/dist/index.js:650:23)
+    at async file:///opt/render/project/src/dist/index.js:1384:25 {
+  severity: 'ERROR',
+  code: '42P01',
+  detail: undefined,
+  hint: undefined,
+  position: '82',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '1449',
+  routine: 'parserOpenTable',
+  sourceError: undefined
+}
+6:33:41 AM [express] GET /api/admin/cart-analytics 500 in 8ms :: {"message":"Failed to fetch cart an…
