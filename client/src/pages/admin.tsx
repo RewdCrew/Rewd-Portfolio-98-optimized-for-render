@@ -594,6 +594,7 @@ function NotificationSettings({ toast, queryClient }: { toast: any; queryClient:
         auth: arrayBufferToBase64(subscription.getKey('auth')!),
         userAgent: navigator.userAgent,
         notificationTime,
+        timezoneOffset: new Date().getTimezoneOffset(), // Minutes offset from UTC (negative for ahead of UTC)
         enabled: true,
       });
 

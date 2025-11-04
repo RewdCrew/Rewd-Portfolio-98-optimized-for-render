@@ -43,36 +43,39 @@ async function sendPushNotification(
 
 async function checkAndSendNotifications() {
   try {
-    // Get current time in HH:MM format
-    const now = new Date();
-    const currentHour = now.getHours().toString().padStart(2, '0');
-    const currentMinute = now.getMinutes().toString().padStart(2, '0');
-    const currentTime = `${currentHour}:${currentMinute}`;
+    // Get current UTC time
+    const nowUtc = new Date();
+    console.log(`🔔 Checking for notifications (Server UTC time: ${nowUtc.toISOString()})...`);
 
-    console.log(`🔔 Checking for notifications to send at ${currentTime}...`);
-
-    // DEBUG: Get ALL subscriptions to see what's in the database
-    const allSubs = await db.query.pushSubscriptions.findMany();
-    console.log(`📊 Total subscriptions in DB: ${allSubs.length}`);
-    allSubs.forEach(sub => {
-      console.log(`  - Time: "${sub.notificationTime}", Enabled: ${sub.enabled}, Endpoint: ${sub.endpoint.substring(0, 50)}...`);
+    // Get all enabled subscriptions
+    const allSubs = await db.query.pushSubscriptions.findMany({
+      where: (subs, { eq }) => eq(subs.enabled, true),
     });
+    
+    console.log(`📊 Total enabled subscriptions in DB: ${allSubs.length}`);
 
-    // Get all enabled subscriptions with this notification time
-    const subscriptionsToNotify = await db.query.pushSubscriptions.findMany({
-      where: (subs, { eq, and }) => 
-        and(
-          eq(subs.enabled, true),
-          eq(subs.notificationTime, currentTime)
-        ),
+    // Check each subscription by converting UTC time to user's local time
+    const subscriptionsToNotify = allSubs.filter(sub => {
+      // Convert UTC time to user's local time using their timezone offset
+      // getTimezoneOffset() returns positive for behind UTC, negative for ahead
+      // We stored the offset as returned by getTimezoneOffset(), so we subtract it
+      const userLocalTime = new Date(nowUtc.getTime() - (sub.timezoneOffset || 0) * 60 * 1000);
+      const userHour = userLocalTime.getUTCHours().toString().padStart(2, '0');
+      const userMinute = userLocalTime.getUTCMinutes().toString().padStart(2, '0');
+      const userCurrentTime = `${userHour}:${userMinute}`;
+      
+      const matches = userCurrentTime === sub.notificationTime;
+      console.log(`  - Time: "${sub.notificationTime}", TZ offset: ${sub.timezoneOffset}min, User local time: ${userCurrentTime}, Match: ${matches ? '✅' : '❌'}`);
+      
+      return matches;
     });
 
     if (subscriptionsToNotify.length === 0) {
-      console.log(`ℹ️  No subscriptions scheduled for ${currentTime}`);
+      console.log(`ℹ️  No subscriptions to notify at this time`);
       return;
     }
 
-    console.log(`📬 Found ${subscriptionsToNotify.length} subscription(s) to notify at ${currentTime}`);
+    console.log(`📬 Found ${subscriptionsToNotify.length} subscription(s) to notify`);
 
     // Get pending quests
     const pendingQuests = await db.query.dailyQuests.findMany({

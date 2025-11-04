@@ -218,7 +218,8 @@ export const pushSubscriptions = pgTable("push_subscriptions", {
   p256dh: text("p256dh").notNull(),
   auth: text("auth").notNull(),
   userAgent: text("user_agent"),
-  notificationTime: text("notification_time").default("09:00"), // Time to send daily reminder (HH:mm)
+  notificationTime: text("notification_time").default("09:00"), // Time to send daily reminder (HH:mm in user's local time)
+  timezoneOffset: integer("timezone_offset").default(0), // User's timezone offset in minutes from UTC (e.g., -420 for PST)
   enabled: boolean("enabled").default(true).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
