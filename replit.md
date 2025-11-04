@@ -2,6 +2,8 @@
 
 This is a professional portfolio website for Vincent Söder Willhans (REWD), a Swedish beatboxer. The site showcases his achievements, performances, and provides functionality for visitors to leave reviews and sign up for merchandise notifications. The application is built as a full-stack web application with a React frontend and Express.js backend, featuring a modern design with Tailwind CSS and shadcn/ui components.
 
+**Progressive Web App (PWA)**: The site is a fully functional PWA that can be installed on mobile devices (iOS and Android) for quick access to daily quests and other features directly from the home screen.
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
@@ -13,10 +15,20 @@ Preferred communication style: Simple, everyday language.
 - **Styling**: Tailwind CSS with custom CSS variables for theming (red/black/white color scheme)
 - **UI Components**: shadcn/ui component library built on Radix UI primitives
 - **Routing**: Wouter for lightweight client-side routing
-- **State Management**: TanStack React Query for server state management
+- **State Management**: TanStack React Query for server state management with optimistic updates for instant UI feedback
 - **Form Handling**: React Hook Form with Zod validation
+- **PWA Features**: Service worker for offline functionality, manifest.json for installability, iOS-optimized meta tags
 
 The frontend is structured as a single-page application with component-based architecture. The main page displays sections for hero, about, portfolio, performances, reviews, contact, and merchandise signup.
+
+### Progressive Web App (PWA) Implementation
+- **Manifest**: `/client/public/manifest.json` - Defines app metadata, icons, theme colors, and shortcuts
+- **Service Worker**: `/client/public/sw.js` - Handles offline caching, network-first strategy with cache fallback
+- **Offline Page**: `/client/public/offline.html` - Friendly offline experience when network is unavailable
+- **Registration**: Service worker registered in production mode via `client/src/utils/registerSW.ts`
+- **iOS Support**: Apple-specific meta tags for home screen installation and status bar styling
+- **Icons**: 192x192 and 512x512 PWA icons, plus apple-touch-icon for iOS
+- **Shortcuts**: Deep link to Daily Quests section for quick access from home screen
 
 ## Backend Architecture
 - **Framework**: Express.js with TypeScript
@@ -31,7 +43,8 @@ The backend follows a layered architecture with route handlers, storage abstract
 - **Primary Database**: PostgreSQL configured via Drizzle ORM
 - **Connection**: Neon Database serverless PostgreSQL
 - **Schema Management**: Drizzle migrations with schema definitions in TypeScript
-- **Tables**: Reviews, merchandise signups, and users (with UUID primary keys)
+- **Tables**: Reviews, merchandise signups, users, products, bookings, videos, competitions, visits (analytics), cart_events (shopping analytics), daily_quests (personal task tracker with progress tracking)
+- **Daily Quests Features**: Target amounts, current progress tracking, completion timestamps, optimistic UI updates for instant feedback
 
 ## Development Setup
 - **Build System**: Vite for frontend bundling and development server
