@@ -9,15 +9,293 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertProductSchema } from "@shared/schema";
+import { insertProductSchema, insertDailyQuestSchema } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye, ShoppingCart } from "lucide-react";
-import type { Review, MerchSignup, Product, InsertProduct, Booking } from "@shared/schema";
+import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye, ShoppingCart, Swords } from "lucide-react";
+import type { Review, MerchSignup, Product, InsertProduct, Booking, DailyQuest, InsertDailyQuest } from "@shared/schema";
 import AdminLogin from "@/components/admin-login";
 
 const APP_VERSION = "2.1.0"; // Updated: URL-based product images for Render.com
+
+// Daily Quests Section Component (Solo Leveling-inspired)
+function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
+  dailyQuests: DailyQuest[];
+  isLoading: boolean;
+  queryClient: any;
+  toast: any;
+}) {
+  const [newQuestTitle, setNewQuestTitle] = useState("");
+  const [newQuestNotes, setNewQuestNotes] = useState("");
+
+  // Create quest mutation
+  const createQuestMutation = useMutation({
+    mutationFn: async (quest: InsertDailyQuest) => {
+      return await apiRequest("POST", "/api/admin/daily-quests", quest);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/daily-quests"] });
+      setNewQuestTitle("");
+      setNewQuestNotes("");
+      toast({
+        title: "Quest Created!",
+        description: "New quest added to your daily tasks.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to create quest.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Toggle quest completion mutation
+  const toggleQuestMutation = useMutation({
+    mutationFn: async ({ id, completed }: { id: string; completed: boolean }) => {
+      return await apiRequest("PATCH", `/api/admin/daily-quests/${id}`, {
+        status: completed ? "completed" : "pending",
+        completedAt: completed ? new Date() : null,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/daily-quests"] });
+    },
+  });
+
+  // Delete quest mutation
+  const deleteQuestMutation = useMutation({
+    mutationFn: async (id: string) => {
+      return await apiRequest("DELETE", `/api/admin/daily-quests/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/daily-quests"] });
+      toast({
+        title: "Quest Deleted",
+        description: "Quest removed from your list.",
+      });
+    },
+  });
+
+  const handleAddQuest = () => {
+    if (!newQuestTitle.trim()) {
+      toast({
+        title: "Error",
+        description: "Quest title is required.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    createQuestMutation.mutate({
+      title: newQuestTitle.trim(),
+      notes: newQuestNotes.trim() || null,
+    });
+  };
+
+  const pendingQuests = dailyQuests.filter(q => q.status === "pending");
+  const completedQuests = dailyQuests.filter(q => q.status === "completed");
+
+  return (
+    <div className="space-y-8">
+      {/* Add New Quest Card */}
+      <Card className="border-2 border-rewd-red/20 shadow-xl" data-testid="add-quest-card">
+        <CardHeader>
+          <h3 className="text-xl font-bold flex items-center gap-2">
+            <Plus className="w-5 h-5 text-rewd-red" />
+            Add New Quest
+          </h3>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div>
+            <Label htmlFor="quest-title">Quest Title *</Label>
+            <Input
+              id="quest-title"
+              value={newQuestTitle}
+              onChange={(e) => setNewQuestTitle(e.target.value)}
+              placeholder="Train for 1 hour"
+              className="mt-2"
+              data-testid="input-quest-title"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  handleAddQuest();
+                }
+              }}
+            />
+          </div>
+          <div>
+            <Label htmlFor="quest-notes">Notes (Optional)</Label>
+            <Textarea
+              id="quest-notes"
+              value={newQuestNotes}
+              onChange={(e) => setNewQuestNotes(e.target.value)}
+              placeholder="Additional details about this quest..."
+              className="mt-2 min-h-[80px]"
+              data-testid="input-quest-notes"
+            />
+          </div>
+          <Button
+            onClick={handleAddQuest}
+            disabled={createQuestMutation.isPending}
+            className="w-full bg-rewd-red hover:bg-rewd-red/90"
+            data-testid="button-add-quest"
+          >
+            {createQuestMutation.isPending ? "Creating..." : "⚔️ Create Quest"}
+          </Button>
+        </CardContent>
+      </Card>
+
+      {/* Quest Lists */}
+      {isLoading ? (
+        <Card data-testid="quests-loading">
+          <CardContent className="p-6 text-center text-muted-foreground">
+            Loading quests...
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Pending Quests */}
+          <Card className="shadow-xl" data-testid="pending-quests-card">
+            <CardHeader>
+              <h3 className="text-xl font-bold flex items-center gap-2">
+                <Swords className="w-5 h-5 text-orange-500" />
+                Active Quests ({pendingQuests.length})
+              </h3>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {pendingQuests.length === 0 ? (
+                <p className="text-center text-muted-foreground py-8" data-testid="no-pending-quests">
+                  No active quests. Add some above!
+                </p>
+              ) : (
+                pendingQuests.map((quest) => (
+                  <div
+                    key={quest.id}
+                    className="flex items-start gap-3 p-4 bg-orange-50 dark:bg-orange-950/20 rounded-lg border-2 border-orange-200 dark:border-orange-800 hover:shadow-md transition-all"
+                    data-testid={`quest-pending-${quest.id}`}
+                  >
+                    <button
+                      onClick={() => toggleQuestMutation.mutate({ id: quest.id, completed: true })}
+                      className="mt-0.5 w-6 h-6 rounded border-2 border-orange-500 hover:bg-orange-100 dark:hover:bg-orange-900/50 flex-shrink-0"
+                      data-testid={`button-complete-${quest.id}`}
+                    />
+                    <div className="flex-1">
+                      <h4 className="font-medium" data-testid={`quest-title-${quest.id}`}>{quest.title}</h4>
+                      {quest.notes && (
+                        <p className="text-sm text-muted-foreground mt-1" data-testid={`quest-notes-${quest.id}`}>
+                          {quest.notes}
+                        </p>
+                      )}
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => deleteQuestMutation.mutate(quest.id)}
+                      className="hover:bg-red-100 dark:hover:bg-red-900/50 hover:text-red-600"
+                      data-testid={`button-delete-${quest.id}`}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </div>
+                ))
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Completed Quests */}
+          <Card className="shadow-xl" data-testid="completed-quests-card">
+            <CardHeader>
+              <h3 className="text-xl font-bold flex items-center gap-2">
+                <Check className="w-5 h-5 text-green-500" />
+                Completed Quests ({completedQuests.length})
+              </h3>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {completedQuests.length === 0 ? (
+                <p className="text-center text-muted-foreground py-8" data-testid="no-completed-quests">
+                  No completed quests yet. Get leveling up!
+                </p>
+              ) : (
+                completedQuests.map((quest) => (
+                  <div
+                    key={quest.id}
+                    className="flex items-start gap-3 p-4 bg-green-50 dark:bg-green-950/20 rounded-lg border-2 border-green-200 dark:border-green-800 hover:shadow-md transition-all opacity-75"
+                    data-testid={`quest-completed-${quest.id}`}
+                  >
+                    <button
+                      onClick={() => toggleQuestMutation.mutate({ id: quest.id, completed: false })}
+                      className="mt-0.5 w-6 h-6 rounded border-2 border-green-500 bg-green-500 hover:bg-green-600 flex-shrink-0 flex items-center justify-center"
+                      data-testid={`button-uncomplete-${quest.id}`}
+                    >
+                      <Check className="w-4 h-4 text-white" />
+                    </button>
+                    <div className="flex-1">
+                      <h4 className="font-medium line-through" data-testid={`quest-completed-title-${quest.id}`}>
+                        {quest.title}
+                      </h4>
+                      {quest.notes && (
+                        <p className="text-sm text-muted-foreground mt-1 line-through" data-testid={`quest-completed-notes-${quest.id}`}>
+                          {quest.notes}
+                        </p>
+                      )}
+                      {quest.completedAt && (
+                        <p className="text-xs text-green-600 dark:text-green-400 mt-1" data-testid={`quest-completed-at-${quest.id}`}>
+                          ✓ Completed {new Date(quest.completedAt).toLocaleString()}
+                        </p>
+                      )}
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => deleteQuestMutation.mutate(quest.id)}
+                      className="hover:bg-red-100 dark:hover:bg-red-900/50 hover:text-red-600"
+                      data-testid={`button-delete-completed-${quest.id}`}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </div>
+                ))
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Quest Stats */}
+      {dailyQuests.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card className="shadow-lg">
+            <CardContent className="p-6 text-center">
+              <p className="text-sm text-muted-foreground mb-1">Total Quests</p>
+              <p className="text-3xl font-bold text-rewd-red" data-testid="total-quests">
+                {dailyQuests.length}
+              </p>
+            </CardContent>
+          </Card>
+          <Card className="shadow-lg">
+            <CardContent className="p-6 text-center">
+              <p className="text-sm text-muted-foreground mb-1">Active</p>
+              <p className="text-3xl font-bold text-orange-500" data-testid="active-quests">
+                {pendingQuests.length}
+              </p>
+            </CardContent>
+          </Card>
+          <Card className="shadow-lg">
+            <CardContent className="p-6 text-center">
+              <p className="text-sm text-muted-foreground mb-1">Completed</p>
+              <p className="text-3xl font-bold text-green-500" data-testid="completed-quests-count">
+                {completedQuests.length}
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function AdminPage() {
   const { toast } = useToast();
@@ -82,6 +360,13 @@ export default function AdminPage() {
     recentCartEvents: any[];
   }>({
     queryKey: ["/api/admin/cart-analytics"],
+    retry: 1,
+    enabled: isAuthenticated,
+  });
+
+  // Fetch daily quests
+  const { data: dailyQuests = [], isLoading: questsLoading } = useQuery<DailyQuest[]>({
+    queryKey: ["/api/admin/daily-quests"],
     retry: 1,
     enabled: isAuthenticated,
   });
@@ -401,10 +686,14 @@ export default function AdminPage() {
         </div>
 
         <Tabs defaultValue="statistics" className="w-full">
-          <TabsList className="grid w-full grid-cols-6 gap-2 mb-8">
+          <TabsList className="grid w-full grid-cols-7 gap-2 mb-8">
             <TabsTrigger value="statistics" className="flex items-center gap-1 px-2" data-testid="tab-statistics">
               <BarChart3 className="w-4 h-4" />
               <span className="hidden sm:inline">Statistics</span>
+            </TabsTrigger>
+            <TabsTrigger value="quests" className="flex items-center gap-1 px-2" data-testid="tab-quests">
+              <Check className="w-4 h-4" />
+              <span className="hidden sm:inline">Quests</span>
             </TabsTrigger>
             <TabsTrigger value="pending" className="flex items-center gap-1 px-2" data-testid="tab-pending">
               <Star className="w-4 h-4" />
@@ -680,6 +969,21 @@ export default function AdminPage() {
               )}
             </>
           )}
+          </TabsContent>
+
+          {/* Daily Quests Tab (Solo Leveling Style) */}
+          <TabsContent value="quests">
+            <h2 className="text-3xl font-bold mb-8 text-center flex items-center justify-center gap-3" data-testid="quests-title">
+              <Swords className="w-8 h-8 text-rewd-red" />
+              ⚔️ Daily Quests
+            </h2>
+
+            <DailyQuestsSection 
+              dailyQuests={dailyQuests} 
+              isLoading={questsLoading}
+              queryClient={queryClient}
+              toast={toast}
+            />
           </TabsContent>
 
           {/* Pending Reviews Tab */}
