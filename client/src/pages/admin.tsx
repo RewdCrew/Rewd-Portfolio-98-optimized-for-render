@@ -54,14 +54,39 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
     },
   });
 
-  // Update progress mutation
+  // Update progress mutation with optimistic updates for instant UI response
   const updateProgressMutation = useMutation({
     mutationFn: async ({ id, currentProgress }: { id: string; currentProgress: number }) => {
       return await apiRequest("PATCH", `/api/admin/daily-quests/${id}`, {
         currentProgress,
       });
     },
-    onSuccess: () => {
+    onMutate: async ({ id, currentProgress }) => {
+      // Cancel any outgoing refetches
+      await queryClient.cancelQueries({ queryKey: ["/api/admin/daily-quests"] });
+      
+      // Snapshot the previous value
+      const previousQuests = queryClient.getQueryData(["/api/admin/daily-quests"]);
+      
+      // Optimistically update to the new value
+      queryClient.setQueryData(["/api/admin/daily-quests"], (old: DailyQuest[] | undefined) => {
+        if (!old) return old;
+        return old.map(quest => 
+          quest.id === id ? { ...quest, currentProgress } : quest
+        );
+      });
+      
+      // Return context with the snapshot
+      return { previousQuests };
+    },
+    onError: (err, variables, context) => {
+      // Rollback on error
+      if (context?.previousQuests) {
+        queryClient.setQueryData(["/api/admin/daily-quests"], context.previousQuests);
+      }
+    },
+    onSettled: () => {
+      // Sync with server after mutation completes
       queryClient.invalidateQueries({ queryKey: ["/api/admin/daily-quests"] });
     },
   });
