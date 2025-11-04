@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage, useDbStorage } from "./storage";
-import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema, insertDailyQuestSchema } from "@shared/schema";
+import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema, insertDailyQuestSchema, updateDailyQuestSchema } from "@shared/schema";
 import { initializeDatabase } from "./initialize-db";
 import { ObjectStorageService } from "./objectStorage";
 
@@ -658,11 +658,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.patch("/api/admin/daily-quests/:id", async (req, res) => {
     try {
       const { id } = req.params;
-      const updateData = { ...req.body };
+      
+      // Validate request body
+      const validationResult = updateDailyQuestSchema.safeParse(req.body);
+      if (!validationResult.success) {
+        return res.status(400).json({ 
+          message: "Invalid quest update data", 
+          errors: validationResult.error.errors 
+        });
+      }
+      
+      // Prepare update data with proper types for storage
+      const updateData: Partial<any> = { ...validationResult.data };
       
       // Convert completedAt from ISO string to Date object for Drizzle
       if (updateData.completedAt !== undefined) {
-        updateData.completedAt = updateData.completedAt ? new Date(updateData.completedAt) : null;
+        updateData.completedAt = updateData.completedAt ? new Date(updateData.completedAt as string) : null;
       }
       
       const quest = await storage.updateDailyQuest(id, updateData);

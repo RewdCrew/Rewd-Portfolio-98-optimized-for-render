@@ -103,12 +103,24 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
       return;
     }
 
-    const targetAmount = newQuestTarget.trim() ? parseInt(newQuestTarget, 10) : null;
+    let targetAmount = null;
+    if (newQuestTarget.trim()) {
+      const parsed = parseInt(newQuestTarget, 10);
+      if (isNaN(parsed) || parsed <= 0) {
+        toast({
+          title: "Invalid Target",
+          description: "Target amount must be a positive number greater than 0.",
+          variant: "destructive",
+        });
+        return;
+      }
+      targetAmount = parsed;
+    }
 
     createQuestMutation.mutate({
       title: newQuestTitle.trim(),
       notes: newQuestNotes.trim() || null,
-      targetAmount: targetAmount && !isNaN(targetAmount) ? targetAmount : null,
+      targetAmount,
     });
   };
 

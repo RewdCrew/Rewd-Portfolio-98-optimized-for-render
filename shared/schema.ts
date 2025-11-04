@@ -194,7 +194,19 @@ export const insertDailyQuestSchema = createInsertSchema(dailyQuests).omit({
   completedAt: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  targetAmount: z.number().int().positive().nullable().optional(),
 });
 
+export const updateDailyQuestSchema = z.object({
+  status: z.enum(["pending", "completed"]).optional(),
+  completedAt: z.string().datetime().nullable().optional(),
+  currentProgress: z.number().int().nonnegative().optional(),
+  targetAmount: z.number().int().positive().nullable().optional(),
+  title: z.string().optional(),
+  notes: z.string().nullable().optional(),
+}).strict();
+
 export type InsertDailyQuest = z.infer<typeof insertDailyQuestSchema>;
+export type UpdateDailyQuest = z.infer<typeof updateDailyQuestSchema>;
 export type DailyQuest = typeof dailyQuests.$inferSelect;
