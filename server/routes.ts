@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import session from "express-session";
+import rateLimit from "express-rate-limit";
 import { storage, useDbStorage } from "./storage";
 import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema, insertDailyQuestSchema, updateDailyQuestSchema, insertPushSubscriptionSchema, insertUserSchema } from "@shared/schema";
 import { initializeDatabase } from "./initialize-db";
@@ -20,6 +21,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       maxAge: 24 * 60 * 60 * 1000 // 24 hours
     }
   }));
+
+  // Rate limiting for login endpoint to prevent brute force attacks
+  const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 5, // Limit each IP to 5 login requests per windowMs
+    message: 'Too many login attempts from this IP, please try again after 15 minutes',
+    standardHeaders: true, // Return rate limit info in the `RateLimit-*` headers
+    legacyHeaders: false, // Disable the `X-RateLimit-*` headers
+    skipSuccessfulRequests: false, // Count successful requests
+  });
 
   // Initialize database tables on startup
   console.log('=== Starting database initialization ===');
