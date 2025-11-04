@@ -36,6 +36,14 @@ The frontend is structured as a single-page application with component-based arc
 - **Schema Validation**: Zod schemas for API request/response validation
 - **Storage Pattern**: Interface-based storage layer with in-memory implementation for development
 - **API Design**: RESTful endpoints for reviews and merchandise signups
+- **Security Features**: 
+  - Password hashing with bcrypt (10 rounds + unique salt per password)
+  - Rate limiting on login endpoint (5 attempts per 15 minutes per IP)
+  - Session-based authentication with httpOnly cookies
+  - Secure cookies in production (HTTPS only)
+  - SQL injection protection via Drizzle ORM parameterized queries
+  - Input validation on all API endpoints using Zod schemas
+  - Proxy trust enabled for proper IP detection behind load balancers
 
 The backend follows a layered architecture with route handlers, storage abstractions, and shared schema definitions between frontend and backend.
 
