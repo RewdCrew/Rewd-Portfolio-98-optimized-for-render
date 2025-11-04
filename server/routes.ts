@@ -658,7 +658,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.patch("/api/admin/daily-quests/:id", async (req, res) => {
     try {
       const { id } = req.params;
-      const quest = await storage.updateDailyQuest(id, req.body);
+      const updateData = { ...req.body };
+      
+      // Convert completedAt from ISO string to Date object for Drizzle
+      if (updateData.completedAt !== undefined) {
+        updateData.completedAt = updateData.completedAt ? new Date(updateData.completedAt) : null;
+      }
+      
+      const quest = await storage.updateDailyQuest(id, updateData);
       if (quest) {
         res.json(quest);
       } else {
