@@ -51,6 +51,13 @@ async function checkAndSendNotifications() {
 
     console.log(`🔔 Checking for notifications to send at ${currentTime}...`);
 
+    // DEBUG: Get ALL subscriptions to see what's in the database
+    const allSubs = await db.query.pushSubscriptions.findMany();
+    console.log(`📊 Total subscriptions in DB: ${allSubs.length}`);
+    allSubs.forEach(sub => {
+      console.log(`  - Time: "${sub.notificationTime}", Enabled: ${sub.enabled}, Endpoint: ${sub.endpoint.substring(0, 50)}...`);
+    });
+
     // Get all enabled subscriptions with this notification time
     const subscriptionsToNotify = await db.query.pushSubscriptions.findMany({
       where: (subs, { eq, and }) => 
