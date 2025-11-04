@@ -672,6 +672,46 @@ function NotificationSettings({ toast, queryClient }: { toast: any; queryClient:
             </div>
 
             <Button
+              onClick={async () => {
+                try {
+                  const registration = await navigator.serviceWorker.ready;
+                  const subscription = await registration.pushManager.getSubscription();
+                  
+                  if (subscription) {
+                    // Get the subscription ID from the server
+                    const response = await fetch('/api/admin/push/send-reminders', {
+                      method: 'POST',
+                    });
+                    
+                    if (response.ok) {
+                      toast({
+                        title: "Test Sent!",
+                        description: "Check your device for a notification in a few seconds.",
+                      });
+                    } else {
+                      toast({
+                        title: "Error",
+                        description: "Failed to send test notification.",
+                        variant: "destructive",
+                      });
+                    }
+                  }
+                } catch (error) {
+                  console.error('Error sending test:', error);
+                  toast({
+                    title: "Error",
+                    description: "Failed to send test notification.",
+                    variant: "destructive",
+                  });
+                }
+              }}
+              className="w-full bg-blue-500 hover:bg-blue-600"
+              data-testid="button-test-notification"
+            >
+              🧪 Send Test Notification
+            </Button>
+
+            <Button
               onClick={unsubscribe}
               disabled={isLoading}
               variant="outline"
