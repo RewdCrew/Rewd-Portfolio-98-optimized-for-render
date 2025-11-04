@@ -15,6 +15,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   if (dbConnected) {
     console.log('✅ Database connected - using PostgreSQL storage');
     useDbStorage();
+    
+    // Auto-create admin user "Rewd" if no users exist
+    try {
+      const users = await storage.getAllUsers();
+      if (users.length === 0) {
+        const hashedPassword = await bcrypt.hash('Dragon11', 10);
+        await storage.createUser({
+          username: 'Rewd',
+          password: hashedPassword,
+        });
+        console.log('✅ Admin user "Rewd" created automatically (username: Rewd, password: Dragon11)');
+      } else {
+        console.log(`ℹ️ Found ${users.length} existing user(s) - skipping admin creation`);
+      }
+    } catch (error) {
+      console.error('Failed to initialize admin user:', error);
+    }
   } else {
     console.log('⚠️ Database failed - using memory storage fallback');
   }
