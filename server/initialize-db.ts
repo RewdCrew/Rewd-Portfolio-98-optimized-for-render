@@ -187,6 +187,50 @@ export async function initializeDatabase() {
     `);
     console.log('Session index created/verified');
 
+    // Create visits table for analytics
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS visits (
+        id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
+        ip_address text,
+        country text,
+        country_code text,
+        city text,
+        user_agent text,
+        path text NOT NULL,
+        created_at timestamp DEFAULT now() NOT NULL
+      )
+    `);
+    console.log('Visits table created/verified');
+
+    // Create cart_events table for shopping cart analytics
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS cart_events (
+        id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
+        product_id varchar(255) NOT NULL,
+        session_id text NOT NULL,
+        action text NOT NULL,
+        quantity integer DEFAULT 1 NOT NULL,
+        created_at timestamp DEFAULT now() NOT NULL
+      )
+    `);
+    console.log('Cart events table created/verified');
+
+    // Create daily_quests table for personal task tracker
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS daily_quests (
+        id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
+        title text NOT NULL,
+        notes text,
+        status text DEFAULT 'pending' NOT NULL,
+        target_amount integer,
+        current_progress integer DEFAULT 0,
+        completed_at timestamp,
+        created_at timestamp DEFAULT now() NOT NULL,
+        updated_at timestamp DEFAULT now() NOT NULL
+      )
+    `);
+    console.log('Daily quests table created/verified');
+
     // Sample data removed - using real video data only
     console.log('Video table ready for real data');
     
