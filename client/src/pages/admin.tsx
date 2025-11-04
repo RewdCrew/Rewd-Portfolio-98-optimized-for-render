@@ -14,21 +14,29 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye, ShoppingCart, Swords, Bell } from "lucide-react";
-import type { Review, MerchSignup, Product, InsertProduct, Booking, DailyQuest, InsertDailyQuest } from "@shared/schema";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import type { Review, MerchSignup, Product, InsertProduct, Booking, DailyQuest, InsertDailyQuest, User } from "@shared/schema";
 import AdminLogin from "@/components/admin-login";
 
 const APP_VERSION = "2.1.0"; // Updated: URL-based product images for Render.com
 
 // Daily Quests Section Component (Solo Leveling-inspired)
-function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
+function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, currentUserId }: {
   dailyQuests: DailyQuest[];
   isLoading: boolean;
   queryClient: any;
   toast: any;
+  currentUserId: string;
 }) {
   const [newQuestTitle, setNewQuestTitle] = useState("");
   const [newQuestNotes, setNewQuestNotes] = useState("");
   const [newQuestTarget, setNewQuestTarget] = useState("");
+  const [selectedUserId, setSelectedUserId] = useState<string>(currentUserId);
+
+  // Fetch users for dropdown
+  const { data: users = [] } = useQuery<Array<{ id: string; username: string }>>({
+    queryKey: ["/api/admin/users"],
+  });
 
   // Create quest mutation
   const createQuestMutation = useMutation({
@@ -146,6 +154,7 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
       title: newQuestTitle.trim(),
       notes: newQuestNotes.trim() || null,
       targetAmount,
+      userId: selectedUserId,
     });
   };
 
@@ -169,6 +178,24 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast }: {
           </h3>
         </CardHeader>
         <CardContent className="space-y-4">
+          <div>
+            <Label htmlFor="assign-user">Assign To *</Label>
+            <Select value={selectedUserId} onValueChange={setSelectedUserId}>
+              <SelectTrigger className="mt-2" data-testid="select-assign-user">
+                <SelectValue placeholder="Select user..." />
+              </SelectTrigger>
+              <SelectContent>
+                {users.map((user) => (
+                  <SelectItem key={user.id} value={user.id} data-testid={`option-user-${user.id}`}>
+                    {user.username}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground mt-1">
+              Choose which team member this quest is for
+            </p>
+          </div>
           <div>
             <Label htmlFor="quest-title">Quest Title *</Label>
             <Input
@@ -832,6 +859,7 @@ export default function AdminPage() {
   const queryClient = useQueryClient();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [currentUserId, setCurrentUserId] = useState<string>("");
 
   // Check authentication status and admin status from API on mount
   useEffect(() => {
@@ -845,6 +873,7 @@ export default function AdminPage() {
         .then(data => {
           if (data.isAdmin !== undefined) {
             setIsAdmin(data.isAdmin);
+            setCurrentUserId(data.id);
             console.log('User admin status:', data.isAdmin);
           }
         })
@@ -1535,6 +1564,7 @@ export default function AdminPage() {
               isLoading={questsLoading}
               queryClient={queryClient}
               toast={toast}
+              currentUserId={currentUserId}
             />
           </TabsContent>
 
