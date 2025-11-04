@@ -10,6 +10,9 @@ import { sendTestNotification, sendDailyQuestReminder } from "./push-notificatio
 import bcrypt from "bcrypt";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Trust first proxy (required for rate limiting behind load balancers/CDN)
+  app.set('trust proxy', 1);
+
   // Set up session middleware
   app.use(session({
     secret: process.env.SESSION_SECRET || 'rewd-beatbox-secret-key-change-in-production',
