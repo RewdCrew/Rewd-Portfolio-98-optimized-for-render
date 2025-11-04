@@ -219,6 +219,7 @@ export async function initializeDatabase() {
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS daily_quests (
         id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
+        user_id varchar(255) NOT NULL REFERENCES users(id),
         title text NOT NULL,
         notes text,
         status text DEFAULT 'pending' NOT NULL,
@@ -230,6 +231,36 @@ export async function initializeDatabase() {
       )
     `);
     console.log('Daily quests table created/verified');
+    
+    // Add user_id column if it doesn't exist (for existing databases)
+    await db.execute(sql`
+      DO $$ 
+      DECLARE
+        admin_user_id varchar(255);
+      BEGIN
+        IF NOT EXISTS (
+          SELECT 1 FROM information_schema.columns 
+          WHERE table_name='daily_quests' AND column_name='user_id'
+        ) THEN
+          -- Get the first admin user ID
+          SELECT id INTO admin_user_id FROM users WHERE is_admin = true LIMIT 1;
+          
+          -- Add the column (nullable first)
+          ALTER TABLE daily_quests ADD COLUMN user_id varchar(255);
+          
+          -- Update existing quests to belong to admin user
+          IF admin_user_id IS NOT NULL THEN
+            UPDATE daily_quests SET user_id = admin_user_id WHERE user_id IS NULL;
+          END IF;
+          
+          -- Make it NOT NULL and add foreign key
+          ALTER TABLE daily_quests ALTER COLUMN user_id SET NOT NULL;
+          ALTER TABLE daily_quests ADD CONSTRAINT fk_daily_quests_user 
+            FOREIGN KEY (user_id) REFERENCES users(id);
+        END IF;
+      END $$;
+    `);
+    console.log('Daily quests user_id column verified');
 
     // Create push_subscriptions table for web push notifications
     await db.execute(sql`
