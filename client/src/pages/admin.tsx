@@ -974,6 +974,13 @@ export default function AdminPage() {
     enabled: isAuthenticated,
   });
 
+  // Fetch users for user management (admin only)
+  const { data: users = [] } = useQuery<Array<{ id: string; username: string }>>({
+    queryKey: ["/api/admin/users"],
+    retry: 1,
+    enabled: isAuthenticated && isAdmin,
+  });
+
   // Calculate unread bookings count
   const unreadBookingsCount = bookings.filter(booking => !booking.isRead).length;
 
@@ -2096,17 +2103,31 @@ export default function AdminPage() {
                 User Management
               </h2>
               
-              <Card className="max-w-md mx-auto">
-                <CardHeader>
-                  <CardTitle>Create New User Account</CardTitle>
-                  <CardDescription>
-                    Create accounts for your team members. They will be able to view and moderate content but cannot create new users.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <CreateUserForm />
-                </CardContent>
-              </Card>
+              <div className="space-y-6">
+                <Card className="max-w-md mx-auto">
+                  <CardHeader>
+                    <CardTitle>Create New User Account</CardTitle>
+                    <CardDescription>
+                      Create accounts for your team members. They will be able to view and moderate content but cannot create new users.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <CreateUserForm />
+                  </CardContent>
+                </Card>
+
+                <Card className="max-w-md mx-auto">
+                  <CardHeader>
+                    <CardTitle>Existing User Accounts</CardTitle>
+                    <CardDescription>
+                      Manage user accounts. You cannot delete your own account.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <UsersList currentUserId={currentUserId} users={users} />
+                  </CardContent>
+                </Card>
+              </div>
             </TabsContent>
           )}
         </Tabs>
@@ -2212,6 +2233,85 @@ function CreateUserForm() {
         {isLoading ? "Creating User..." : "Create User Account"}
       </Button>
     </form>
+  );
+}
+
+// UsersList component for displaying and managing users
+function UsersList({ currentUserId, users }: { currentUserId?: string; users: Array<{ id: string; username: string }> }) {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  
+  const deleteUserMutation = useMutation({
+    mutationFn: async (userId: string) => {
+      return await apiRequest("DELETE", `/api/admin/users/${userId}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
+      toast({
+        title: "User Deleted",
+        description: "User account has been successfully removed.",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Failed to Delete User",
+        description: error.message || "An error occurred while deleting the user.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleDeleteUser = (userId: string, username: string) => {
+    if (confirm(`Are you sure you want to delete the user "${username}"? This action cannot be undone.`)) {
+      deleteUserMutation.mutate(userId);
+    }
+  };
+
+  if (users.length === 0) {
+    return (
+      <div className="text-center py-8 text-muted-foreground" data-testid="no-users-message">
+        No user accounts yet. Create the first one above.
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-2" data-testid="users-list">
+      {users.map((user) => (
+        <div
+          key={user.id}
+          className="flex items-center justify-between p-3 rounded-lg border bg-card hover:bg-accent/50 transition-colors"
+          data-testid={`user-item-${user.id}`}
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-rewd-red/10 flex items-center justify-center">
+              <Users className="w-4 h-4 text-rewd-red" />
+            </div>
+            <div>
+              <p className="font-medium" data-testid={`username-${user.id}`}>
+                {user.username}
+              </p>
+              {user.id === currentUserId && (
+                <p className="text-xs text-muted-foreground">You (current user)</p>
+              )}
+            </div>
+          </div>
+          
+          {user.id !== currentUserId && (
+            <Button
+              onClick={() => handleDeleteUser(user.id, user.username)}
+              disabled={deleteUserMutation.isPending}
+              variant="ghost"
+              size="sm"
+              className="text-red-600 hover:text-red-700 hover:bg-red-50"
+              data-testid={`delete-user-${user.id}`}
+            >
+              <Trash2 className="w-4 h-4" />
+            </Button>
+          )}
+        </div>
+      ))}
+    </div>
   );
 }
 
