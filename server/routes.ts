@@ -68,7 +68,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     console.log('✅ Database connected - using PostgreSQL storage');
     useDbStorage();
     
-    // Auto-create admin user "Rewd" if no users exist
+    // Auto-create admin user "Rewd" if no users exist, or ensure Rewd is admin
     try {
       const users = await storage.getAllUsers();
       if (users.length === 0) {
@@ -93,6 +93,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       } else {
         console.log(`ℹ️ Found ${users.length} existing user(s) - skipping admin creation`);
+        
+        // Ensure "Rewd" user has admin privileges (auto-fix for existing databases)
+        const rewdUser = await storage.getUserByUsername('Rewd');
+        if (rewdUser && !rewdUser.isAdmin) {
+          console.log('🔧 Setting admin privileges for Rewd user...');
+          await storage.updateUserAdmin(rewdUser.id, true);
+          console.log('✅ Rewd user now has admin privileges');
+        }
       }
     } catch (error) {
       console.error('Failed to initialize admin user:', error);

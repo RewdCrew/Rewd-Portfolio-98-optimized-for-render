@@ -19,6 +19,7 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   getAllUsers(): Promise<User[]>;
   deleteUser(id: string): Promise<boolean>;
+  updateUserAdmin(id: string, isAdmin: boolean): Promise<boolean>;
   
   // Review methods
   getReviews(): Promise<Review[]>;
@@ -268,6 +269,14 @@ export class MemStorage implements IStorage {
 
   async deleteUser(id: string): Promise<boolean> {
     return this.users.delete(id);
+  }
+
+  async updateUserAdmin(id: string, isAdmin: boolean): Promise<boolean> {
+    const user = this.users.get(id);
+    if (!user) return false;
+    user.isAdmin = isAdmin;
+    this.users.set(id, user);
+    return true;
   }
 
   async getReviews(): Promise<Review[]> {
