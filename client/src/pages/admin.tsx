@@ -22,19 +22,27 @@ import AdminLogin from "@/components/admin-login";
 const APP_VERSION = "2.1.0"; // Updated: URL-based product images for Render.com
 
 // Daily Quests Section Component (Solo Leveling-inspired)
-function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, currentUserId }: {
+function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, currentUserId, isAdmin }: {
   dailyQuests: DailyQuest[];
   isLoading: boolean;
   queryClient: any;
   toast: any;
   currentUserId: string;
+  isAdmin: boolean;
 }) {
   const [newQuestTitle, setNewQuestTitle] = useState("");
   const [newQuestNotes, setNewQuestNotes] = useState("");
   const [newQuestTarget, setNewQuestTarget] = useState("");
   const [selectedUserId, setSelectedUserId] = useState<string>(currentUserId);
 
-  // Fetch users for dropdown
+  // Ensure non-admin users can only create quests for themselves
+  useEffect(() => {
+    if (!isAdmin) {
+      setSelectedUserId(currentUserId);
+    }
+  }, [isAdmin, currentUserId]);
+
+  // Fetch users for dropdown (only needed for admin)
   const { data: users = [] } = useQuery<Array<{ id: string; username: string }>>({
     queryKey: ["/api/admin/users"],
   });
@@ -185,24 +193,27 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, curren
           </h3>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div>
-            <Label htmlFor="assign-user">Assign To *</Label>
-            <Select value={selectedUserId} onValueChange={setSelectedUserId}>
-              <SelectTrigger className="mt-2" data-testid="select-assign-user">
-                <SelectValue placeholder="Select user..." />
-              </SelectTrigger>
-              <SelectContent>
-                {users.map((user) => (
-                  <SelectItem key={user.id} value={user.id} data-testid={`option-user-${user.id}`}>
-                    {user.username}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <p className="text-xs text-muted-foreground mt-1">
-              Choose which team member this quest is for
-            </p>
-          </div>
+          {/* Only show user selection dropdown for admin users */}
+          {isAdmin && (
+            <div>
+              <Label htmlFor="assign-user">Assign To *</Label>
+              <Select value={selectedUserId} onValueChange={setSelectedUserId}>
+                <SelectTrigger className="mt-2" data-testid="select-assign-user">
+                  <SelectValue placeholder="Select user..." />
+                </SelectTrigger>
+                <SelectContent>
+                  {users.map((user) => (
+                    <SelectItem key={user.id} value={user.id} data-testid={`option-user-${user.id}`}>
+                      {user.username}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="text-xs text-muted-foreground mt-1">
+                Choose which team member this quest is for
+              </p>
+            </div>
+          )}
           <div>
             <Label htmlFor="quest-title">Quest Title *</Label>
             <Input
@@ -1582,6 +1593,7 @@ export default function AdminPage() {
               queryClient={queryClient}
               toast={toast}
               currentUserId={currentUserId}
+              isAdmin={isAdmin}
             />
           </TabsContent>
 

@@ -423,6 +423,14 @@ export class DbStorage implements IStorage {
     return quests;
   }
 
+  async getDailyQuestById(id: string): Promise<DailyQuest | undefined> {
+    const [quest] = await this.db
+      .select()
+      .from(dailyQuests)
+      .where(eq(dailyQuests.id, id));
+    return quest;
+  }
+
   async createDailyQuest(quest: InsertDailyQuest): Promise<DailyQuest> {
     const [newQuest] = await this.db.insert(dailyQuests).values(quest).returning();
     return newQuest;

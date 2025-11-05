@@ -9,6 +9,14 @@ import { initializeDatabase } from "./initialize-db";
 import { ObjectStorageService } from "./objectStorage";
 import { sendTestNotification, sendDailyQuestReminder } from "./push-notifications";
 import bcrypt from "bcrypt";
+import type { User } from "@shared/schema";
+
+// Extend express-session types to include user in session
+declare module "express-session" {
+  interface SessionData {
+    user: User;
+  }
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Trust first proxy (required for rate limiting behind load balancers/CDN)
@@ -98,11 +106,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
 
       // Auto-login the new admin
-      (req.session as any).userId = admin.id;
+      req.session.user = admin;
 
       res.status(201).json({ 
         id: admin.id, 
-        username: admin.username 
+        username: admin.username,
+        isAdmin: admin.isAdmin
       });
     } catch (error: any) {
       if (error.name === "ZodError") {
@@ -135,8 +144,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(401).json({ message: "Invalid username or password" });
       }
 
-      // Store user ID in session
-      (req.session as any).userId = user.id;
+      // Store full user object in session for permission checks
+      req.session.user = user;
       
       res.json({ 
         id: user.id, 
@@ -152,14 +161,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get current user info
   app.get("/api/auth/me", async (req, res) => {
     try {
-      const userId = (req.session as any)?.userId;
-      if (!userId) {
-        return res.status(401).json({ message: "Not authenticated" });
-      }
-
-      const user = await storage.getUserById(userId);
+      // Get user from session
+      const user = req.session?.user;
       if (!user) {
-        return res.status(401).json({ message: "User not found" });
+        return res.status(401).json({ message: "Not authenticated" });
       }
 
       res.json({
@@ -177,14 +182,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/auth/register", async (req, res) => {
     try {
       // Check if user is logged in
-      const userId = (req.session as any).userId;
-      if (!userId) {
+      const currentUser = req.session?.user;
+      if (!currentUser) {
         return res.status(401).json({ message: "Unauthorized" });
       }
 
       // Check if user is admin
-      const currentUser = await storage.getUserById(userId);
-      if (!currentUser || !currentUser.isAdmin) {
+      if (!currentUser.isAdmin) {
         return res.status(403).json({ message: "Forbidden: Only administrators can create new users" });
       }
 
@@ -218,30 +222,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get current user
-  app.get("/api/auth/me", async (req, res) => {
-    try {
-      const userId = (req.session as any).userId;
-      
-      if (!userId) {
-        return res.status(401).json({ message: "Not authenticated" });
-      }
-
-      const user = await storage.getUserById(userId);
-      
-      if (!user) {
-        return res.status(404).json({ message: "User not found" });
-      }
-
-      res.json({ 
-        id: user.id, 
-        username: user.username 
-      });
-    } catch (error) {
-      console.error('Get current user error:', error);
-      res.status(500).json({ message: "Failed to get user" });
-    }
-  });
 
   // Logout
   app.post("/api/auth/logout", (req, res) => {
@@ -256,8 +236,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all users (admin only)
   app.get("/api/admin/users", async (req, res) => {
     try {
-      const userId = (req.session as any).userId;
-      if (!userId) {
+      const currentUser = req.session?.user;
+      if (!currentUser) {
         return res.status(401).json({ message: "Unauthorized" });
       }
 
@@ -274,15 +254,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Delete user (admin only)
   app.delete("/api/admin/users/:id", async (req, res) => {
     try {
-      const userId = (req.session as any).userId;
-      if (!userId) {
+      const currentUser = req.session?.user;
+      if (!currentUser) {
         return res.status(401).json({ message: "Unauthorized" });
       }
 
       const { id } = req.params;
       
       // Prevent deleting yourself
-      if (id === userId) {
+      if (id === currentUser.id) {
         return res.status(400).json({ message: "Cannot delete your own account" });
       }
 
@@ -914,14 +894,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Daily Quests API routes
   app.get("/api/admin/daily-quests", async (req, res) => {
     try {
+      // Check if user is logged in
+      if (!req.session?.user) {
+        return res.status(401).json({ message: "Authentication required" });
+      }
+
+      const currentUser = req.session.user;
       const { userId } = req.query;
       
       let quests;
-      if (userId && typeof userId === 'string') {
-        // Filter by specific user
+      
+      // Permission check: regular users can only view their own quests
+      // Admin can view all quests or filter by specific user
+      if (!currentUser.isAdmin) {
+        // Regular user - only show their own quests
+        quests = await storage.getDailyQuestsByUser(currentUser.id);
+      } else if (userId && typeof userId === 'string') {
+        // Admin filtering by specific user
         quests = await storage.getDailyQuestsByUser(userId);
       } else {
-        // Get all quests (admin view)
+        // Admin viewing all quests
         quests = await storage.getDailyQuests();
       }
       
@@ -934,7 +926,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/admin/daily-quests", async (req, res) => {
     try {
+      // Check if user is logged in
+      if (!req.session?.user) {
+        return res.status(401).json({ message: "Authentication required" });
+      }
+
+      const currentUser = req.session.user;
       const questData = insertDailyQuestSchema.parse(req.body);
+      
+      // Permission check: only admin can assign quests to other users
+      // Regular users can only create quests for themselves
+      if (!currentUser.isAdmin && questData.userId !== currentUser.id) {
+        return res.status(403).json({ 
+          message: "You can only create quests for yourself. Only admin can assign quests to others." 
+        });
+      }
+      
       const quest = await storage.createDailyQuest(questData);
       res.status(201).json(quest);
     } catch (error: any) {
@@ -949,7 +956,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.patch("/api/admin/daily-quests/:id", async (req, res) => {
     try {
+      // Check if user is logged in
+      if (!req.session?.user) {
+        return res.status(401).json({ message: "Authentication required" });
+      }
+
+      const currentUser = req.session.user;
       const { id } = req.params;
+      
+      // Check quest ownership if not admin
+      if (!currentUser.isAdmin) {
+        const existingQuest = await storage.getDailyQuestById(id);
+        if (!existingQuest) {
+          return res.status(404).json({ message: "Quest not found" });
+        }
+        if (existingQuest.userId !== currentUser.id) {
+          return res.status(403).json({ 
+            message: "You can only update your own quests" 
+          });
+        }
+      }
       
       // Validate request body
       const validationResult = updateDailyQuestSchema.safeParse(req.body);
@@ -982,7 +1008,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.delete("/api/admin/daily-quests/:id", async (req, res) => {
     try {
+      // Check if user is logged in
+      if (!req.session?.user) {
+        return res.status(401).json({ message: "Authentication required" });
+      }
+
+      const currentUser = req.session.user;
       const { id } = req.params;
+      
+      // Check quest ownership if not admin
+      if (!currentUser.isAdmin) {
+        const existingQuest = await storage.getDailyQuestById(id);
+        if (!existingQuest) {
+          return res.status(404).json({ message: "Quest not found" });
+        }
+        if (existingQuest.userId !== currentUser.id) {
+          return res.status(403).json({ 
+            message: "You can only delete your own quests" 
+          });
+        }
+      }
+      
       const deleted = await storage.deleteDailyQuest(id);
       if (deleted) {
         res.json({ message: "Quest deleted successfully" });

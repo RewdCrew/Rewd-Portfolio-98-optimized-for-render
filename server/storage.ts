@@ -79,6 +79,7 @@ export interface IStorage {
   // Daily quest methods
   getDailyQuests(): Promise<DailyQuest[]>;
   getDailyQuestsByUser(userId: string): Promise<DailyQuest[]>;
+  getDailyQuestById(id: string): Promise<DailyQuest | undefined>;
   createDailyQuest(quest: InsertDailyQuest): Promise<DailyQuest>;
   updateDailyQuest(id: string, quest: Partial<DailyQuest>): Promise<DailyQuest | undefined>;
   deleteDailyQuest(id: string): Promise<boolean>;
@@ -653,6 +654,10 @@ export class MemStorage implements IStorage {
   async getDailyQuestsByUser(userId: string): Promise<DailyQuest[]> {
     const quests = Array.from(this.dailyQuests.values()).filter(q => q.userId === userId);
     return quests.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+  }
+
+  async getDailyQuestById(id: string): Promise<DailyQuest | undefined> {
+    return this.dailyQuests.get(id);
   }
 
   async createDailyQuest(quest: InsertDailyQuest): Promise<DailyQuest> {
