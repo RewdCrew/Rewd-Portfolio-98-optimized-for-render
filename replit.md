@@ -44,6 +44,8 @@ The frontend is structured as a single-page application with component-based arc
   - SQL injection protection via Drizzle ORM parameterized queries
   - Input validation on all API endpoints using Zod schemas
   - Proxy trust enabled for proper IP detection behind load balancers
+  - No hardcoded passwords - uses environment variables or generates secure random passwords
+  - Initial admin password either set via `INITIAL_ADMIN_PASSWORD` env var or auto-generated (16-character random string)
 
 The backend follows a layered architecture with route handlers, storage abstractions, and shared schema definitions between frontend and backend.
 
