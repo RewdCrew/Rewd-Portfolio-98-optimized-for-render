@@ -227,10 +227,11 @@ export async function initializeDatabase() {
     console.log('Cart events table created/verified');
 
     // Create daily_quests table for personal task tracker
+    // Note: user_id is initially nullable, constraints added by migration below
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS daily_quests (
         id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
-        user_id varchar(255) NOT NULL REFERENCES users(id),
+        user_id varchar(255),
         title text NOT NULL,
         notes text,
         status text DEFAULT 'pending' NOT NULL,
