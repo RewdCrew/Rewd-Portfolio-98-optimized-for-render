@@ -68,14 +68,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     console.log('✅ Database connected - using PostgreSQL storage');
     useDbStorage();
     
-    // Auto-create admin user "Rewd" if no users exist, or ensure Rewd is admin
+    // Auto-create admin user "Rewd" if no users exist, or reset password on startup
     try {
       const users = await storage.getAllUsers();
+      
+      // Generate a fresh random password on every startup (use env var if provided)
+      const newPassword = process.env.INITIAL_ADMIN_PASSWORD || nanoid(16);
+      const hashedPassword = await bcrypt.hash(newPassword, 10);
+      
       if (users.length === 0) {
-        // Use environment variable for initial password, or generate a secure random one
-        const initialPassword = process.env.INITIAL_ADMIN_PASSWORD || nanoid(16);
-        const hashedPassword = await bcrypt.hash(initialPassword, 10);
-        
+        // Create new Rewd user
         await storage.createUser({
           username: 'Rewd',
           password: hashedPassword,
@@ -85,22 +87,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.log('🔐 ADMIN USER CREATED - SAVE THESE CREDENTIALS NOW!');
         console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
         console.log('👤 Username: Rewd');
-        console.log(`🔑 Password: ${initialPassword}`);
+        console.log(`🔑 Password: ${newPassword}`);
         console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-        console.log('⚠️  IMPORTANT: Save this password now! You won\'t see it again.');
-        console.log('⚠️  Remember to set isAdmin=true for Rewd user via SQL:');
-        console.log('    UPDATE users SET is_admin = true WHERE username = \'Rewd\';');
+        console.log('⚠️  IMPORTANT: Save this password! It will change on next restart.');
+        console.log('⚠️  Set INITIAL_ADMIN_PASSWORD env var to keep password stable.');
         console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       } else {
-        console.log(`ℹ️ Found ${users.length} existing user(s) - skipping admin creation`);
+        console.log(`ℹ️ Found ${users.length} existing user(s)`);
         
-        // Ensure "Rewd" user has admin privileges (auto-fix for existing databases)
-        const rewdUser = await storage.getUserByUsername('Rewd');
-        if (rewdUser && !rewdUser.isAdmin) {
-          console.log('🔧 Setting admin privileges for Rewd user...');
-          await storage.updateUserAdmin(rewdUser.id, true);
-          console.log('✅ Rewd user now has admin privileges');
+        // Get or create Rewd user and reset password
+        let rewdUser = await storage.getUserByUsername('Rewd');
+        
+        if (!rewdUser) {
+          // Create Rewd user if doesn't exist
+          rewdUser = await storage.createUser({
+            username: 'Rewd',
+            password: hashedPassword,
+          });
+          console.log('✅ Created Rewd admin user');
+        } else {
+          // Update existing Rewd user's password
+          await storage.updateUserPassword(rewdUser.id, hashedPassword);
+          console.log('🔄 Updated Rewd password');
         }
+        
+        // Ensure admin privileges
+        if (!rewdUser.isAdmin) {
+          await storage.updateUserAdmin(rewdUser.id, true);
+          console.log('✅ Granted admin privileges to Rewd');
+        }
+        
+        // Always log the current password
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+        console.log('🔐 REWD ADMIN LOGIN CREDENTIALS (Fresh on every restart)');
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+        console.log('👤 Username: Rewd');
+        console.log(`🔑 Password: ${newPassword}`);
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+        console.log('💡 TIP: Set INITIAL_ADMIN_PASSWORD env var to use a fixed password');
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       }
     } catch (error) {
       console.error('Failed to initialize admin user:', error);

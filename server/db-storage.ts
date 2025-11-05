@@ -145,6 +145,13 @@ export class DbStorage implements IStorage {
     return result.rowCount !== null && result.rowCount > 0;
   }
 
+  async updateUserPassword(id: string, hashedPassword: string): Promise<boolean> {
+    const result = await this.db.update(users)
+      .set({ password: hashedPassword })
+      .where(eq(users.id, id));
+    return result.rowCount !== null && result.rowCount > 0;
+  }
+
   async getReviews(): Promise<Review[]> {
     return await this.db.select().from(reviews)
       .where(eq(reviews.approved, true))
