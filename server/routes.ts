@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import session from "express-session";
 import rateLimit from "express-rate-limit";
+import { nanoid } from "nanoid";
 import { storage, useDbStorage } from "./storage";
 import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema, insertDailyQuestSchema, updateDailyQuestSchema, insertPushSubscriptionSchema, insertUserSchema } from "@shared/schema";
 import { initializeDatabase } from "./initialize-db";
@@ -47,14 +48,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const users = await storage.getAllUsers();
       if (users.length === 0) {
-        const hashedPassword = await bcrypt.hash('Dragon11', 10);
-        // Note: isAdmin will be set manually via SQL after first creation
+        // Use environment variable for initial password, or generate a secure random one
+        const initialPassword = process.env.INITIAL_ADMIN_PASSWORD || nanoid(16);
+        const hashedPassword = await bcrypt.hash(initialPassword, 10);
+        
         await storage.createUser({
           username: 'Rewd',
           password: hashedPassword,
         });
-        console.log('✅ Admin user "Rewd" created automatically (username: Rewd, password: Dragon11)');
-        console.log('⚠️ Remember to set isAdmin=true for Rewd user via SQL: UPDATE users SET is_admin = true WHERE username = \'Rewd\';');
+        
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+        console.log('🔐 ADMIN USER CREATED - SAVE THESE CREDENTIALS NOW!');
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+        console.log('👤 Username: Rewd');
+        console.log(`🔑 Password: ${initialPassword}`);
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+        console.log('⚠️  IMPORTANT: Save this password now! You won\'t see it again.');
+        console.log('⚠️  Remember to set isAdmin=true for Rewd user via SQL:');
+        console.log('    UPDATE users SET is_admin = true WHERE username = \'Rewd\';');
+        console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       } else {
         console.log(`ℹ️ Found ${users.length} existing user(s) - skipping admin creation`);
       }
