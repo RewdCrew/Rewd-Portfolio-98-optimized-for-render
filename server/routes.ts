@@ -1,6 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import session from "express-session";
+import connectPgSimple from "connect-pg-simple";
+import { Pool } from "pg";
 import rateLimit from "express-rate-limit";
 import { nanoid } from "nanoid";
 import { storage, useDbStorage } from "./storage";
@@ -22,8 +24,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Trust first proxy (required for rate limiting behind load balancers/CDN)
   app.set('trust proxy', 1);
 
+  // Set up PostgreSQL session store (production-ready, scalable)
+  const PgStore = connectPgSimple(session);
+  const sessionStore = process.env.DATABASE_URL
+    ? new PgStore({
+        pool: new Pool({
+          connectionString: process.env.DATABASE_URL,
+          ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+        }),
+        tableName: 'sessions',
+        createTableIfMissing: false, // We already create it in initializeDatabase
+      })
+    : undefined; // Fallback to MemoryStore only if no DATABASE_URL
+
   // Set up session middleware
   app.use(session({
+    store: sessionStore,
     secret: process.env.SESSION_SECRET || 'rewd-beatbox-secret-key-change-in-production',
     resave: false,
     saveUninitialized: false,

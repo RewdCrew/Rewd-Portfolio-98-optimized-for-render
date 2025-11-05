@@ -33,6 +33,7 @@ The frontend is structured as a single-page application with component-based arc
 ## Backend Architecture
 - **Framework**: Express.js with TypeScript
 - **Database**: PostgreSQL with Drizzle ORM for database operations
+- **Session Storage**: PostgreSQL-backed session store using `connect-pg-simple` (production-ready, scalable)
 - **Schema Validation**: Zod schemas for API request/response validation
 - **Storage Pattern**: Interface-based storage layer with in-memory implementation for development
 - **API Design**: RESTful endpoints for reviews and merchandise signups

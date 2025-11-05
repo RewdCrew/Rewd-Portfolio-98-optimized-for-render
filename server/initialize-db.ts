@@ -187,6 +187,17 @@ export async function initializeDatabase() {
     `);
     console.log('Session index created/verified');
 
+    // Create users table FIRST (before tables that reference it)
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS users (
+        id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
+        username text NOT NULL UNIQUE,
+        password text NOT NULL,
+        is_admin boolean DEFAULT false NOT NULL
+      )
+    `);
+    console.log('Users table created/verified');
+
     // Create visits table for analytics
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS visits (
@@ -271,6 +282,7 @@ export async function initializeDatabase() {
         auth text NOT NULL,
         user_agent text,
         notification_time text DEFAULT '09:00',
+        timezone_offset integer DEFAULT 0,
         enabled boolean DEFAULT true NOT NULL,
         created_at timestamp DEFAULT now() NOT NULL
       )
