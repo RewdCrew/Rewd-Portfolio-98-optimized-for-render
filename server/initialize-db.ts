@@ -248,9 +248,10 @@ export async function initializeDatabase() {
     await db.execute(sql`
       DO $$ 
       DECLARE
-        admin_user_id varchar(255);
+        default_user_id varchar(255);
         column_exists boolean;
         is_nullable boolean;
+        null_count integer;
       BEGIN
         -- Check if column exists
         SELECT EXISTS (
@@ -258,28 +259,30 @@ export async function initializeDatabase() {
           WHERE table_name='daily_quests' AND column_name='user_id'
         ) INTO column_exists;
         
-        -- Get the first admin user ID
-        SELECT id INTO admin_user_id FROM users WHERE is_admin = true LIMIT 1;
+        -- Get the first user (prefer admin, but any user will do)
+        SELECT id INTO default_user_id FROM users WHERE is_admin = true LIMIT 1;
+        IF default_user_id IS NULL THEN
+          SELECT id INTO default_user_id FROM users LIMIT 1;
+        END IF;
         
         IF NOT column_exists THEN
           -- Column doesn't exist - add it
           ALTER TABLE daily_quests ADD COLUMN user_id varchar(255);
-          
-          -- Update existing quests to belong to admin user
-          IF admin_user_id IS NOT NULL THEN
-            UPDATE daily_quests SET user_id = admin_user_id WHERE user_id IS NULL;
-          END IF;
-          
-          -- Make it NOT NULL and add foreign key
-          ALTER TABLE daily_quests ALTER COLUMN user_id SET NOT NULL;
-          ALTER TABLE daily_quests ADD CONSTRAINT fk_daily_quests_user 
-            FOREIGN KEY (user_id) REFERENCES users(id);
+        END IF;
+        
+        -- Fix any NULL values if we have a user to assign them to
+        IF default_user_id IS NOT NULL THEN
+          UPDATE daily_quests SET user_id = default_user_id WHERE user_id IS NULL;
         ELSE
-          -- Column exists - fix any NULL values and ensure constraints
-          IF admin_user_id IS NOT NULL THEN
-            UPDATE daily_quests SET user_id = admin_user_id WHERE user_id IS NULL;
-          END IF;
-          
+          -- No users exist - delete orphaned quests
+          DELETE FROM daily_quests WHERE user_id IS NULL;
+        END IF;
+        
+        -- Check if there are still any NULL values
+        SELECT COUNT(*) INTO null_count FROM daily_quests WHERE user_id IS NULL;
+        
+        -- Only add constraints if no NULL values remain
+        IF null_count = 0 THEN
           -- Check if column is nullable
           SELECT (c.is_nullable = 'YES') INTO is_nullable
           FROM information_schema.columns c
