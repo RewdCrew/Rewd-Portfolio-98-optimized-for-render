@@ -243,20 +243,25 @@ export async function initializeDatabase() {
     `);
     console.log('Daily quests table created/verified');
     
-    // Add user_id column if it doesn't exist (for existing databases)
+    // Add/fix user_id column for existing databases
     await db.execute(sql`
       DO $$ 
       DECLARE
         admin_user_id varchar(255);
+        column_exists boolean;
+        is_nullable boolean;
       BEGIN
-        IF NOT EXISTS (
+        -- Check if column exists
+        SELECT EXISTS (
           SELECT 1 FROM information_schema.columns 
           WHERE table_name='daily_quests' AND column_name='user_id'
-        ) THEN
-          -- Get the first admin user ID
-          SELECT id INTO admin_user_id FROM users WHERE is_admin = true LIMIT 1;
-          
-          -- Add the column (nullable first)
+        ) INTO column_exists;
+        
+        -- Get the first admin user ID
+        SELECT id INTO admin_user_id FROM users WHERE is_admin = true LIMIT 1;
+        
+        IF NOT column_exists THEN
+          -- Column doesn't exist - add it
           ALTER TABLE daily_quests ADD COLUMN user_id varchar(255);
           
           -- Update existing quests to belong to admin user
@@ -268,6 +273,30 @@ export async function initializeDatabase() {
           ALTER TABLE daily_quests ALTER COLUMN user_id SET NOT NULL;
           ALTER TABLE daily_quests ADD CONSTRAINT fk_daily_quests_user 
             FOREIGN KEY (user_id) REFERENCES users(id);
+        ELSE
+          -- Column exists - fix any NULL values and ensure constraints
+          IF admin_user_id IS NOT NULL THEN
+            UPDATE daily_quests SET user_id = admin_user_id WHERE user_id IS NULL;
+          END IF;
+          
+          -- Check if column is nullable
+          SELECT (c.is_nullable = 'YES') INTO is_nullable
+          FROM information_schema.columns c
+          WHERE c.table_name='daily_quests' AND c.column_name='user_id';
+          
+          -- Make it NOT NULL if it's currently nullable
+          IF is_nullable THEN
+            ALTER TABLE daily_quests ALTER COLUMN user_id SET NOT NULL;
+          END IF;
+          
+          -- Add foreign key constraint if it doesn't exist
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.table_constraints 
+            WHERE constraint_name = 'fk_daily_quests_user'
+          ) THEN
+            ALTER TABLE daily_quests ADD CONSTRAINT fk_daily_quests_user 
+              FOREIGN KEY (user_id) REFERENCES users(id);
+          END IF;
         END IF;
       END $$;
     `);
@@ -288,6 +317,20 @@ export async function initializeDatabase() {
       )
     `);
     console.log('Push subscriptions table created/verified');
+    
+    // Add timezone_offset column if it doesn't exist (for existing databases)
+    await db.execute(sql`
+      DO $$ 
+      BEGIN
+        IF NOT EXISTS (
+          SELECT 1 FROM information_schema.columns 
+          WHERE table_name='push_subscriptions' AND column_name='timezone_offset'
+        ) THEN
+          ALTER TABLE push_subscriptions ADD COLUMN timezone_offset integer DEFAULT 0;
+        END IF;
+      END $$;
+    `);
+    console.log('Push subscriptions timezone_offset column verified');
 
     // Sample data removed - using real video data only
     console.log('Video table ready for real data');

@@ -1,0 +1,119 @@
+✓ built in 5.78s
+  dist/index.js    88.4kb
+  dist/migrate.js   172b 
+⚡ Done in 28ms
+==> Uploading build...
+==> Uploaded in 12.9s. Compression took 3.7s
+==> Build successful 🎉
+==> Deploying...
+==> Running 'node dist/migrate.js && NODE_ENV=production node dist/index.js'
+Skipping migrations - using automatic table creation
+Tables will be created automatically when needed
+🔗 Using Neon client for Neon database
+✅ FORCED database storage initialization
+Setting up database connection...
+Environment: production
+The `fetchConnectionCache` option is deprecated (now always `true`)
+Database URL exists: true
+✅ VAPID keys configured for push notifications
+=== Starting database initialization ===
+Initializing database tables...
+Using HTTP-based connection for production...
+NODE_ENV: production
+Database URL format: postgresql://neondb_owner:****@ep-blue-breeze-agd7l0h3-pooler.c-2.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+URL starts with postgresql: true
+URL contains frankfurt: false
+Creating Neon client...
+Testing database connection...
+Database connection successful, test result: {
+  fields: [
+    {
+      name: 'test',
+      dataTypeID: 23,
+      tableID: 0,
+      columnID: 0,
+      dataTypeSize: 4,
+      dataTypeModifier: -1,
+      format: 'text'
+    }
+  ],
+  rows: [ { test: 1 } ],
+  command: 'SELECT',
+  rowCount: 1,
+  rowAsArray: false,
+  viaNeonFetch: true,
+  _parsers: [ [Function: parseInteger] ],
+  _types: TypeOverrides {
+    _types: {
+      getTypeParser: [Function: getTypeParser],
+      setTypeParser: [Function: setTypeParser],
+      arrayParser: [Object],
+      builtins: [Object]
+    },
+    text: {},
+    binary: {}
+  }
+}
+Reviews table created/verified
+Merch signups table created/verified
+Products table created/verified
+Bookings table created/verified
+Bookings is_read column verified
+Videos table created/verified
+Competitions table created/verified
+Sessions table created/verified
+Session index created/verified
+Users table created/verified
+Visits table created/verified
+Cart events table created/verified
+Daily quests table created/verified
+Database initialization failed - Full error details:
+Error type: object
+Error constructor: NeonDbError
+Error message: column "user_id" of relation "daily_quests" contains null values
+Error stack: NeonDbError: column "user_id" of relation "daily_quests" contains null values
+    at execute (file:///opt/render/project/src/node_modules/@neondatabase/serverless/index.mjs:1556:55)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async initializeDatabase (file:///opt/render/project/src/dist/index.js:1019:5)
+    at async registerRoutes (file:///opt/render/project/src/dist/index.js:1237:23)
+    at async file:///opt/render/project/src/dist/index.js:2360:18
+Full error object: {
+  "name": "NeonDbError",
+  "severity": "ERROR",
+  "code": "23502",
+  "where": "SQL statement \"ALTER TABLE daily_quests ALTER COLUMN user_id SET NOT NULL\"\nPL/pgSQL function inline_code_block line 21 at SQL statement",
+  "schema": "public",
+  "table": "daily_quests",
+  "column": "user_id",
+  "file": "tablecmds.c",
+  "line": "6279",
+  "routine": "ATRewriteTable"
+}
+Falling back to memory storage
+⚠️ Database failed - using memory storage fallback
+4:13:07 AM [express] serving on port 10000
+🚀 Starting notification scheduler (checks every minute)...
+🔔 Checking for notifications (Server UTC time: 2025-11-05T04:13:07.970Z)...
+❌ Error in notification scheduler: NeonDbError: column "timezone_offset" does not exist
+    at execute (file:///opt/render/project/src/node_modules/@neondatabase/serverless/index.mjs:1556:55)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async NeonHttpPreparedQuery.execute (file:///opt/render/project/src/node_modules/drizzle-orm/neon-http/session.js:40:20)
+    at async checkAndSendNotifications (file:///opt/render/project/src/dist/index.js:2278:21) {
+  severity: 'ERROR',
+  code: '42703',
+  detail: undefined,
+  hint: undefined,
+  position: '79',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '3716',
+  routine: 'errorMissingColumn',
+  sourceError: undefined
+}

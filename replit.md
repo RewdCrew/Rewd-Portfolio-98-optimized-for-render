@@ -53,13 +53,19 @@ The backend follows a layered architecture with route handlers, storage abstract
 ## Data Storage
 - **Primary Database**: PostgreSQL configured via Drizzle ORM
 - **Connection**: Neon Database serverless PostgreSQL
-- **Schema Management**: Drizzle migrations with schema definitions in TypeScript
-- **Tables**: Reviews, merchandise signups, users, products, bookings, videos, competitions, visits (analytics), cart_events (shopping analytics), daily_quests (personal task tracker with progress tracking)
+- **Schema Management**: Automatic table creation and migrations via `server/initialize-db.ts`
+- **Migration Strategy**: Smart migrations that handle existing data - updates NULL values before enforcing constraints
+- **Tables**: Reviews, merchandise signups, users, products, bookings, videos, competitions, visits (analytics), cart_events (shopping analytics), daily_quests (personal task tracker with progress tracking), push_subscriptions (web push notifications)
 - **Daily Quests Features**: 
   - Target amounts, current progress tracking, completion timestamps
   - Optimistic UI updates for instant feedback
   - Role-based permissions: Admin users can assign quests to any user; regular users can only create/manage their own quests
   - Multi-user support with quest assignment capabilities
+- **User Management Features**:
+  - Admin can create team member accounts (non-admin users)
+  - Admin can view and delete user accounts
+  - Protection against self-deletion (admins cannot delete their own account)
+  - User accounts shown in Admin Panel → Users tab
 
 ## Development Setup
 - **Build System**: Vite for frontend bundling and development server
