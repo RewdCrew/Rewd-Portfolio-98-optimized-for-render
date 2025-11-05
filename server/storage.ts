@@ -258,7 +258,11 @@ export class MemStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
+    const user: User = { 
+      ...insertUser, 
+      id,
+      isAdmin: false
+    };
     this.users.set(id, user);
     return user;
   }
@@ -600,6 +604,7 @@ export class MemStorage implements IStorage {
     const cartEvent: CartEvent = {
       id,
       ...event,
+      quantity: event.quantity ?? 1,
       createdAt: new Date(),
     };
     this.cartEvents.set(id, cartEvent);
@@ -676,7 +681,7 @@ export class MemStorage implements IStorage {
       title: quest.title,
       notes: quest.notes ?? null,
       targetAmount: quest.targetAmount ?? null,
-      currentProgress: quest.currentProgress ?? null,
+      currentProgress: 0,
       status: 'pending',
       completedAt: null,
       createdAt: new Date(),
@@ -713,6 +718,7 @@ export class MemStorage implements IStorage {
       auth: subscription.auth,
       userAgent: subscription.userAgent || null,
       notificationTime: subscription.notificationTime || '09:00',
+      timezoneOffset: subscription.timezoneOffset ?? 0,
       enabled: subscription.enabled ?? true,
       createdAt: new Date(),
     };
