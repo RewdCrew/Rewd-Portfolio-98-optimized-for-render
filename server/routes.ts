@@ -958,6 +958,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const currentUser = req.session.user;
       const { userId } = req.query;
       
+      console.log(`🔍 QUEST FETCH - User: ${currentUser.username}, Admin: ${currentUser.isAdmin}, UserIdFilter: ${userId || 'none'}`);
+      
       let quests;
       
       // Permission check: regular users can only view their own quests
@@ -965,12 +967,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!currentUser.isAdmin) {
         // Regular user - only show their own quests
         quests = await storage.getDailyQuestsByUser(currentUser.id);
+        console.log(`📦 QUEST FETCH - Regular user fetched ${quests.length} quests`);
       } else if (userId && typeof userId === 'string') {
         // Admin filtering by specific user
         quests = await storage.getDailyQuestsByUser(userId);
+        console.log(`📦 QUEST FETCH - Admin filtered to user ${userId}: ${quests.length} quests`);
       } else {
         // Admin viewing all quests
         quests = await storage.getDailyQuests();
+        console.log(`📦 QUEST FETCH - Admin fetched ALL ${quests.length} quests`);
       }
       
       res.json(quests);
@@ -988,23 +993,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const currentUser = req.session.user;
+      console.log(`✨ QUEST CREATE - Request from ${currentUser.username} (Admin: ${currentUser.isAdmin})`);
+      console.log(`✨ QUEST CREATE - Raw body:`, JSON.stringify(req.body));
+      
       const questData = insertDailyQuestSchema.parse(req.body);
+      console.log(`✨ QUEST CREATE - Parsed data:`, JSON.stringify(questData));
       
       // Permission check: only admin can assign quests to other users
       // Regular users can only create quests for themselves
       if (!currentUser.isAdmin && questData.userId !== currentUser.id) {
+        console.log(`❌ QUEST CREATE - Permission denied: non-admin trying to create for another user`);
         return res.status(403).json({ 
           message: "You can only create quests for yourself. Only admin can assign quests to others." 
         });
       }
       
       const quest = await storage.createDailyQuest(questData);
+      console.log(`✅ QUEST CREATE - Success! Created quest ${quest.id} for user ${quest.userId}`);
       res.status(201).json(quest);
     } catch (error: any) {
       if (error.name === "ZodError") {
+        console.log(`❌ QUEST CREATE - Validation error:`, error.errors);
         res.status(400).json({ message: "Invalid quest data", errors: error.errors });
       } else {
-        console.error('Error creating daily quest:', error);
+        console.error('❌ QUEST CREATE - Error creating daily quest:', error);
         res.status(500).json({ message: "Failed to create daily quest" });
       }
     }
