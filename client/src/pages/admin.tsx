@@ -412,6 +412,11 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, curren
                             <Badge variant="outline" className="text-xs" data-testid={`quest-user-${quest.id}`}>
                               👤 {getUsernameById(quest.userId)}
                             </Badge>
+                            {quest.parentTemplateId && (
+                              <Badge variant="secondary" className="text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border-purple-300 dark:border-purple-700" data-testid={`quest-recurring-${quest.id}`}>
+                                🔄 Recurring
+                              </Badge>
+                            )}
                           </div>
                           {quest.notes && (
                             <p className="text-sm text-muted-foreground mt-1" data-testid={`quest-notes-${quest.id}`}>
