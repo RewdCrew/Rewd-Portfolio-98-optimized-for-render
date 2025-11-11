@@ -310,6 +310,7 @@ export async function initializeDatabase() {
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS push_subscriptions (
         id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
+        user_id varchar(255) REFERENCES users(id),
         endpoint text NOT NULL UNIQUE,
         p256dh text NOT NULL,
         auth text NOT NULL,
@@ -335,6 +336,24 @@ export async function initializeDatabase() {
       END $$;
     `);
     console.log('Push subscriptions timezone_offset column verified');
+    
+    // Add user_id column if it doesn't exist (for existing databases)
+    await db.execute(sql`
+      DO $$ 
+      BEGIN
+        IF NOT EXISTS (
+          SELECT 1 FROM information_schema.columns 
+          WHERE table_name='push_subscriptions' AND column_name='user_id'
+        ) THEN
+          -- First, delete existing subscriptions without user_id (orphaned subscriptions)
+          DELETE FROM push_subscriptions;
+          
+          -- Then add the column with NOT NULL constraint
+          ALTER TABLE push_subscriptions ADD COLUMN user_id varchar(255) NOT NULL REFERENCES users(id);
+        END IF;
+      END $$;
+    `);
+    console.log('Push subscriptions user_id column verified');
 
     // Sample data removed - using real video data only
     console.log('Video table ready for real data');

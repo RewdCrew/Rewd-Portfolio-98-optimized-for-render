@@ -77,33 +77,40 @@ async function checkAndSendNotifications() {
 
     console.log(`📬 Found ${subscriptionsToNotify.length} subscription(s) to notify`);
 
-    // Get pending quests
-    const pendingQuests = await db.query.dailyQuests.findMany({
-      where: eq(dailyQuests.status, 'pending'),
-    });
-
-    if (pendingQuests.length === 0) {
-      console.log('✅ No pending quests - skipping notifications');
-      return;
-    }
-
-    const payload: PushPayload = {
-      title: '⚔️ REWD - Daily Quest Reminder',
-      body: `You have ${pendingQuests.length} unfinished quest${pendingQuests.length > 1 ? 's' : ''} today!`,
-      icon: '/pwa-icon-192.png',
-      badge: '/pwa-icon-192.png',
-      url: '/admin#daily-quests',
-    };
-
-    console.log(`📤 Sending notifications to ${subscriptionsToNotify.length} device(s)...`);
+    // Send notifications with personalized quest counts
+    console.log(`📤 Sending personalized notifications to ${subscriptionsToNotify.length} device(s)...`);
     
     const results = await Promise.allSettled(
-      subscriptionsToNotify.map((sub) =>
-        sendPushNotification(
+      subscriptionsToNotify.map(async (sub) => {
+        // Get pending quests for this specific user
+        const userPendingQuests = await db.query.dailyQuests.findMany({
+          where: (quests, { eq, and }) => and(
+            eq(quests.userId, sub.userId),
+            eq(quests.status, 'pending')
+          ),
+        });
+
+        // Skip notification if user has no pending quests
+        if (userPendingQuests.length === 0) {
+          console.log(`  ⏭️  Skipping notification for user ${sub.userId} - no pending quests`);
+          return false;
+        }
+
+        const payload: PushPayload = {
+          title: '⚔️ REWD - Daily Quest Reminder',
+          body: `You have ${userPendingQuests.length} unfinished quest${userPendingQuests.length > 1 ? 's' : ''} today!`,
+          icon: '/pwa-icon-192.png',
+          badge: '/pwa-icon-192.png',
+          url: '/admin#daily-quests',
+        };
+
+        console.log(`  📨 Sending to user ${sub.userId}: ${userPendingQuests.length} quest${userPendingQuests.length > 1 ? 's' : ''}`);
+
+        return sendPushNotification(
           { endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth },
           payload
-        )
-      )
+        );
+      })
     );
 
     const successCount = results.filter((r) => r.status === 'fulfilled' && r.value).length;

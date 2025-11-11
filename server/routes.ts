@@ -1195,7 +1195,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/push/subscribe", async (req, res) => {
     try {
-      const subscriptionData = insertPushSubscriptionSchema.parse(req.body);
+      // Require authentication for push subscriptions
+      if (!req.session.user) {
+        return res.status(401).json({ message: "Authentication required" });
+      }
+      
+      const subscriptionData = insertPushSubscriptionSchema.parse({
+        ...req.body,
+        userId: req.session.user.id, // Link subscription to authenticated user
+      });
       const subscription = await storage.createPushSubscription(subscriptionData);
       res.status(201).json(subscription);
     } catch (error: any) {
