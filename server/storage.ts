@@ -13,6 +13,11 @@ import {
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
+// Internal type for creating daily quests with system-managed fields
+type RecurringQuestCreate = InsertDailyQuest & Partial<Pick<DailyQuest, 
+  'status' | 'parentTemplateId' | 'currentProgress' | 'nextOccurrence' | 'isTemplate'
+>>;
+
 export interface IStorage {
   getUserById(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
@@ -85,6 +90,11 @@ export interface IStorage {
   createDailyQuest(quest: InsertDailyQuest): Promise<DailyQuest>;
   updateDailyQuest(id: string, quest: Partial<DailyQuest>): Promise<DailyQuest | undefined>;
   deleteDailyQuest(id: string): Promise<boolean>;
+  
+  // Recurring quest template methods
+  createRecurringQuest(quest: InsertDailyQuest): Promise<DailyQuest>;
+  deleteRecurringQuestTemplate(templateId: string): Promise<boolean>;
+  deleteQuestInstancesByTemplateId(templateId: string): Promise<number>;
 
   // Push subscription methods
   createPushSubscription(subscription: InsertPushSubscription): Promise<PushSubscription>;
@@ -683,16 +693,22 @@ export class MemStorage implements IStorage {
     return this.dailyQuests.get(id);
   }
 
-  async createDailyQuest(quest: InsertDailyQuest): Promise<DailyQuest> {
+  async createDailyQuest(quest: InsertDailyQuest | RecurringQuestCreate): Promise<DailyQuest> {
     const newQuest: DailyQuest = {
       id: randomUUID(),
       userId: quest.userId,
+      parentTemplateId: ('parentTemplateId' in quest ? quest.parentTemplateId : null) ?? null,
       title: quest.title,
       notes: quest.notes ?? null,
       targetAmount: quest.targetAmount ?? null,
-      currentProgress: 0,
-      status: 'pending',
+      currentProgress: ('currentProgress' in quest ? quest.currentProgress : 0) ?? 0,
+      status: ('status' in quest ? quest.status : 'pending') ?? 'pending',
       completedAt: null,
+      recurrenceType: quest.recurrenceType ?? 'none',
+      recurrenceDay: quest.recurrenceDay ?? null,
+      nextOccurrence: ('nextOccurrence' in quest ? quest.nextOccurrence : null) ?? null,
+      isTemplate: ('isTemplate' in quest ? quest.isTemplate : false) ?? false,
+      timezoneOffset: quest.timezoneOffset ?? 0,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -719,9 +735,71 @@ export class MemStorage implements IStorage {
     return this.dailyQuests.delete(id);
   }
 
+  async createRecurringQuest(quest: InsertDailyQuest): Promise<DailyQuest> {
+    // For MemStorage, we'll just create template and instance sequentially
+    // (in-memory data doesn't need transactions)
+    const { calculateNextOccurrence } = await import('./recurrence-utils');
+    
+    // Calculate next occurrence
+    const nextOccurrence = calculateNextOccurrence(
+      quest.recurrenceType || 'none',
+      quest.recurrenceDay || null,
+      quest.timezoneOffset || 0
+    );
+    
+    // Create template
+    const template = await this.createDailyQuest({
+      ...quest,
+      status: 'template',
+      isTemplate: true,
+      nextOccurrence,
+    });
+    
+    // Create first instance
+    const instance = await this.createDailyQuest({
+      ...quest,
+      parentTemplateId: template.id,
+      status: 'pending',
+      isTemplate: false,
+      recurrenceType: 'none',
+      nextOccurrence: null,
+      currentProgress: 0,
+    });
+    
+    return instance;
+  }
+
+  async deleteRecurringQuestTemplate(templateId: string): Promise<boolean> {
+    // Delete all pending instances
+    await this.deleteQuestInstancesByTemplateId(templateId);
+    
+    // Delete the template
+    return this.dailyQuests.delete(templateId);
+  }
+
+  async deleteQuestInstancesByTemplateId(templateId: string): Promise<number> {
+    let deletedCount = 0;
+    const instancesToDelete: string[] = [];
+    
+    for (const [id, quest] of Array.from(this.dailyQuests.entries())) {
+      if (quest.parentTemplateId === templateId && quest.status === 'pending') {
+        instancesToDelete.push(id);
+      }
+    }
+    
+    for (const id of instancesToDelete) {
+      if (this.dailyQuests.delete(id)) {
+        deletedCount++;
+      }
+    }
+    
+    return deletedCount;
+  }
+
   async createPushSubscription(subscription: InsertPushSubscription): Promise<PushSubscription> {
     const newSubscription: PushSubscription = {
       id: randomUUID(),
+      userId: subscription.userId,
       endpoint: subscription.endpoint,
       p256dh: subscription.p256dh,
       auth: subscription.auth,
