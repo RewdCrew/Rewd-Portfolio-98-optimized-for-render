@@ -427,44 +427,57 @@ export class DbStorage implements IStorage {
 
   // Daily quest methods
   async getDailyQuests(): Promise<DailyQuest[]> {
+    console.log('🗂️ DB: Fetching all daily quests');
     const quests = await this.db.select().from(dailyQuests).orderBy(asc(dailyQuests.createdAt));
+    console.log(`🗂️ DB: Found ${quests.length} total quests`);
     return quests;
   }
 
   async getDailyQuestsByUser(userId: string): Promise<DailyQuest[]> {
+    console.log(`🗂️ DB: Fetching quests for user ${userId}`);
     const quests = await this.db
       .select()
       .from(dailyQuests)
       .where(eq(dailyQuests.userId, userId))
       .orderBy(asc(dailyQuests.createdAt));
+    console.log(`🗂️ DB: Found ${quests.length} quests for user ${userId}`);
     return quests;
   }
 
   async getDailyQuestById(id: string): Promise<DailyQuest | undefined> {
+    console.log(`🗂️ DB: Fetching quest ${id}`);
     const [quest] = await this.db
       .select()
       .from(dailyQuests)
       .where(eq(dailyQuests.id, id));
+    console.log(`🗂️ DB: Quest ${id} ${quest ? 'found' : 'not found'}`);
     return quest;
   }
 
   async createDailyQuest(quest: InsertDailyQuest): Promise<DailyQuest> {
+    console.log(`💾 DB: Creating quest "${quest.title}" for user ${quest.userId}`);
     const [newQuest] = await this.db.insert(dailyQuests).values(quest).returning();
+    console.log(`💾 DB: Quest created with ID ${newQuest.id}`);
     return newQuest;
   }
 
   async updateDailyQuest(id: string, questUpdate: Partial<DailyQuest>): Promise<DailyQuest | undefined> {
+    console.log(`📝 DB: Updating quest ${id}`, questUpdate);
     const [updated] = await this.db
       .update(dailyQuests)
       .set({ ...questUpdate, updatedAt: new Date() })
       .where(eq(dailyQuests.id, id))
       .returning();
+    console.log(`📝 DB: Quest ${id} ${updated ? 'updated successfully' : 'not found'}`);
     return updated;
   }
 
   async deleteDailyQuest(id: string): Promise<boolean> {
+    console.log(`🗑️ DB: Deleting quest ${id}`);
     const result = await this.db.delete(dailyQuests).where(eq(dailyQuests.id, id));
-    return result.rowCount !== null && result.rowCount > 0;
+    const deleted = result.rowCount !== null && result.rowCount > 0;
+    console.log(`🗑️ DB: Quest ${id} ${deleted ? 'deleted' : 'not found'}`);
+    return deleted;
   }
 
   async createPushSubscription(subscription: InsertPushSubscription): Promise<PushSubscription> {

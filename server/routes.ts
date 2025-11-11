@@ -130,6 +130,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Failed to initialize admin user:', error);
     }
+    
+    // Log quest count on startup for debugging production data loss
+    try {
+      const allQuests = await storage.getDailyQuests();
+      const pendingQuests = allQuests.filter(q => q.status === 'pending');
+      const completedQuests = allQuests.filter(q => q.status === 'completed');
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+      console.log('📊 STARTUP QUEST COUNT');
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+      console.log(`Total Quests: ${allQuests.length}`);
+      console.log(`  - Pending: ${pendingQuests.length}`);
+      console.log(`  - Completed: ${completedQuests.length}`);
+      if (allQuests.length > 0) {
+        console.log('Quest IDs:', allQuests.map(q => `${q.id.substring(0, 8)}...`).join(', '));
+      }
+      console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    } catch (error) {
+      console.error('❌ Failed to log quest count on startup:', error);
+    }
   } else {
     console.log('⚠️ Database failed - using memory storage fallback');
   }
@@ -1084,13 +1103,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const currentUser = req.session.user;
       const { id } = req.params;
       
+      console.log(`🗑️ QUEST DELETE - Request from ${currentUser.username} (Admin: ${currentUser.isAdmin}) to delete quest ${id}`);
+      
       // Check quest ownership if not admin
       if (!currentUser.isAdmin) {
         const existingQuest = await storage.getDailyQuestById(id);
         if (!existingQuest) {
+          console.log(`🗑️ QUEST DELETE - Quest ${id} not found for permission check`);
           return res.status(404).json({ message: "Quest not found" });
         }
         if (existingQuest.userId !== currentUser.id) {
+          console.log(`🗑️ QUEST DELETE - Permission denied: user ${currentUser.id} tried to delete quest owned by ${existingQuest.userId}`);
           return res.status(403).json({ 
             message: "You can only delete your own quests" 
           });
@@ -1099,12 +1122,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const deleted = await storage.deleteDailyQuest(id);
       if (deleted) {
+        console.log(`✅ QUEST DELETE - Successfully deleted quest ${id}`);
         res.json({ message: "Quest deleted successfully" });
       } else {
+        console.log(`❌ QUEST DELETE - Quest ${id} not found`);
         res.status(404).json({ message: "Quest not found" });
       }
     } catch (error) {
-      console.error('Error deleting daily quest:', error);
+      console.error('❌ QUEST DELETE - Error:', error);
       res.status(500).json({ message: "Failed to delete daily quest" });
     }
   });
