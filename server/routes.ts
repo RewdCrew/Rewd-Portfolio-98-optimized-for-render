@@ -997,7 +997,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.log(`📦 QUEST FETCH - Admin fetched ALL ${quests.length} quests`);
       }
       
-      res.json(quests);
+      // Filter out templates (hidden from users, only used for scheduling)
+      const visibleQuests = quests.filter(q => !q.isTemplate);
+      console.log(`👁️ QUEST FETCH - Filtered to ${visibleQuests.length} visible quests (excluded ${quests.length - visibleQuests.length} templates)`);
+      
+      res.json(visibleQuests);
     } catch (error) {
       console.error('Error fetching daily quests:', error);
       res.status(500).json({ message: "Failed to fetch daily quests" });
@@ -1027,8 +1031,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
       
-      const quest = await storage.createDailyQuest(questData);
-      console.log(`✅ QUEST CREATE - Success! Created quest ${quest.id} for user ${quest.userId}`);
+      // Check if this is a recurring quest
+      let quest;
+      if (questData.recurrenceType && questData.recurrenceType !== 'none') {
+        console.log(`🔄 QUEST CREATE - Creating recurring quest with type: ${questData.recurrenceType}`);
+        quest = await storage.createRecurringQuest(questData);
+        console.log(`✅ QUEST CREATE - Success! Created recurring quest template and first instance ${quest.id}`);
+      } else {
+        console.log(`📝 QUEST CREATE - Creating regular quest`);
+        quest = await storage.createDailyQuest(questData);
+        console.log(`✅ QUEST CREATE - Success! Created quest ${quest.id} for user ${quest.userId}`);
+      }
+      
       res.status(201).json(quest);
     } catch (error: any) {
       if (error.name === "ZodError") {
@@ -1105,27 +1119,50 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.log(`🗑️ QUEST DELETE - Request from ${currentUser.username} (Admin: ${currentUser.isAdmin}) to delete quest ${id}`);
       
+      // Get the quest to check ownership and if it's part of a recurring series
+      const existingQuest = await storage.getDailyQuestById(id);
+      if (!existingQuest) {
+        console.log(`🗑️ QUEST DELETE - Quest ${id} not found`);
+        return res.status(404).json({ message: "Quest not found" });
+      }
+      
       // Check quest ownership if not admin
-      if (!currentUser.isAdmin) {
-        const existingQuest = await storage.getDailyQuestById(id);
-        if (!existingQuest) {
-          console.log(`🗑️ QUEST DELETE - Quest ${id} not found for permission check`);
-          return res.status(404).json({ message: "Quest not found" });
+      if (!currentUser.isAdmin && existingQuest.userId !== currentUser.id) {
+        console.log(`🗑️ QUEST DELETE - Permission denied: user ${currentUser.id} tried to delete quest owned by ${existingQuest.userId}`);
+        return res.status(403).json({ 
+          message: "You can only delete your own quests" 
+        });
+      }
+      
+      // Check if this is part of a recurring quest series
+      let deleted = false;
+      if (existingQuest.parentTemplateId) {
+        // This is an instance of a recurring quest - delete the template and all instances
+        console.log(`🔄 QUEST DELETE - Deleting recurring quest template ${existingQuest.parentTemplateId} and all its instances`);
+        deleted = await storage.deleteRecurringQuestTemplate(existingQuest.parentTemplateId);
+        if (deleted) {
+          console.log(`✅ QUEST DELETE - Successfully deleted recurring quest template and all instances`);
         }
-        if (existingQuest.userId !== currentUser.id) {
-          console.log(`🗑️ QUEST DELETE - Permission denied: user ${currentUser.id} tried to delete quest owned by ${existingQuest.userId}`);
-          return res.status(403).json({ 
-            message: "You can only delete your own quests" 
-          });
+      } else if (existingQuest.isTemplate) {
+        // This is a template (shouldn't normally be visible to users, but handle it)
+        console.log(`🔄 QUEST DELETE - Deleting template ${id} and all its instances`);
+        deleted = await storage.deleteRecurringQuestTemplate(id);
+        if (deleted) {
+          console.log(`✅ QUEST DELETE - Successfully deleted template and all instances`);
+        }
+      } else {
+        // Regular quest - just delete it
+        console.log(`📝 QUEST DELETE - Deleting regular quest ${id}`);
+        deleted = await storage.deleteDailyQuest(id);
+        if (deleted) {
+          console.log(`✅ QUEST DELETE - Successfully deleted quest ${id}`);
         }
       }
       
-      const deleted = await storage.deleteDailyQuest(id);
       if (deleted) {
-        console.log(`✅ QUEST DELETE - Successfully deleted quest ${id}`);
         res.json({ message: "Quest deleted successfully" });
       } else {
-        console.log(`❌ QUEST DELETE - Quest ${id} not found`);
+        console.log(`❌ QUEST DELETE - Quest ${id} not found or failed to delete`);
         res.status(404).json({ message: "Quest not found" });
       }
     } catch (error) {
