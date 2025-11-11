@@ -34,6 +34,8 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, curren
   const [newQuestNotes, setNewQuestNotes] = useState("");
   const [newQuestTarget, setNewQuestTarget] = useState("");
   const [selectedUserId, setSelectedUserId] = useState<string>(currentUserId);
+  const [recurrenceType, setRecurrenceType] = useState<"none" | "daily" | "weekly" | "monthly">("none");
+  const [recurrenceDay, setRecurrenceDay] = useState<number | null>(null);
 
   // Ensure non-admin users can only create quests for themselves
   useEffect(() => {
@@ -159,11 +161,17 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, curren
       targetAmount = parsed;
     }
 
+    // Get user's timezone offset in minutes
+    const timezoneOffset = new Date().getTimezoneOffset();
+    
     createQuestMutation.mutate({
       title: newQuestTitle.trim(),
       notes: newQuestNotes.trim() || null,
       targetAmount,
       userId: selectedUserId,
+      recurrenceType,
+      recurrenceDay,
+      timezoneOffset,
     });
   };
 
@@ -258,6 +266,91 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, curren
               data-testid="input-quest-notes"
             />
           </div>
+          
+          {/* Recurrence Options */}
+          <div>
+            <Label htmlFor="recurrence-type">Recurrence</Label>
+            <Select 
+              value={recurrenceType} 
+              onValueChange={(value: "none" | "daily" | "weekly" | "monthly") => {
+                setRecurrenceType(value);
+                // Reset recurrence day when changing type
+                if (value === "none" || value === "daily") {
+                  setRecurrenceDay(null);
+                } else if (value === "weekly" && recurrenceDay === null) {
+                  setRecurrenceDay(1); // Default to Monday for weekly
+                } else if (value === "monthly" && recurrenceDay === null) {
+                  setRecurrenceDay(1); // Default to 1st of month
+                }
+              }}
+            >
+              <SelectTrigger className="mt-2" data-testid="select-recurrence-type">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none" data-testid="option-recurrence-none">No Recurrence (One-time)</SelectItem>
+                <SelectItem value="daily" data-testid="option-recurrence-daily">Daily</SelectItem>
+                <SelectItem value="weekly" data-testid="option-recurrence-weekly">Weekly</SelectItem>
+                <SelectItem value="monthly" data-testid="option-recurrence-monthly">Monthly</SelectItem>
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground mt-1">
+              {recurrenceType === "none" && "This quest will appear once"}
+              {recurrenceType === "daily" && "This quest will appear every day at midnight"}
+              {recurrenceType === "weekly" && "This quest will appear on the selected day each week"}
+              {recurrenceType === "monthly" && "This quest will appear on the selected day each month"}
+            </p>
+          </div>
+          
+          {/* Day Selector for Weekly */}
+          {recurrenceType === "weekly" && (
+            <div>
+              <Label htmlFor="weekly-day">Day of Week</Label>
+              <Select 
+                value={recurrenceDay?.toString() || "1"} 
+                onValueChange={(value) => setRecurrenceDay(parseInt(value))}
+              >
+                <SelectTrigger className="mt-2" data-testid="select-weekly-day">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="0" data-testid="option-day-sunday">Sunday</SelectItem>
+                  <SelectItem value="1" data-testid="option-day-monday">Monday</SelectItem>
+                  <SelectItem value="2" data-testid="option-day-tuesday">Tuesday</SelectItem>
+                  <SelectItem value="3" data-testid="option-day-wednesday">Wednesday</SelectItem>
+                  <SelectItem value="4" data-testid="option-day-thursday">Thursday</SelectItem>
+                  <SelectItem value="5" data-testid="option-day-friday">Friday</SelectItem>
+                  <SelectItem value="6" data-testid="option-day-saturday">Saturday</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+          
+          {/* Day Selector for Monthly */}
+          {recurrenceType === "monthly" && (
+            <div>
+              <Label htmlFor="monthly-day">Day of Month</Label>
+              <Select 
+                value={recurrenceDay?.toString() || "1"} 
+                onValueChange={(value) => setRecurrenceDay(parseInt(value))}
+              >
+                <SelectTrigger className="mt-2" data-testid="select-monthly-day">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => (
+                    <SelectItem key={day} value={day.toString()} data-testid={`option-day-${day}`}>
+                      {day}{day === 1 ? 'st' : day === 2 ? 'nd' : day === 3 ? 'rd' : 'th'}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="text-xs text-muted-foreground mt-1">
+                Note: If the month doesn't have this day (e.g., Feb 31), it will skip to the next valid month
+              </p>
+            </div>
+          )}
+          
           <Button
             onClick={handleAddQuest}
             disabled={createQuestMutation.isPending}
