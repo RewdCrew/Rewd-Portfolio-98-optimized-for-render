@@ -179,12 +179,18 @@ export type CartEvent = typeof cartEvents.$inferSelect;
 export const dailyQuests = pgTable("daily_quests", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").notNull().references(() => users.id),
+  parentTemplateId: varchar("parent_template_id"), // Links instances to their template
   title: text("title").notNull(),
   notes: text("notes"),
-  status: text("status").notNull().default("pending"), // "pending" | "completed"
+  status: text("status").notNull().default("pending"), // "pending" | "completed" | "template"
   targetAmount: integer("target_amount"), // e.g., 100 push-ups
   currentProgress: integer("current_progress").default(0), // e.g., 50 push-ups done
   completedAt: timestamp("completed_at"),
+  recurrenceType: text("recurrence_type").default("none"), // "none" | "daily" | "weekly" | "monthly"
+  recurrenceDay: integer("recurrence_day"), // For weekly: 0-6 (Sun-Sat), For monthly: 1-31
+  timezoneOffset: integer("timezone_offset").default(0), // User's timezone offset in minutes from UTC
+  nextOccurrence: timestamp("next_occurrence", { withTimezone: true }), // When to create the next instance (UTC)
+  isTemplate: boolean("is_template").default(false), // true = recurring template, false = actual instance
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
@@ -192,23 +198,66 @@ export const dailyQuests = pgTable("daily_quests", {
 export const insertDailyQuestSchema = createInsertSchema(dailyQuests).omit({
   id: true,
   status: true,
+  parentTemplateId: true,
   currentProgress: true,
   completedAt: true,
+  nextOccurrence: true,
+  isTemplate: true,
   createdAt: true,
   updatedAt: true,
 }).extend({
   targetAmount: z.number().int().positive().nullable().optional(),
   userId: z.string(),
-});
+  recurrenceType: z.enum(["none", "daily", "weekly", "monthly"]).default("none"),
+  recurrenceDay: z.number().int().nullable().optional(),
+  timezoneOffset: z.number().int().default(0),
+}).refine(
+  (data) => {
+    if (data.recurrenceType === "none") return true;
+    if (data.recurrenceType === "daily") return data.recurrenceDay == null;
+    if (data.recurrenceType === "weekly") {
+      return data.recurrenceDay != null && data.recurrenceDay >= 0 && data.recurrenceDay <= 6;
+    }
+    if (data.recurrenceType === "monthly") {
+      return data.recurrenceDay != null && data.recurrenceDay >= 1 && data.recurrenceDay <= 31;
+    }
+    return true;
+  },
+  {
+    message: "Invalid recurrence_day for the selected recurrence type. Weekly: 0-6 (Sun-Sat), Monthly: 1-31",
+    path: ["recurrenceDay"],
+  }
+);
 
 export const updateDailyQuestSchema = z.object({
-  status: z.enum(["pending", "completed"]).optional(),
+  status: z.enum(["pending", "completed", "template"]).optional(),
   completedAt: z.string().datetime().nullable().optional(),
   currentProgress: z.number().int().nonnegative().optional(),
   targetAmount: z.number().int().positive().nullable().optional(),
   title: z.string().optional(),
   notes: z.string().nullable().optional(),
-}).strict();
+  recurrenceType: z.enum(["none", "daily", "weekly", "monthly"]).optional(),
+  recurrenceDay: z.number().int().nullable().optional(),
+  timezoneOffset: z.number().int().optional(),
+}).strict().refine(
+  (data) => {
+    // If recurrenceType is not being updated, skip validation
+    if (!data.recurrenceType) return true;
+    if (data.recurrenceType === "none") return true;
+    if (data.recurrenceType === "daily") return data.recurrenceDay == null || data.recurrenceDay === undefined;
+    if (data.recurrenceType === "weekly") {
+      return data.recurrenceDay != null && data.recurrenceDay >= 0 && data.recurrenceDay <= 6;
+    }
+    if (data.recurrenceType === "monthly") {
+      return data.recurrenceDay != null && data.recurrenceDay >= 1 && data.recurrenceDay <= 31;
+    }
+    return true;
+  },
+  {
+    message: "Invalid recurrence_day for the selected recurrence type. Weekly: 0-6 (Sun-Sat), Monthly: 1-31",
+    path: ["recurrenceDay"],
+  }
+);
 
 export type InsertDailyQuest = z.infer<typeof insertDailyQuestSchema>;
 export type UpdateDailyQuest = z.infer<typeof updateDailyQuestSchema>;

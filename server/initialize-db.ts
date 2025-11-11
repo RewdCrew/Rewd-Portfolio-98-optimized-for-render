@@ -232,12 +232,18 @@ export async function initializeDatabase() {
       CREATE TABLE IF NOT EXISTS daily_quests (
         id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
         user_id varchar(255),
+        parent_template_id varchar(255),
         title text NOT NULL,
         notes text,
         status text DEFAULT 'pending' NOT NULL,
         target_amount integer,
         current_progress integer DEFAULT 0,
         completed_at timestamp,
+        recurrence_type text DEFAULT 'none',
+        recurrence_day integer,
+        timezone_offset integer DEFAULT 0,
+        next_occurrence timestamp with time zone,
+        is_template boolean DEFAULT false,
         created_at timestamp DEFAULT now() NOT NULL,
         updated_at timestamp DEFAULT now() NOT NULL
       )
@@ -305,6 +311,55 @@ export async function initializeDatabase() {
       END $$;
     `);
     console.log('Daily quests user_id column verified');
+    
+    // Add recurrence columns to daily_quests (for existing databases)
+    await db.execute(sql`
+      DO $$ 
+      BEGIN
+        IF NOT EXISTS (
+          SELECT 1 FROM information_schema.columns 
+          WHERE table_name='daily_quests' AND column_name='recurrence_type'
+        ) THEN
+          ALTER TABLE daily_quests ADD COLUMN recurrence_type text DEFAULT 'none';
+        END IF;
+        
+        IF NOT EXISTS (
+          SELECT 1 FROM information_schema.columns 
+          WHERE table_name='daily_quests' AND column_name='recurrence_day'
+        ) THEN
+          ALTER TABLE daily_quests ADD COLUMN recurrence_day integer;
+        END IF;
+        
+        IF NOT EXISTS (
+          SELECT 1 FROM information_schema.columns 
+          WHERE table_name='daily_quests' AND column_name='next_occurrence'
+        ) THEN
+          ALTER TABLE daily_quests ADD COLUMN next_occurrence timestamp;
+        END IF;
+        
+        IF NOT EXISTS (
+          SELECT 1 FROM information_schema.columns 
+          WHERE table_name='daily_quests' AND column_name='is_template'
+        ) THEN
+          ALTER TABLE daily_quests ADD COLUMN is_template boolean DEFAULT false;
+        END IF;
+        
+        IF NOT EXISTS (
+          SELECT 1 FROM information_schema.columns 
+          WHERE table_name='daily_quests' AND column_name='timezone_offset'
+        ) THEN
+          ALTER TABLE daily_quests ADD COLUMN timezone_offset integer DEFAULT 0;
+        END IF;
+        
+        IF NOT EXISTS (
+          SELECT 1 FROM information_schema.columns 
+          WHERE table_name='daily_quests' AND column_name='parent_template_id'
+        ) THEN
+          ALTER TABLE daily_quests ADD COLUMN parent_template_id varchar(255);
+        END IF;
+      END $$;
+    `);
+    console.log('Daily quests recurrence columns verified');
 
     // Create push_subscriptions table for web push notifications
     await db.execute(sql`

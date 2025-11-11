@@ -2,6 +2,7 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { startNotificationScheduler } from "./notification-scheduler";
+import { startRecurringQuestScheduler } from "./recurring-quest-scheduler";
 
 const app = express();
 app.use(express.json());
@@ -71,5 +72,8 @@ app.use((req, res, next) => {
     
     // Start the notification scheduler
     startNotificationScheduler();
+    
+    // Start the recurring quest scheduler
+    startRecurringQuestScheduler();
   });
 })();
