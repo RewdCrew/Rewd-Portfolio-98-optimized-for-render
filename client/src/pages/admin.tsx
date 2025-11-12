@@ -166,11 +166,11 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, curren
     
     createQuestMutation.mutate({
       title: newQuestTitle.trim(),
-      notes: newQuestNotes.trim() || null,
+      notes: newQuestNotes.trim() || undefined,
       targetAmount,
       userId: selectedUserId,
       recurrenceType,
-      recurrenceDay,
+      recurrenceDay: recurrenceDay ?? undefined,
       timezoneOffset,
     });
   };
