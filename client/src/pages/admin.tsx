@@ -164,7 +164,7 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, curren
     // Get user's timezone offset in minutes
     const timezoneOffset = new Date().getTimezoneOffset();
     
-    createQuestMutation.mutate({
+    const questData = {
       title: newQuestTitle.trim(),
       notes: newQuestNotes.trim() || undefined,
       targetAmount,
@@ -172,7 +172,10 @@ function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, curren
       recurrenceType,
       recurrenceDay: recurrenceDay ?? undefined,
       timezoneOffset,
-    });
+    };
+    
+    console.log("Creating quest with data:", questData);
+    createQuestMutation.mutate(questData);
   };
 
   const handleProgressChange = (questId: string, currentProgress: number, targetAmount: number | null) => {
