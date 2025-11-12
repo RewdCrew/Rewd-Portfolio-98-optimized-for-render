@@ -492,61 +492,53 @@ export class DbStorage implements IStorage {
       quest.timezoneOffset || 0
     );
     
-    // Use transaction to ensure atomicity
-    const instance = await this.db.transaction(async (tx) => {
-      // Create template
-      const [template] = await tx.insert(dailyQuests).values({
-        ...quest,
-        status: 'template',
-        isTemplate: true,
-        nextOccurrence,
-      }).returning();
-      
-      console.log(`📝 DB: Created template with ID ${template.id}, next occurrence: ${nextOccurrence.toISOString()}`);
-      
-      // Create first instance
-      const [firstInstance] = await tx.insert(dailyQuests).values({
-        ...quest,
-        parentTemplateId: template.id,
-        status: 'pending',
-        isTemplate: false,
-        recurrenceType: 'none',
-        nextOccurrence: null,
-        currentProgress: 0,
-      }).returning();
-      
-      console.log(`✅ DB: Created first instance with ID ${firstInstance.id}`);
-      
-      return firstInstance;
-    });
+    // Note: Neon HTTP driver doesn't support transactions, so we use sequential operations
+    // Create template
+    const [template] = await this.db.insert(dailyQuests).values({
+      ...quest,
+      status: 'template',
+      isTemplate: true,
+      nextOccurrence,
+    }).returning();
     
-    return instance;
+    console.log(`📝 DB: Created template with ID ${template.id}, next occurrence: ${nextOccurrence.toISOString()}`);
+    
+    // Create first instance
+    const [firstInstance] = await this.db.insert(dailyQuests).values({
+      ...quest,
+      parentTemplateId: template.id,
+      status: 'pending',
+      isTemplate: false,
+      recurrenceType: 'none',
+      nextOccurrence: null,
+      currentProgress: 0,
+    }).returning();
+    
+    console.log(`✅ DB: Created first instance with ID ${firstInstance.id}`);
+    
+    return firstInstance;
   }
 
   async deleteRecurringQuestTemplate(templateId: string): Promise<boolean> {
     console.log(`🗑️ DB: Deleting recurring quest template ${templateId} and all pending instances`);
     
-    // Use transaction for cascade delete
-    const success = await this.db.transaction(async (tx) => {
-      // Delete all pending instances
-      const instancesResult = await tx
-        .delete(dailyQuests)
-        .where(eq(dailyQuests.parentTemplateId, templateId));
-      
-      console.log(`🗑️ DB: Deleted ${instancesResult.rowCount || 0} pending instances`);
-      
-      // Delete the template
-      const templateResult = await tx
-        .delete(dailyQuests)
-        .where(eq(dailyQuests.id, templateId));
-      
-      const deleted = templateResult.rowCount !== null && templateResult.rowCount > 0;
-      console.log(`🗑️ DB: Template ${templateId} ${deleted ? 'deleted' : 'not found'}`);
-      
-      return deleted;
-    });
+    // Note: Neon HTTP driver doesn't support transactions, so we use sequential operations
+    // Delete all pending instances
+    const instancesResult = await this.db
+      .delete(dailyQuests)
+      .where(eq(dailyQuests.parentTemplateId, templateId));
     
-    return success;
+    console.log(`🗑️ DB: Deleted ${instancesResult.rowCount || 0} pending instances`);
+    
+    // Delete the template
+    const templateResult = await this.db
+      .delete(dailyQuests)
+      .where(eq(dailyQuests.id, templateId));
+    
+    const deleted = templateResult.rowCount !== null && templateResult.rowCount > 0;
+    console.log(`🗑️ DB: Template ${templateId} ${deleted ? 'deleted' : 'not found'}`);
+    
+    return deleted;
   }
 
   async deleteQuestInstancesByTemplateId(templateId: string): Promise<number> {
