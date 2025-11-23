@@ -120,13 +120,13 @@ async function checkAndSendNotifications() {
   }
 }
 
-// Start the scheduler - check every minute for notifications to send
+// Start the scheduler - check every 5 minutes for notifications to send
 export function startNotificationScheduler() {
-  console.log('🚀 Starting notification scheduler (checks every minute)...');
+  console.log('🚀 Starting notification scheduler (checks every 5 minutes)...');
   
   // Check immediately on startup
   checkAndSendNotifications();
   
-  // Then check every minute
-  setInterval(checkAndSendNotifications, 60 * 1000); // 1 minute
+  // Then check every 5 minutes
+  setInterval(checkAndSendNotifications, 5 * 60 * 1000); // 5 minutes
 }
