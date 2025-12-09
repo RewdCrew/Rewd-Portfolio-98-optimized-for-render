@@ -15,7 +15,17 @@ export default function Footer() {
             <a href="#portfolio" className="text-gray-300 hover:text-rewd-red transition-all duration-300" data-testid="footer-nav-portfolio">Portfolio</a>
             <a href="#performances" className="text-gray-300 hover:text-rewd-red transition-all duration-300" data-testid="footer-nav-performances">Performances</a>
             <a href="#reviews" className="text-gray-300 hover:text-rewd-red transition-all duration-300" data-testid="footer-nav-reviews">Reviews</a>
-            <a href="#contact" className="text-gray-300 hover:text-rewd-red transition-all duration-300" data-testid="footer-nav-contact">Contact</a>
+          </div>
+          
+          <div className="mb-8" data-testid="footer-contact">
+            <p className="text-rewd-red font-bold text-lg mb-2">Get in touch</p>
+            <a 
+              href="mailto:Vincent.willhans@gmail.com" 
+              className="text-gray-300 hover:text-rewd-white transition-all duration-300"
+              data-testid="footer-email"
+            >
+              Vincent.willhans@gmail.com
+            </a>
           </div>
           
           <div className="flex justify-center space-x-6 mb-8" data-testid="footer-social">
