@@ -43,11 +43,11 @@ export default function AboutSection() {
             </div>
           </div>
           
-          <div className="relative">
+          <div className="relative aspect-[3/4] w-full">
             <OptimizedImage
               src={aboutImage}
               alt="Vincent Söder Willhans (Rewd) portrait" 
-              className="rounded-2xl shadow-2xl w-full h-auto hover-scale transition-all duration-300"
+              className="rounded-2xl shadow-2xl w-full h-full object-cover hover-scale transition-all duration-300"
               loading="lazy"
               sizes="(max-width: 768px) 100vw, 50vw"
               data-testid="about-portrait"
