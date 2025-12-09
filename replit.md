@@ -55,7 +55,7 @@ The backend follows a layered architecture with route handlers, storage abstract
 - **Connection**: Neon Database serverless PostgreSQL
 - **Schema Management**: Automatic table creation and migrations via `server/initialize-db.ts`
 - **Migration Strategy**: Smart migrations that handle existing data - updates NULL values before enforcing constraints
-- **Tables**: Reviews, merchandise signups, users, products, bookings, videos, competitions, visits (analytics), cart_events (shopping analytics), daily_quests (personal task tracker with progress tracking), push_subscriptions (web push notifications)
+- **Tables**: Reviews, merchandise signups, users, products, bookings, videos, competitions, visits (analytics), cart_events (shopping analytics), daily_quests (personal task tracker with progress tracking), push_subscriptions (web push notifications), admin_chat_messages (team communication)
 - **Daily Quests Features**: 
   - Target amounts, current progress tracking, completion timestamps
   - Optimistic UI updates for instant feedback
@@ -66,6 +66,13 @@ The backend follows a layered architecture with route handlers, storage abstract
   - Admin can view and delete user accounts
   - Protection against self-deletion (admins cannot delete their own account)
   - User accounts shown in Admin Panel → Users tab
+- **Admin Chat Features**:
+  - Real-time team communication between authenticated admin users
+  - Messages stored in PostgreSQL with sender info and timestamps
+  - Chat polls for new messages every 5 seconds
+  - Own messages styled differently (right-aligned, red background)
+  - Date dividers for message groups (Today, Yesterday, or full date)
+  - Accessible via Admin Panel → Chat tab
 
 ## Development Setup
 - **Build System**: Vite for frontend bundling and development server
