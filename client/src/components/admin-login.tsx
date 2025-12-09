@@ -27,17 +27,20 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
         username,
         password,
       });
+      
+      // Parse the JSON response
+      const userData = await response.json();
 
       // Store authentication state in localStorage
       localStorage.setItem('admin_authenticated', 'true');
       
       // Store admin status in session storage
-      sessionStorage.setItem('isAdmin', response.isAdmin ? 'true' : 'false');
+      sessionStorage.setItem('isAdmin', userData.isAdmin ? 'true' : 'false');
 
       // Login successful - show toast
       toast({
         title: "Login Successful",
-        description: `Welcome back, ${response.username}!`,
+        description: `Welcome back, ${userData.username}!`,
       });
       
       // Reload page to update admin status and load the admin panel
