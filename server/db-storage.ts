@@ -1,11 +1,11 @@
 import { drizzle } from 'drizzle-orm/neon-http';
 import { drizzle as drizzleNode } from 'drizzle-orm/node-postgres';
 import { neon } from '@neondatabase/serverless';
-import { eq, asc, inArray, sql } from 'drizzle-orm';
+import { eq, asc, desc, inArray, sql } from 'drizzle-orm';
 import { randomUUID } from 'crypto';
 import { Pool } from 'pg';
 import { 
-  users, reviews, merchSignups, products, bookings, competitions, videos, visits, cartEvents, dailyQuests, pushSubscriptions,
+  users, reviews, merchSignups, products, bookings, competitions, videos, visits, cartEvents, dailyQuests, pushSubscriptions, adminChatMessages,
   type User, type InsertUser, 
   type Review, type InsertReview, 
   type MerchSignup, type InsertMerchSignup, 
@@ -16,7 +16,8 @@ import {
   type Visit, type InsertVisit,
   type CartEvent, type InsertCartEvent,
   type DailyQuest, type InsertDailyQuest,
-  type PushSubscription, type InsertPushSubscription
+  type PushSubscription, type InsertPushSubscription,
+  type AdminChatMessage, type InsertAdminChatMessage
 } from "@shared/schema";
 import { IStorage } from './storage';
 
@@ -581,5 +582,22 @@ export class DbStorage implements IStorage {
       .where(eq(pushSubscriptions.endpoint, endpoint))
       .returning();
     return updated || null;
+  }
+
+  async getAdminChatMessages(limit: number = 50): Promise<AdminChatMessage[]> {
+    const messages = await this.db
+      .select()
+      .from(adminChatMessages)
+      .orderBy(desc(adminChatMessages.createdAt))
+      .limit(limit);
+    return messages.reverse();
+  }
+
+  async createAdminChatMessage(message: InsertAdminChatMessage): Promise<AdminChatMessage> {
+    const [newMessage] = await this.db
+      .insert(adminChatMessages)
+      .values(message)
+      .returning();
+    return newMessage!;
   }
 }

@@ -410,6 +410,18 @@ export async function initializeDatabase() {
     `);
     console.log('Push subscriptions user_id column verified');
 
+    // Create admin_chat_messages table for team communication
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS admin_chat_messages (
+        id varchar(255) PRIMARY KEY DEFAULT gen_random_uuid(),
+        sender_id varchar(255) NOT NULL REFERENCES users(id),
+        sender_username text NOT NULL,
+        message text NOT NULL,
+        created_at timestamp DEFAULT now() NOT NULL
+      )
+    `);
+    console.log('Admin chat messages table created/verified');
+
     // Sample data removed - using real video data only
     console.log('Video table ready for real data');
     

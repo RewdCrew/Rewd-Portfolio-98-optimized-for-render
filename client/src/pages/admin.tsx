@@ -13,7 +13,7 @@ import { insertProductSchema, insertDailyQuestSchema } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye, ShoppingCart, Swords, Bell } from "lucide-react";
+import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye, ShoppingCart, Swords, Bell, MessageCircle, Send } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import type { Review, MerchSignup, Product, InsertProduct, Booking, DailyQuest, InsertDailyQuest, User } from "@shared/schema";
@@ -983,12 +983,163 @@ function NotificationSettings({ toast, queryClient }: { toast: any; queryClient:
   );
 }
 
+// Admin Chat Section Component
+function AdminChatSection({ currentUserId, currentUsername }: { currentUserId: string; currentUsername: string }) {
+  const [message, setMessage] = useState("");
+  const messagesEndRef = React.useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const { data: messages = [], isLoading } = useQuery<Array<{
+    id: string;
+    senderId: string;
+    senderUsername: string;
+    message: string;
+    createdAt: string;
+  }>>({
+    queryKey: ["/api/admin/chat"],
+    refetchInterval: 5000,
+  });
+
+  const sendMessageMutation = useMutation({
+    mutationFn: async (message: string) => {
+      return await apiRequest("POST", "/api/admin/chat", { message });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/chat"] });
+      setMessage("");
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to send message.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (message.trim()) {
+      sendMessageMutation.mutate(message.trim());
+    }
+  };
+
+  const formatTime = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  };
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    const today = new Date();
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    if (date.toDateString() === today.toDateString()) {
+      return "Today";
+    } else if (date.toDateString() === yesterday.toDateString()) {
+      return "Yesterday";
+    } else {
+      return date.toLocaleDateString();
+    }
+  };
+
+  let lastDate = "";
+
+  return (
+    <Card className="max-w-2xl mx-auto h-[500px] flex flex-col">
+      <CardHeader className="flex-shrink-0">
+        <CardTitle className="flex items-center gap-2">
+          <MessageCircle className="w-5 h-5" />
+          Team Chat
+        </CardTitle>
+        <CardDescription>
+          Communicate with your team members in real-time
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex-1 flex flex-col overflow-hidden p-4">
+        <div className="flex-1 overflow-y-auto space-y-3 mb-4 pr-2" data-testid="chat-messages-container">
+          {isLoading ? (
+            <div className="text-center text-muted-foreground">Loading messages...</div>
+          ) : messages.length === 0 ? (
+            <div className="text-center text-muted-foreground py-8">
+              No messages yet. Start the conversation!
+            </div>
+          ) : (
+            messages.map((msg) => {
+              const messageDate = formatDate(msg.createdAt);
+              const showDateDivider = messageDate !== lastDate;
+              lastDate = messageDate;
+              const isOwnMessage = msg.senderId === currentUserId;
+
+              return (
+                <div key={msg.id}>
+                  {showDateDivider && (
+                    <div className="text-center text-xs text-muted-foreground my-4">
+                      {messageDate}
+                    </div>
+                  )}
+                  <div className={`flex ${isOwnMessage ? 'justify-end' : 'justify-start'}`}>
+                    <div
+                      className={`max-w-[80%] rounded-lg px-4 py-2 ${
+                        isOwnMessage
+                          ? 'bg-rewd-red text-white'
+                          : 'bg-muted'
+                      }`}
+                      data-testid={`chat-message-${msg.id}`}
+                    >
+                      {!isOwnMessage && (
+                        <div className="text-xs font-semibold mb-1 opacity-80">
+                          {msg.senderUsername}
+                        </div>
+                      )}
+                      <div className="break-words">{msg.message}</div>
+                      <div className={`text-xs mt-1 ${isOwnMessage ? 'text-white/70' : 'text-muted-foreground'}`}>
+                        {formatTime(msg.createdAt)}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })
+          )}
+          <div ref={messagesEndRef} />
+        </div>
+
+        <form onSubmit={handleSubmit} className="flex gap-2 flex-shrink-0">
+          <Input
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="Type a message..."
+            className="flex-1"
+            data-testid="chat-message-input"
+            disabled={sendMessageMutation.isPending}
+          />
+          <Button
+            type="submit"
+            disabled={!message.trim() || sendMessageMutation.isPending}
+            data-testid="chat-send-button"
+          >
+            <Send className="w-4 h-4" />
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function AdminPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [currentUserId, setCurrentUserId] = useState<string>("");
+  const [currentUsername, setCurrentUsername] = useState<string>("");
 
   // Check authentication status and admin status from API on mount
   useEffect(() => {
@@ -1003,6 +1154,7 @@ export default function AdminPage() {
           if (data.isAdmin !== undefined) {
             setIsAdmin(data.isAdmin);
             setCurrentUserId(data.id);
+            setCurrentUsername(data.username || '');
             console.log('User admin status:', data.isAdmin);
           }
         })
@@ -1397,7 +1549,7 @@ export default function AdminPage() {
         </div>
 
         <Tabs defaultValue="statistics" className="w-full">
-          <TabsList className={`grid w-full ${isAdmin ? 'grid-cols-8' : 'grid-cols-7'} gap-2 mb-8`}>
+          <TabsList className={`grid w-full ${isAdmin ? 'grid-cols-9' : 'grid-cols-8'} gap-2 mb-8`}>
             <TabsTrigger value="statistics" className="flex items-center gap-1 px-2" data-testid="tab-statistics">
               <BarChart3 className="w-4 h-4" />
               <span className="hidden sm:inline">Statistics</span>
@@ -1430,6 +1582,10 @@ export default function AdminPage() {
                   {unreadBookingsCount}
                 </span>
               )}
+            </TabsTrigger>
+            <TabsTrigger value="chat" className="flex items-center gap-1 px-2" data-testid="tab-chat">
+              <MessageCircle className="w-4 h-4" />
+              <span className="hidden sm:inline">Chat</span>
             </TabsTrigger>
             {isAdmin && (
               <TabsTrigger value="users" className="flex items-center gap-1 px-2" data-testid="tab-users">
@@ -2194,6 +2350,15 @@ export default function AdminPage() {
               </div>
             </>
           )}
+          </TabsContent>
+
+          {/* Chat Tab - Team Communication */}
+          <TabsContent value="chat">
+            <h2 className="text-3xl font-bold mb-8 text-center flex items-center justify-center gap-3" data-testid="chat-title">
+              <MessageCircle className="w-8 h-8 text-rewd-red" />
+              Team Chat
+            </h2>
+            <AdminChatSection currentUserId={currentUserId} currentUsername={currentUsername} />
           </TabsContent>
 
           {/* Users Tab - Create Team Accounts (Admin Only) */}

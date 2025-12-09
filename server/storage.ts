@@ -9,7 +9,8 @@ import {
   type Visit, type InsertVisit,
   type CartEvent, type InsertCartEvent,
   type DailyQuest, type InsertDailyQuest,
-  type PushSubscription, type InsertPushSubscription
+  type PushSubscription, type InsertPushSubscription,
+  type AdminChatMessage, type InsertAdminChatMessage
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -102,6 +103,10 @@ export interface IStorage {
   getAllPushSubscriptions(): Promise<PushSubscription[]>;
   getPushSubscriptionByEndpoint(endpoint: string): Promise<PushSubscription | null>;
   updatePushSubscription(endpoint: string, updates: Partial<PushSubscription>): Promise<PushSubscription | null>;
+
+  // Admin chat methods
+  getAdminChatMessages(limit?: number): Promise<AdminChatMessage[]>;
+  createAdminChatMessage(message: InsertAdminChatMessage): Promise<AdminChatMessage>;
 }
 
 export class MemStorage implements IStorage {
@@ -831,6 +836,22 @@ export class MemStorage implements IStorage {
   async updatePushSubscription(endpoint: string, updates: Partial<PushSubscription>): Promise<PushSubscription | null> {
     // Note: MemStorage doesn't actually persist push subscriptions
     return null;
+  }
+
+  async getAdminChatMessages(limit: number = 50): Promise<AdminChatMessage[]> {
+    // Note: MemStorage doesn't persist chat messages
+    return [];
+  }
+
+  async createAdminChatMessage(message: InsertAdminChatMessage): Promise<AdminChatMessage> {
+    // Note: MemStorage doesn't persist chat messages
+    return {
+      id: randomUUID(),
+      senderId: message.senderId,
+      senderUsername: message.senderUsername,
+      message: message.message,
+      createdAt: new Date(),
+    };
   }
 }
 

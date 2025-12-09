@@ -284,3 +284,20 @@ export const insertPushSubscriptionSchema = createInsertSchema(pushSubscriptions
 
 export type InsertPushSubscription = z.infer<typeof insertPushSubscriptionSchema>;
 export type PushSubscription = typeof pushSubscriptions.$inferSelect;
+
+// Admin chat messages
+export const adminChatMessages = pgTable("admin_chat_messages", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  senderId: varchar("sender_id").notNull().references(() => users.id),
+  senderUsername: text("sender_username").notNull(),
+  message: text("message").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertAdminChatMessageSchema = createInsertSchema(adminChatMessages).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertAdminChatMessage = z.infer<typeof insertAdminChatMessageSchema>;
+export type AdminChatMessage = typeof adminChatMessages.$inferSelect;

@@ -1305,6 +1305,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json({ publicKey: process.env.VAPID_PUBLIC_KEY || '' });
   });
 
+  // Admin Chat routes
+  app.get("/api/admin/chat", async (req, res) => {
+    try {
+      if (!req.session.user) {
+        return res.status(401).json({ message: "Authentication required" });
+      }
+      const messages = await storage.getAdminChatMessages(50);
+      res.json(messages);
+    } catch (error) {
+      console.error('Error getting chat messages:', error);
+      res.status(500).json({ message: "Failed to get chat messages" });
+    }
+  });
+
+  app.post("/api/admin/chat", async (req, res) => {
+    try {
+      if (!req.session.user) {
+        return res.status(401).json({ message: "Authentication required" });
+      }
+      const { message } = req.body;
+      if (!message || typeof message !== 'string' || message.trim().length === 0) {
+        return res.status(400).json({ message: "Message is required" });
+      }
+      const newMessage = await storage.createAdminChatMessage({
+        senderId: req.session.user.id,
+        senderUsername: req.session.user.username,
+        message: message.trim(),
+      });
+      res.status(201).json(newMessage);
+    } catch (error) {
+      console.error('Error creating chat message:', error);
+      res.status(500).json({ message: "Failed to create chat message" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
