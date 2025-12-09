@@ -6,10 +6,9 @@ export default function ContactSection() {
   return (
     <section id="contact" className="py-20 bg-rewd-black">
       <div className="container mx-auto px-4 max-w-6xl">
-        <h2 className="text-5xl font-black text-rewd-white mb-4 text-center" data-testid="contact-title">
+        <h2 className="text-5xl font-black text-rewd-white mb-12 text-center" data-testid="contact-title">
           Get In <span className="text-rewd-red">Touch</span>
         </h2>
-        <p className="text-xl text-gray-300 text-center mb-12" data-testid="contact-subtitle">Ready to book him for your next event?</p>
         
         <div className="grid md:grid-cols-2 gap-12 items-center">
           
