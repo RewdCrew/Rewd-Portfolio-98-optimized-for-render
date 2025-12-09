@@ -9,7 +9,7 @@ import { storage, useDbStorage } from "./storage";
 import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema, insertDailyQuestSchema, updateDailyQuestSchema, insertPushSubscriptionSchema, insertUserSchema } from "@shared/schema";
 import { initializeDatabase } from "./initialize-db";
 import { ObjectStorageService } from "./objectStorage";
-import { sendTestNotification, sendDailyQuestReminder } from "./push-notifications";
+import { sendTestNotification, sendDailyQuestReminder, sendBookingNotification } from "./push-notifications";
 import bcrypt from "bcrypt";
 import type { User } from "@shared/schema";
 
@@ -656,6 +656,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const bookingData = insertBookingSchema.parse(requestData);
       const booking = await storage.createBooking(bookingData);
+      
+      // Send push notification to admin about new booking (async, don't wait)
+      sendBookingNotification({
+        name: booking.name,
+        email: booking.email,
+        eventType: booking.eventType,
+        eventDate: booking.eventDate,
+      }).catch(err => console.error('Failed to send booking notification:', err));
+      
       res.status(201).json(booking);
     } catch (error: any) {
       console.error('Error creating booking:', error);

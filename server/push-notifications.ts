@@ -128,3 +128,55 @@ export async function sendTestNotification(subscriptionId: string) {
     throw error;
   }
 }
+
+// Send notification when a new booking is received
+export async function sendBookingNotification(booking: {
+  name: string;
+  email: string;
+  eventType: string;
+  eventDate?: Date | null;
+}) {
+  try {
+    // Get all enabled subscriptions (notify all admin users)
+    const subscriptions = await db.query.pushSubscriptions.findMany({
+      where: eq(pushSubscriptions.enabled, true),
+    });
+
+    if (subscriptions.length === 0) {
+      console.log('ℹ️  No active push subscriptions for booking notification');
+      return;
+    }
+
+    const eventDateStr = booking.eventDate 
+      ? new Date(booking.eventDate).toLocaleDateString('en-US', { 
+          month: 'short', 
+          day: 'numeric', 
+          year: 'numeric' 
+        })
+      : 'Date TBD';
+
+    const payload: PushPayload = {
+      title: '🎤 New Booking Request!',
+      body: `${booking.name} wants to book you for ${booking.eventType} on ${eventDateStr}`,
+      icon: '/pwa-icon-192.png',
+      badge: '/pwa-icon-192.png',
+      url: '/admin#bookings',
+    };
+
+    console.log(`📤 Sending booking notification to ${subscriptions.length} subscriber(s)...`);
+    
+    const results = await Promise.allSettled(
+      subscriptions.map((sub) =>
+        sendPushNotification(
+          { endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth },
+          payload
+        )
+      )
+    );
+
+    const successCount = results.filter((r) => r.status === 'fulfilled' && r.value).length;
+    console.log(`✅ Successfully sent booking notifications: ${successCount}/${subscriptions.length}`);
+  } catch (error) {
+    console.error('❌ Error sending booking notification:', error);
+  }
+}
