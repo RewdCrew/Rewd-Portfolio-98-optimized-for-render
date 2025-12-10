@@ -10,7 +10,7 @@ interface SEOHeadProps {
   modifiedTime?: string;
 }
 
-const BASE_URL = "https://rewd-portfolio.com";
+const BASE_URL = "https://www.rewd.se";
 
 export function SEOHead({ 
   title = "REWD - Sweden's Top Beatboxer | Professional Beatboxing Services",

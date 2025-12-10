@@ -156,7 +156,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // SEO: Dynamic sitemap.xml
   app.get("/sitemap.xml", async (req, res) => {
     try {
-      const baseUrl = "https://rewd-portfolio.com";
+      const baseUrl = "https://www.rewd.se";
       const today = new Date().toISOString().split('T')[0];
       
       // Get dynamic content for sitemap
