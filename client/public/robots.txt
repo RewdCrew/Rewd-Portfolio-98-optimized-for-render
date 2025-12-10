@@ -1,0 +1,15 @@
+# robots.txt for REWD Beatboxer Portfolio
+# https://rewd-portfolio.com
+
+User-agent: *
+Allow: /
+
+# Disallow admin and API routes
+Disallow: /admin
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://rewd-portfolio.com/sitemap.xml
+
+# Crawl delay (optional, be nice to crawlers)
+Crawl-delay: 1
