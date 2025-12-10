@@ -209,26 +209,66 @@ export async function registerRoutes(app: Express): Promise<Server> {
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>${baseUrl}/shop</loc>
+    <loc>${baseUrl}/merch</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>${baseUrl}/book</loc>
+    <loc>${baseUrl}/booking</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/videos</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/competitions</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/press-kit</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>`;
 
       // Add product pages
       for (const product of products) {
         sitemap += `
   <url>
-    <loc>${baseUrl}/shop/product/${product.id}</loc>
+    <loc>${baseUrl}/product/${product.id}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>`;
+      }
+
+      // Add video pages if they have individual routes
+      for (const video of videos) {
+        sitemap += `
+  <url>
+    <loc>${baseUrl}/videos#video-${video.id}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>`;
+      }
+
+      // Add competition pages if they have individual routes
+      for (const competition of competitions) {
+        sitemap += `
+  <url>
+    <loc>${baseUrl}/competitions#competition-${competition.id}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>`;
       }
 
