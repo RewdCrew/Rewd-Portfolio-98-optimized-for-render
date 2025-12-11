@@ -30,7 +30,7 @@ export default function MerchSection() {
       setEmail("");
       toast({
         title: "Success!",
-        description: "You'll be notified when the merch store launches!",
+        description: "You'll be notified when new drops launch!",
       });
     },
     onError: (error: any) => {
@@ -92,7 +92,7 @@ export default function MerchSection() {
         {/* Raw badge */}
         <div className="inline-block mb-6">
           <span className="px-4 py-1 bg-zinc-900 border border-zinc-700 text-zinc-400 text-xs font-mono uppercase tracking-widest">
-            // MERCH DROP
+            // NEW DROP
           </span>
         </div>
         

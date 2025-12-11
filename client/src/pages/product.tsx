@@ -119,8 +119,8 @@ export default function ProductPage() {
   return (
     <div className="min-h-screen bg-background dark:bg-rewd-black">
       <SEOHead 
-        title={`${product?.name || 'Product'} - REWD Store | Streetwear with Soul`}
-        description={`Shop ${product?.name || 'this exclusive item'} from REWD's streetwear collection. ${product?.description || 'Premium quality merchandise from Sweden\'s top beatboxer.'}`}
+        title={`${product?.name || 'Product'} - H3X Apparel | REWD`}
+        description={`Shop ${product?.name || 'this exclusive item'} from H3X Apparel. ${product?.description || 'Premium quality streetwear from Sweden.'}`}
       />
       <Navigation />
       
@@ -131,7 +131,7 @@ export default function ProductPage() {
             <nav className="flex items-center space-x-2 text-sm">
               <Link href="/" className="text-muted-foreground hover:text-rewd-red transition-colors">Home</Link>
               <span className="text-muted-foreground">/</span>
-              <Link href="/merch" className="text-muted-foreground hover:text-rewd-red transition-colors">Merch</Link>
+              <Link href="/merch" className="text-muted-foreground hover:text-rewd-red transition-colors">Apparel</Link>
               <span className="text-muted-foreground">/</span>
               <span className="text-foreground font-medium">{product.name}</span>
             </nav>
@@ -185,7 +185,7 @@ export default function ProductPage() {
             {/* Product Info */}
             <div className="space-y-6">
               <div>
-                <Badge variant="secondary" className="mb-4">Official REWD Merchandise</Badge>
+                <Badge variant="secondary" className="mb-4">H3X Apparel</Badge>
                 <h1 className="text-4xl font-bold text-foreground mb-4" data-testid="product-detail-name">
                   {product.name}
                 </h1>
@@ -280,7 +280,7 @@ export default function ProductPage() {
                 <h3 className="font-semibold mb-2 text-foreground">Product Details</h3>
                 <ul className="space-y-1 text-sm text-foreground/70 dark:text-foreground/80">
                   <li>• Premium quality materials</li>
-                  <li>• Official REWD merchandise</li>
+                  <li>• Official H3X Apparel</li>
                   <li>• Designed in Sweden</li>
                   <li>• Machine washable</li>
                 </ul>

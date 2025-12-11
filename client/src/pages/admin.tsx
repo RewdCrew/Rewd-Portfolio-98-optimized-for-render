@@ -1941,7 +1941,7 @@ export default function AdminPage() {
           <TabsContent value="products">
             <div className="flex justify-between items-center mb-8">
               <h2 className="text-3xl font-bold text-center" data-testid="products-title">
-                📦 Merch Products
+                📦 H3X Products
               </h2>
               <ProductModal onSubmit={createProductMutation.mutate} />
             </div>
@@ -1955,7 +1955,7 @@ export default function AdminPage() {
           ) : !Array.isArray(products) || products.length === 0 ? (
             <Card data-testid="no-products">
               <CardContent className="p-6 text-center text-muted-foreground">
-                No products added yet. Add your first merch item!
+                No products added yet. Add your first product!
               </CardContent>
             </Card>
           ) : (
@@ -2086,7 +2086,7 @@ export default function AdminPage() {
           {/* Emails Tab */}
           <TabsContent value="emails">
             <h2 className="text-3xl font-bold mb-8 text-center" data-testid="merch-signups-title">
-              📧 Merch Email List
+              📧 H3X Email List
             </h2>
           
           {merchLoading ? (

@@ -71,7 +71,7 @@ export default function MerchPage() {
   return (
     <div className="min-h-screen bg-zinc-950">
       <SEOHead 
-        title="H3X Apparel - wear the void | Official Merchandise"
+        title="H3X Apparel - wear the void | REWD"
         description="H3X exclusive streetwear. limited drops. worldwide shipping. nothing lasts forever."
       />
       <Navigation />
@@ -103,7 +103,7 @@ export default function MerchPage() {
           <div className="text-center mb-16">
             <div className="inline-block mb-6">
               <span className="px-4 py-1 bg-zinc-900 border border-zinc-700 text-zinc-400 text-xs font-mono uppercase tracking-widest">
-                // MERCH DROP
+                // NEW DROP
               </span>
             </div>
             <h1 className="text-6xl md:text-8xl font-black mb-4" data-testid="merch-page-title">
