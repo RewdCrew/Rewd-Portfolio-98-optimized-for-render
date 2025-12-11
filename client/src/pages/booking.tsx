@@ -146,14 +146,60 @@ export default function BookingPage() {
       
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-rewd-black to-gray-900 text-white py-20">
-          <div className="container mx-auto px-4 text-center">
-            <h1 className="text-5xl font-bold mb-6">
-              {t('booking.hero.title')}
+        <section className="relative overflow-hidden bg-rewd-black text-white py-24 md:py-32">
+          {/* Animated background elements */}
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute -top-1/2 -left-1/4 w-96 h-96 bg-rewd-red/20 rounded-full blur-3xl animate-pulse" />
+            <div className="absolute -bottom-1/2 -right-1/4 w-96 h-96 bg-rewd-red/15 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+            <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-red-600/10 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '2s' }} />
+          </div>
+          
+          {/* Sound wave decoration */}
+          <div className="absolute inset-0 opacity-10">
+            <div className="flex items-center justify-center h-full gap-1">
+              {[...Array(20)].map((_, i) => (
+                <div 
+                  key={i}
+                  className="w-1 md:w-2 bg-rewd-red rounded-full animate-pulse"
+                  style={{ 
+                    height: `${Math.random() * 60 + 20}%`,
+                    animationDelay: `${i * 0.1}s`,
+                    animationDuration: `${0.8 + Math.random() * 0.4}s`
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+          
+          <div className="container mx-auto px-4 text-center relative z-10">
+            <div className="inline-block mb-6">
+              <span className="px-4 py-2 bg-rewd-red/20 border border-rewd-red/40 rounded-full text-sm font-medium text-rewd-red">
+                Available for Bookings
+              </span>
+            </div>
+            <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight">
+              <span className="text-white">Book </span>
+              <span className="text-rewd-red">REWD</span>
             </h1>
-            <p className="text-xl max-w-3xl mx-auto">
-              {t('booking.hero.description')}
+            <p className="text-xl md:text-2xl max-w-3xl mx-auto text-gray-300 leading-relaxed">
+              Bring unforgettable beatbox entertainment to your event. 
+              From intimate gatherings to massive festivals — let's create something amazing together.
             </p>
+            
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
+              <div className="flex items-center gap-2 text-gray-400">
+                <CheckCircle className="w-5 h-5 text-green-500" />
+                <span>Quick Response</span>
+              </div>
+              <div className="flex items-center gap-2 text-gray-400">
+                <CheckCircle className="w-5 h-5 text-green-500" />
+                <span>Flexible Packages</span>
+              </div>
+              <div className="flex items-center gap-2 text-gray-400">
+                <CheckCircle className="w-5 h-5 text-green-500" />
+                <span>Professional Service</span>
+              </div>
+            </div>
           </div>
         </section>
 
