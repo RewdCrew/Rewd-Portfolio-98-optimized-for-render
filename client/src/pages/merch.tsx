@@ -12,6 +12,7 @@ import { SearchFilter } from "@/components/search-filter";
 import { LazyImage } from "@/components/lazy-image";
 import { BackToTop } from "@/components/back-to-top";
 import { SEOHead } from "@/components/seo-head";
+import BinaryGlitchText from "@/components/binary-glitch-text";
 
 export default function MerchPage() {
   const [email, setEmail] = useState("");
@@ -107,15 +108,14 @@ export default function MerchPage() {
               </span>
             </div>
             <h1 className="text-6xl md:text-8xl font-black mb-4" data-testid="merch-page-title">
-              <span 
-                className="glitch-text text-rewd-red"
-                data-text="H3X"
+              <BinaryGlitchText 
+                text="H3X"
+                className="text-rewd-red"
                 style={{
                   textShadow: '3px 3px 0 #000, -1px -1px 0 rgba(255,0,0,0.5), 2px -2px 10px rgba(255,0,0,0.3)'
                 }}
-              >
-                H3X
-              </span>
+                duration={1200}
+              />
               <span className="text-zinc-500">#</span>
             </h1>
             <h2 className="text-2xl md:text-3xl font-bold text-zinc-500 mb-6 tracking-[0.3em] uppercase font-mono">

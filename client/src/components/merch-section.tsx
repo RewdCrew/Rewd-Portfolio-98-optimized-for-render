@@ -10,6 +10,7 @@ import { Link } from "wouter";
 import { LazyImage } from "@/components/lazy-image";
 import { ProductPreviewSkeleton } from "@/components/product-skeleton";
 import { ArrowRight } from "lucide-react";
+import BinaryGlitchText from "@/components/binary-glitch-text";
 
 export default function MerchSection() {
   const [email, setEmail] = useState("");
@@ -98,15 +99,14 @@ export default function MerchSection() {
         
         {/* Glitchy title */}
         <h2 className="text-7xl md:text-9xl font-black mb-2 tracking-tighter relative" data-testid="merch-title">
-          <span 
-            className="glitch-text text-rewd-red relative inline-block"
-            data-text="H3X"
+          <BinaryGlitchText 
+            text="H3X"
+            className="text-rewd-red"
             style={{
               textShadow: '3px 3px 0 #000, -1px -1px 0 rgba(255,0,0,0.5), 2px -2px 10px rgba(255,0,0,0.3)'
             }}
-          >
-            H3X
-          </span>
+            duration={1200}
+          />
           <span className="text-zinc-500">#</span>
         </h2>
         <h3 className="text-2xl md:text-3xl font-bold text-zinc-500 mb-8 tracking-[0.3em] uppercase font-mono">
