@@ -43,7 +43,7 @@ export default function OptimizedImage({
   };
 
   return (
-    <div className="relative">
+    <div className="relative w-full h-full">
       {/* Loading skeleton */}
       {!imageLoaded && !imageError && (
         <div className={`absolute inset-0 bg-gray-300 animate-pulse ${className.includes('rounded') ? 'rounded-2xl' : ''}`} />
@@ -64,7 +64,6 @@ export default function OptimizedImage({
         data-testid={testId}
         crossOrigin="anonymous"
         decoding="async"
-        style={{ maxWidth: '100%', height: 'auto' }}
       />
       
       {/* Error state */}
