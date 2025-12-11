@@ -56,117 +56,124 @@ export default function MerchSection() {
   };
 
   return (
-    <section id="merch" className="relative py-24 overflow-hidden bg-rewd-black">
-      {/* Animated background */}
+    <section id="merch" className="relative py-24 overflow-hidden bg-zinc-950">
+      {/* Grunge background */}
       <div className="absolute inset-0">
-        {/* Gradient orbs */}
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-rewd-red/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-purple-600/15 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-red-500/10 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '0.5s' }} />
+        {/* Dark gradient with gritty feel */}
+        <div className="absolute inset-0 bg-gradient-to-b from-zinc-900 via-zinc-950 to-black" />
         
-        {/* Grid overlay */}
+        {/* Noise/grain texture overlay */}
         <div 
-          className="absolute inset-0 opacity-10"
+          className="absolute inset-0 opacity-40 mix-blend-overlay pointer-events-none"
           style={{
-            backgroundImage: 'linear-gradient(rgba(220,38,38,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(220,38,38,0.3) 1px, transparent 1px)',
-            backgroundSize: '50px 50px'
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
           }}
         />
         
-        {/* Scanline effect */}
+        {/* Scratchy diagonal lines */}
         <div 
-          className="absolute inset-0 opacity-5 pointer-events-none"
+          className="absolute inset-0 opacity-5"
           style={{
-            backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px)'
+            backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.1) 2px, rgba(255,255,255,0.1) 3px)',
+            backgroundSize: '10px 10px'
           }}
         />
+        
+        {/* Blood red splatter accents */}
+        <div className="absolute top-20 left-10 w-32 h-32 bg-rewd-red/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-20 w-48 h-48 bg-red-900/20 rounded-full blur-3xl" />
+        
+        {/* Distressed border effect */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-rewd-red/50 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-red-900/50 to-transparent" />
       </div>
       
       <div className="container mx-auto px-4 max-w-6xl text-center relative z-10">
-        {/* Animated badge */}
+        {/* Raw badge */}
         <div className="inline-block mb-6">
-          <span className="px-6 py-2 bg-gradient-to-r from-rewd-red/30 to-purple-600/30 border border-rewd-red/50 rounded-full text-sm font-bold text-white uppercase tracking-wider animate-pulse">
-            🔥 Official Drop
+          <span className="px-4 py-1 bg-zinc-900 border border-zinc-700 text-zinc-400 text-xs font-mono uppercase tracking-widest">
+            // MERCH DROP
           </span>
         </div>
         
-        {/* Big bold title */}
-        <h2 className="text-6xl md:text-8xl font-black mb-2 tracking-tighter" data-testid="merch-title">
-          <span className="text-rewd-red drop-shadow-[0_0_30px_rgba(220,38,38,0.5)]">H3X</span>
+        {/* Glitchy title */}
+        <h2 className="text-7xl md:text-9xl font-black mb-2 tracking-tighter relative" data-testid="merch-title">
+          <span 
+            className="text-rewd-red relative inline-block"
+            style={{
+              textShadow: '3px 3px 0 #000, -1px -1px 0 rgba(255,0,0,0.5), 2px -2px 10px rgba(255,0,0,0.3)'
+            }}
+          >
+            H3X
+          </span>
         </h2>
-        <h3 className="text-3xl md:text-4xl font-bold text-white/80 mb-6 tracking-widest uppercase">
-          Apparel
+        <h3 className="text-2xl md:text-3xl font-bold text-zinc-500 mb-8 tracking-[0.3em] uppercase font-mono">
+          APPAREL
         </h3>
         
-        <p className="text-xl text-gray-400 mb-12 max-w-lg mx-auto" data-testid="merch-subtitle">
-          {products.length > 0 ? "Streetwear with soul — limited drops, unlimited style" : "Exclusive streetwear coming soon"}
+        <p className="text-lg text-zinc-500 mb-12 max-w-md mx-auto font-mono" data-testid="merch-subtitle">
+          {products.length > 0 ? "wear the void. own the chaos." : "nothing lasts forever. drops coming."}
         </p>
         
-        {/* Trust indicators */}
-        <div className="flex flex-wrap justify-center gap-6 mb-12">
-          <div className="flex items-center gap-2 text-gray-400 text-sm">
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            <span>Worldwide Shipping</span>
-          </div>
-          <div className="flex items-center gap-2 text-gray-400 text-sm">
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            <span>Limited Editions</span>
-          </div>
-          <div className="flex items-center gap-2 text-gray-400 text-sm">
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            <span>Premium Quality</span>
-          </div>
+        {/* Minimal indicators */}
+        <div className="flex flex-wrap justify-center gap-8 mb-12 text-zinc-600 text-xs font-mono uppercase tracking-wider">
+          <span>worldwide</span>
+          <span className="text-rewd-red">×</span>
+          <span>limited</span>
+          <span className="text-rewd-red">×</span>
+          <span>raw</span>
         </div>
         
         {productsLoading ? (
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl shadow-2xl max-w-4xl mx-auto p-16" data-testid="merch-loading">
-            <div className="animate-pulse flex flex-col items-center gap-4">
-              <div className="w-16 h-16 bg-rewd-red/30 rounded-full" />
-              <p className="text-lg text-gray-400">Loading the drip...</p>
+          <div className="border border-zinc-800 bg-zinc-900/50 max-w-4xl mx-auto p-16" data-testid="merch-loading">
+            <div className="flex flex-col items-center gap-4">
+              <div className="w-4 h-4 bg-rewd-red animate-pulse" />
+              <p className="text-sm text-zinc-600 font-mono">loading...</p>
             </div>
           </div>
         ) : products.length === 0 ? (
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl shadow-2xl max-w-4xl mx-auto overflow-hidden" data-testid="merch-coming-soon-card">
+          <div className="border border-zinc-800 bg-zinc-900/30 max-w-4xl mx-auto overflow-hidden" data-testid="merch-coming-soon-card">
             <div className="relative">
               <img 
                 src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
                 alt="Coming soon merchandise" 
-                className="w-full h-64 object-cover opacity-40"
+                className="w-full h-72 object-cover opacity-30 grayscale"
                 data-testid="merch-preview-image"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-rewd-black via-rewd-black/50 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4">
-                <span className="inline-block px-3 py-1 bg-rewd-red text-white text-xs font-bold uppercase rounded-full mb-2">
-                  Coming Soon
+              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-transparent" />
+              <div className="absolute top-4 left-4">
+                <span className="inline-block px-2 py-1 bg-zinc-900 border border-zinc-700 text-zinc-400 text-xs font-mono uppercase">
+                  [SOON]
                 </span>
               </div>
             </div>
             
             <div className="p-10 text-center">
-              <h3 className="text-4xl font-black mb-4 text-white" data-testid="merch-coming-soon-title">
-                The First Drop
+              <h3 className="text-3xl font-black mb-4 text-zinc-300 font-mono uppercase tracking-wider" data-testid="merch-coming-soon-title">
+                First Drop
               </h3>
-              <p className="text-lg text-gray-400 mb-8 max-w-md mx-auto" data-testid="merch-description">
-                T-shirts, hoodies, accessories and more. Be the first to know when we launch.
+              <p className="text-zinc-500 mb-8 max-w-md mx-auto font-mono text-sm" data-testid="merch-description">
+                tees. hoodies. the essentials.<br/>
+                sign up or miss out.
               </p>
               
-              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" data-testid="merch-signup-form">
+              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" data-testid="merch-signup-form">
                 <Input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
-                  className="flex-1 bg-white/10 border-white/20 text-white placeholder:text-gray-500"
+                  placeholder="email"
+                  className="flex-1 bg-zinc-900 border-zinc-700 text-zinc-300 placeholder:text-zinc-600 font-mono text-sm"
                   required
                   data-testid="input-merch-email"
                 />
                 <Button 
                   type="submit" 
-                  className="bg-gradient-to-r from-rewd-red to-red-600 hover:from-red-600 hover:to-rewd-red text-white font-bold px-8 transition-all duration-300 shadow-lg shadow-rewd-red/25"
+                  className="bg-rewd-red hover:bg-red-700 text-white font-mono uppercase text-sm tracking-wider px-6"
                   disabled={merchSignupMutation.isPending}
                   data-testid="button-merch-notify"
                 >
-                  {merchSignupMutation.isPending ? "..." : "Notify Me 🔔"}
+                  {merchSignupMutation.isPending ? "..." : "notify"}
                 </Button>
               </form>
             </div>
@@ -174,11 +181,11 @@ export default function MerchSection() {
         ) : (
           <div className="space-y-12">
             {/* Products Preview Grid - Show first 3 products */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto" data-testid="merch-products-preview">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto" data-testid="merch-products-preview">
               {products.slice(0, 3).map((product: Product, index: number) => (
                 <Link key={product.id} href={`/product/${product.id}`}>
                   <div 
-                    className="group relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 hover:scale-105 hover:border-rewd-red/50 hover:shadow-2xl hover:shadow-rewd-red/20"
+                    className="group relative bg-zinc-900/50 border border-zinc-800 overflow-hidden cursor-pointer transition-all duration-300 hover:border-rewd-red/50 hover:bg-zinc-900"
                     data-testid={`product-preview-${product.id}`}
                   >
                     {/* Product image */}
@@ -187,35 +194,35 @@ export default function MerchSection() {
                         <img 
                           src={product.imageUrl} 
                           alt={product.name}
-                          className="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110"
+                          className="w-full h-56 object-cover transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0 grayscale-[30%]"
                           data-testid={`product-preview-image-${product.id}`}
                         />
                       )}
                       {/* Overlay gradient */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-rewd-black via-transparent to-transparent opacity-60" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent" />
                       
                       {/* Badge */}
                       {index === 0 && (
-                        <span className="absolute top-3 left-3 px-3 py-1 bg-rewd-red text-white text-xs font-bold uppercase rounded-full">
-                          Featured
+                        <span className="absolute top-3 left-3 px-2 py-1 bg-zinc-900 border border-zinc-700 text-zinc-400 text-xs font-mono uppercase">
+                          [01]
                         </span>
                       )}
                     </div>
                     
                     {/* Product info */}
                     <div className="p-5">
-                      <h3 className="text-lg font-bold mb-2 text-white group-hover:text-rewd-red transition-colors" data-testid={`product-preview-name-${product.id}`}>
+                      <h3 className="text-base font-bold mb-2 text-zinc-300 group-hover:text-rewd-red transition-colors font-mono uppercase tracking-wide" data-testid={`product-preview-name-${product.id}`}>
                         {product.name}
                       </h3>
-                      <p className="text-gray-400 mb-4 line-clamp-2 text-sm" data-testid={`product-preview-description-${product.id}`}>
+                      <p className="text-zinc-600 mb-4 line-clamp-2 text-xs font-mono" data-testid={`product-preview-description-${product.id}`}>
                         {product.description}
                       </p>
-                      <div className="flex items-center justify-between">
-                        <p className="text-2xl font-black text-rewd-red" data-testid={`product-preview-price-${product.id}`}>
+                      <div className="flex items-center justify-between border-t border-zinc-800 pt-4">
+                        <p className="text-xl font-black text-rewd-red font-mono" data-testid={`product-preview-price-${product.id}`}>
                           {product.price} {product.currency}
                         </p>
-                        <span className="text-gray-500 group-hover:text-rewd-red group-hover:translate-x-1 transition-all">
-                          <ArrowRight className="w-5 h-5" />
+                        <span className="text-zinc-600 group-hover:text-rewd-red group-hover:translate-x-1 transition-all">
+                          <ArrowRight className="w-4 h-4" />
                         </span>
                       </div>
                     </div>
@@ -227,43 +234,37 @@ export default function MerchSection() {
             {/* View All Products Button */}
             <div className="text-center">
               <Link href="/merch">
-                <Button className="bg-gradient-to-r from-rewd-red to-red-600 hover:from-red-600 hover:to-rewd-red text-white font-bold text-lg px-10 py-6 rounded-full transition-all duration-300 shadow-lg shadow-rewd-red/25 hover:shadow-xl hover:shadow-rewd-red/40" data-testid="view-all-merch-button">
-                  Browse All Products
-                  <ArrowRight className="ml-2 w-5 h-5" />
+                <Button className="bg-transparent border border-zinc-700 hover:border-rewd-red hover:bg-rewd-red/10 text-zinc-400 hover:text-rewd-red font-mono uppercase text-sm tracking-widest px-10 py-6 transition-all duration-300" data-testid="view-all-merch-button">
+                  view all
+                  <ArrowRight className="ml-3 w-4 h-4" />
                 </Button>
               </Link>
             </div>
             
             {/* Email Signup Section */}
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl max-w-2xl mx-auto p-8" data-testid="merch-newsletter-card">
+            <div className="border-t border-b border-zinc-800 max-w-2xl mx-auto py-10" data-testid="merch-newsletter-card">
               <div className="text-center">
-                <span className="inline-block px-3 py-1 bg-purple-600/30 border border-purple-500/30 text-purple-300 text-xs font-bold uppercase rounded-full mb-4">
-                  Stay in the Loop
-                </span>
-                <h3 className="text-2xl font-bold mb-4 text-white" data-testid="merch-newsletter-title">
-                  Get Notified About Drops
-                </h3>
-                <p className="text-gray-400 mb-6" data-testid="merch-newsletter-description">
-                  New products and exclusive offers, straight to your inbox.
+                <p className="text-zinc-600 text-xs font-mono uppercase tracking-widest mb-6" data-testid="merch-newsletter-title">
+                  // don't miss drops
                 </p>
                 
-                <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" data-testid="merch-signup-form">
+                <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" data-testid="merch-signup-form">
                   <Input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="your@email.com"
-                    className="flex-1 bg-white/10 border-white/20 text-white placeholder:text-gray-500"
+                    placeholder="email"
+                    className="flex-1 bg-zinc-900 border-zinc-700 text-zinc-300 placeholder:text-zinc-600 font-mono text-sm"
                     required
                     data-testid="input-merch-email"
                   />
                   <Button 
                     type="submit" 
-                    className="bg-white text-rewd-black font-bold hover:bg-gray-200 transition-all duration-300"
+                    className="bg-zinc-800 text-zinc-400 hover:bg-rewd-red hover:text-white font-mono uppercase text-xs tracking-wider"
                     disabled={merchSignupMutation.isPending}
                     data-testid="button-merch-notify"
                   >
-                    {merchSignupMutation.isPending ? "..." : "Subscribe"}
+                    {merchSignupMutation.isPending ? "..." : "subscribe"}
                   </Button>
                 </form>
               </div>
