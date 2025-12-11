@@ -58,11 +58,16 @@ export default function MerchSection() {
   return (
     <section id="merch" className="py-20 bg-background dark:bg-rewd-black">
       <div className="container mx-auto px-4 max-w-6xl text-center">
-        <h2 className="text-5xl font-black mb-4 text-foreground" data-testid="merch-title">
-          Merch
+        <div className="inline-block mb-4">
+          <span className="px-4 py-2 bg-rewd-red/20 border border-rewd-red/40 rounded-full text-sm font-medium text-rewd-red">
+            Official Merch
+          </span>
+        </div>
+        <h2 className="text-5xl md:text-6xl font-black mb-4 text-foreground" data-testid="merch-title">
+          <span className="text-rewd-red">H3X</span> - Apparel
         </h2>
         <p className="text-xl text-muted-foreground mb-12" data-testid="merch-subtitle">
-          {products.length > 0 ? "Official REWD merchandise" : "Official merchandise coming soon"}
+          {products.length > 0 ? "Streetwear with soul" : "Exclusive streetwear coming soon"}
         </p>
         
         {productsLoading ? (
@@ -83,7 +88,7 @@ export default function MerchSection() {
               
               <h3 className="text-3xl font-bold mb-4 text-card-foreground" data-testid="merch-coming-soon-title">Coming Soon</h3>
               <p className="text-lg text-muted-foreground mb-8" data-testid="merch-description">
-                Get ready for exclusive REWD merchandise including t-shirts, hoodies, accessories, and more. Sign up to be notified when the store launches!
+                Get ready for exclusive merchandise including t-shirts, hoodies, accessories, and more. Sign up to be notified when the store launches!
               </p>
               
               <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" data-testid="merch-signup-form">

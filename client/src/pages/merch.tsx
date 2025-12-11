@@ -73,18 +73,22 @@ export default function MerchPage() {
   return (
     <div className="min-h-screen bg-background dark:bg-rewd-black">
       <SEOHead 
-        title="REWD Store - Streetwear with Soul | Beatboxer Merchandise"
-        description="Shop REWD's exclusive streetwear collection. Fresh designs that make a statement from Sweden's top beatboxer."
+        title="H3X Apparel - Streetwear with Soul | Official Merchandise"
+        description="Shop H3X's exclusive streetwear collection. Fresh designs that make a statement from Sweden's top beatboxer."
       />
       <Navigation />
       
       <main className="pt-24 pb-20 bg-background dark:bg-rewd-black">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-16">
-            <div className="flex items-center justify-center gap-4 mb-6" data-testid="merch-page-title">
-              <img src="/rewd-logo.png" alt="REWD Logo" className="h-16 w-auto" />
-              <h1 className="text-6xl font-black text-foreground">Store</h1>
+            <div className="inline-block mb-6">
+              <span className="px-4 py-2 bg-rewd-red/20 border border-rewd-red/40 rounded-full text-sm font-medium text-rewd-red">
+                Official Merch Store
+              </span>
             </div>
+            <h1 className="text-5xl md:text-7xl font-black text-foreground mb-6" data-testid="merch-page-title">
+              <span className="text-rewd-red">H3X</span> - Apparel
+            </h1>
             <p className="text-2xl text-foreground/70 dark:text-foreground/80 mb-8" data-testid="merch-page-subtitle">
               Streetwear with soul
             </p>
