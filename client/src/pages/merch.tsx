@@ -115,6 +115,7 @@ export default function MerchPage() {
               >
                 H3X
               </span>
+              <span className="text-zinc-500">#</span>
             </h1>
             <h2 className="text-2xl md:text-3xl font-bold text-zinc-500 mb-6 tracking-[0.3em] uppercase font-mono">
               APPAREL
