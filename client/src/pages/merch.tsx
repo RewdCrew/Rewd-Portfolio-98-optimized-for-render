@@ -108,7 +108,8 @@ export default function MerchPage() {
             </div>
             <h1 className="text-6xl md:text-8xl font-black mb-4" data-testid="merch-page-title">
               <span 
-                className="text-rewd-red"
+                className="glitch-text text-rewd-red"
+                data-text="H3X"
                 style={{
                   textShadow: '3px 3px 0 #000, -1px -1px 0 rgba(255,0,0,0.5), 2px -2px 10px rgba(255,0,0,0.3)'
                 }}
