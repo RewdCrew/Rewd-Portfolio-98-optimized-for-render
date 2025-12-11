@@ -29,7 +29,7 @@ export default function LanguageSwitcher() {
         <Button 
           variant="ghost" 
           size="sm" 
-          className="text-rewd-white hover:text-rewd-red transition-colors drop-shadow-lg"
+          className="text-rewd-white hover:text-rewd-red transition-colors [text-shadow:_0_1px_3px_rgb(0_0_0_/_60%),_0_0_8px_rgb(0_0_0_/_40%)]"
           data-testid="language-switcher"
         >
           <Globe className="w-4 h-4 mr-2" />
