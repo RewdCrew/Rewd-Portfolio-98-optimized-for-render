@@ -157,6 +157,48 @@ export default function BookingPage() {
           </div>
         </section>
 
+        {/* Booking Info Section */}
+        <section className="py-12 bg-muted/30">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="text-center p-6" data-testid="booking-info-location">
+                  <MapPin className="w-10 h-10 text-rewd-red mx-auto mb-4" />
+                  <h3 className="font-bold text-lg mb-2 text-foreground">Based in Dalarna</h3>
+                  <p className="text-muted-foreground text-sm">
+                    Located in the heart of Sweden, but available for bookings worldwide
+                  </p>
+                </Card>
+                
+                <Card className="text-center p-6" data-testid="booking-info-travel">
+                  <svg className="w-10 h-10 text-rewd-red mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <h3 className="font-bold text-lg mb-2 text-foreground">Worldwide Availability</h3>
+                  <p className="text-muted-foreground text-sm">
+                    I can perform anywhere in the world — just cover travel and accommodation
+                  </p>
+                </Card>
+                
+                <Card className="text-center p-6" data-testid="booking-info-events">
+                  <Star className="w-10 h-10 text-rewd-red mx-auto mb-4" />
+                  <h3 className="font-bold text-lg mb-2 text-foreground">All Event Types</h3>
+                  <p className="text-muted-foreground text-sm">
+                    From intimate private parties to large corporate events and festivals
+                  </p>
+                </Card>
+              </div>
+              
+              <div className="mt-8 text-center">
+                <p className="text-muted-foreground max-w-2xl mx-auto" data-testid="booking-info-note">
+                  <span className="font-semibold text-foreground">Note:</span> For bookings outside of Sweden, 
+                  please include travel expenses and accommodation in your budget. 
+                  I'm happy to discuss arrangements that work for your event!
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Booking Form */}
         <section className="py-20">
