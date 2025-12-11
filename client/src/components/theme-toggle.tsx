@@ -14,9 +14,9 @@ export default function ThemeToggle() {
       data-testid="theme-toggle"
     >
       {theme === 'light' ? (
-        <Moon className="h-4 w-4" />
+        <Moon className="h-4 w-4 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]" />
       ) : (
-        <Sun className="h-4 w-4" />
+        <Sun className="h-4 w-4 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]" />
       )}
     </Button>
   );
