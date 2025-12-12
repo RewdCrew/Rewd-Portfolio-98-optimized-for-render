@@ -12,11 +12,13 @@ import { ProductPreviewSkeleton } from "@/components/product-skeleton";
 import { ArrowRight } from "lucide-react";
 import BinaryGlitchText from "@/components/binary-glitch-text";
 import BinaryCelebration from "@/components/binary-celebration";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function MerchSection() {
   const [email, setEmail] = useState("");
   const [showCelebration, setShowCelebration] = useState(false);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   // Fetch products from the database
   const { data: products = [], isLoading: productsLoading } = useQuery<Product[]>({
@@ -101,7 +103,7 @@ export default function MerchSection() {
         {/* Raw badge */}
         <div className="inline-block mb-6">
           <span className="px-4 py-1 bg-zinc-900 border border-zinc-700 text-zinc-400 text-xs font-mono uppercase tracking-widest">
-            // NEW DROP
+            {t('merch.newDrop')}
           </span>
         </div>
         
@@ -118,27 +120,27 @@ export default function MerchSection() {
           <span className="text-zinc-500">#</span>
         </h2>
         <h3 className="text-2xl md:text-3xl font-bold text-zinc-500 mb-8 tracking-[0.3em] uppercase font-mono">
-          APPAREL
+          {t('merch.apparel')}
         </h3>
         
         <p className="text-lg text-zinc-500 mb-12 max-w-md mx-auto font-mono" data-testid="merch-subtitle">
-          {products.length > 0 ? "wear the void. own the chaos." : "nothing lasts forever. drops coming."}
+          {products.length > 0 ? t('merch.tagline') : t('merch.comingSoonTagline')}
         </p>
         
         {/* Minimal indicators */}
         <div className="flex flex-wrap justify-center gap-8 mb-12 text-zinc-600 text-xs font-mono uppercase tracking-wider">
-          <span>worldwide</span>
+          <span>{t('merch.worldwide')}</span>
           <span className="text-rewd-red">×</span>
-          <span>limited</span>
+          <span>{t('merch.limited')}</span>
           <span className="text-rewd-red">×</span>
-          <span>raw</span>
+          <span>{t('merch.raw')}</span>
         </div>
         
         {productsLoading ? (
           <div className="border border-zinc-800 bg-zinc-900/50 max-w-4xl mx-auto p-16" data-testid="merch-loading">
             <div className="flex flex-col items-center gap-4">
               <div className="w-4 h-4 bg-rewd-red animate-pulse" />
-              <p className="text-sm text-zinc-600 font-mono">loading...</p>
+              <p className="text-sm text-zinc-600 font-mono">{t('merch.loading')}</p>
             </div>
           </div>
         ) : products.length === 0 ? (
@@ -153,18 +155,18 @@ export default function MerchSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-transparent" />
               <div className="absolute top-4 left-4">
                 <span className="inline-block px-2 py-1 bg-zinc-900 border border-zinc-700 text-zinc-400 text-xs font-mono uppercase">
-                  [SOON]
+                  {t('merch.soon')}
                 </span>
               </div>
             </div>
             
             <div className="p-10 text-center">
               <h3 className="text-3xl font-black mb-4 text-zinc-300 font-mono uppercase tracking-wider" data-testid="merch-coming-soon-title">
-                First Drop
+                {t('merch.firstDrop')}
               </h3>
               <p className="text-zinc-500 mb-8 max-w-md mx-auto font-mono text-sm" data-testid="merch-description">
-                tees. hoodies. the essentials.<br/>
-                sign up or miss out.
+                {t('merch.firstDropDesc')}<br/>
+                {t('merch.signUpPrompt')}
               </p>
               
               <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" data-testid="merch-signup-form">
@@ -172,7 +174,7 @@ export default function MerchSection() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="email"
+                  placeholder={t('merch.email')}
                   className="flex-1 bg-zinc-900 border-zinc-700 text-zinc-300 placeholder:text-zinc-600 font-mono text-sm"
                   required
                   data-testid="input-merch-email"
@@ -183,7 +185,7 @@ export default function MerchSection() {
                   disabled={merchSignupMutation.isPending}
                   data-testid="button-merch-notify"
                 >
-                  {merchSignupMutation.isPending ? "..." : "notify"}
+                  {merchSignupMutation.isPending ? "..." : t('merch.notify')}
                 </Button>
               </form>
             </div>
@@ -245,7 +247,7 @@ export default function MerchSection() {
             <div className="text-center">
               <Link href="/merch">
                 <Button className="bg-transparent border border-zinc-700 hover:border-rewd-red hover:bg-rewd-red/10 text-zinc-400 hover:text-rewd-red font-mono uppercase text-sm tracking-widest px-10 py-6 transition-all duration-300" data-testid="view-all-merch-button">
-                  view all
+                  {t('merch.viewAll')}
                   <ArrowRight className="ml-3 w-4 h-4" />
                 </Button>
               </Link>
@@ -255,7 +257,7 @@ export default function MerchSection() {
             <div className="border-t border-b border-zinc-800 max-w-2xl mx-auto py-10" data-testid="merch-newsletter-card">
               <div className="text-center">
                 <p className="text-zinc-600 text-xs font-mono uppercase tracking-widest mb-6" data-testid="merch-newsletter-title">
-                  // don't miss drops
+                  // {t('merch.newsletter')}
                 </p>
                 
                 <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" data-testid="merch-signup-form">
@@ -263,7 +265,7 @@ export default function MerchSection() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="email"
+                    placeholder={t('merch.email')}
                     className="flex-1 bg-zinc-900 border-zinc-700 text-zinc-300 placeholder:text-zinc-600 font-mono text-sm"
                     required
                     data-testid="input-merch-email"
@@ -274,7 +276,7 @@ export default function MerchSection() {
                     disabled={merchSignupMutation.isPending}
                     data-testid="button-merch-notify"
                   >
-                    {merchSignupMutation.isPending ? "..." : "subscribe"}
+                    {merchSignupMutation.isPending ? "..." : t('merch.joinList')}
                   </Button>
                 </form>
               </div>
