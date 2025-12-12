@@ -17,11 +17,13 @@ import { ProductSkeleton } from "@/components/product-skeleton";
 import { getSessionId } from "@/lib/session";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function ProductPage() {
   const { id } = useParams();
   const [quantity, setQuantity] = useState(1);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   // Scroll to top when component mounts or product ID changes
   useEffect(() => {
@@ -94,12 +96,12 @@ export default function ProductPage() {
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-6xl">
             <div className="text-center py-20">
-              <h1 className="text-4xl font-bold mb-4 text-foreground">Product Not Found</h1>
+              <h1 className="text-4xl font-bold mb-4 text-foreground">{t('merch.productNotFound')}</h1>
               <p className="text-lg text-foreground/70 dark:text-foreground/80 mb-8">Sorry, we couldn't find the product you're looking for.</p>
               <Link href="/merch">
                 <Button className="bg-rewd-red hover:bg-red-700 text-white">
                   <ArrowLeft className="mr-2 w-4 h-4" />
-                  Back to Store
+                  {t('merch.backToProducts')}
                 </Button>
               </Link>
             </div>
@@ -196,7 +198,7 @@ export default function ProductPage() {
                   {product.available ? (
                     <Badge variant="outline" className="text-green-600 border-green-600">In Stock</Badge>
                   ) : (
-                    <Badge variant="outline" className="text-red-600 border-red-600">Out of Stock</Badge>
+                    <Badge variant="outline" className="text-red-600 border-red-600">{t('merch.outOfStock')}</Badge>
                   )}
                 </div>
               </div>
@@ -214,7 +216,7 @@ export default function ProductPage() {
 
               {/* Size Selection (placeholder for future) */}
               <div>
-                <h3 className="text-lg font-semibold mb-3 text-foreground">Size</h3>
+                <h3 className="text-lg font-semibold mb-3 text-foreground">{t('merch.selectSize')}</h3>
                 <div className="flex space-x-2">
                   {['XS', 'S', 'M', 'L', 'XL', 'XXL'].map((size) => (
                     <button
@@ -265,7 +267,7 @@ export default function ProductPage() {
                     data-testid="add-to-cart-button"
                   >
                     <ShoppingCart className="mr-2 w-5 h-5" />
-                    {trackCartMutation.isPending ? "Adding..." : "Add to Cart"}
+                    {trackCartMutation.isPending ? "..." : t('merch.addToCart')}
                   </Button>
                   <Button variant="outline" className="h-12 px-4">
                     <Heart className="w-5 h-5" />

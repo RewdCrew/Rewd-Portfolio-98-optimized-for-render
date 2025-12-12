@@ -14,12 +14,14 @@ import { BackToTop } from "@/components/back-to-top";
 import { SEOHead } from "@/components/seo-head";
 import BinaryGlitchText from "@/components/binary-glitch-text";
 import BinaryCelebration from "@/components/binary-celebration";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function MerchPage() {
   const [email, setEmail] = useState("");
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [showCelebration, setShowCelebration] = useState(false);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   // Scroll to top when component mounts
   useEffect(() => {
@@ -80,8 +82,8 @@ export default function MerchPage() {
         particleCount={40}
       />
       <SEOHead 
-        title="H3X Apparel - wear the void | REWD"
-        description="H3X exclusive streetwear. limited drops. worldwide shipping. nothing lasts forever."
+        title={t('merch.seoTitle')}
+        description={t('merch.seoDescription')}
       />
       <Navigation />
       
@@ -112,7 +114,7 @@ export default function MerchPage() {
           <div className="text-center mb-16">
             <div className="inline-block mb-6">
               <span className="px-4 py-1 bg-zinc-900 border border-zinc-700 text-zinc-400 text-xs font-mono uppercase tracking-widest">
-                // NEW DROP
+                {t('merch.newDrop')}
               </span>
             </div>
             <h1 className="text-6xl md:text-8xl font-black mb-4" data-testid="merch-page-title">
@@ -127,19 +129,19 @@ export default function MerchPage() {
               <span className="text-zinc-500">#</span>
             </h1>
             <h2 className="text-2xl md:text-3xl font-bold text-zinc-500 mb-6 tracking-[0.3em] uppercase font-mono">
-              APPAREL
+              {t('merch.apparel')}
             </h2>
             <p className="text-lg text-zinc-500 mb-8 font-mono" data-testid="merch-page-subtitle">
-              wear the void. own the chaos.
+              {t('merch.tagline')}
             </p>
             
             {/* Minimal indicators */}
             <div className="flex flex-wrap justify-center gap-8 mb-8 text-zinc-600 text-xs font-mono uppercase tracking-wider">
-              <span>worldwide</span>
+              <span>{t('merch.worldwide')}</span>
               <span className="text-rewd-red">×</span>
-              <span>limited</span>
+              <span>{t('merch.limited')}</span>
               <span className="text-rewd-red">×</span>
-              <span>raw</span>
+              <span>{t('merch.raw')}</span>
             </div>
           </div>
 
@@ -164,14 +166,14 @@ export default function MerchPage() {
           ) : filteredProducts.length === 0 ? (
             <div className="border border-zinc-800 bg-zinc-900/30 max-w-4xl mx-auto p-12 text-center" data-testid="no-products-found">
               <span className="inline-block px-2 py-1 bg-zinc-900 border border-zinc-700 text-zinc-400 text-xs font-mono uppercase mb-4">
-                {products.length === 0 ? "[SOON]" : "[EMPTY]"}
+                {products.length === 0 ? t('merch.soon') : "[EMPTY]"}
               </span>
               <h3 className="text-2xl font-bold mb-4 text-zinc-300 font-mono uppercase tracking-wider">
-                {products.length === 0 ? "First Drop" : "nothing here"}
+                {products.length === 0 ? t('merch.firstDrop') : t('merch.noProducts')}
               </h3>
               <p className="text-zinc-500 font-mono text-sm">
                 {products.length === 0 
-                  ? "tees. hoodies. the essentials. sign up below."
+                  ? `${t('merch.firstDropDesc')} ${t('merch.signUpPrompt')}`
                   : "try different filters."
                 }
               </p>
@@ -219,7 +221,7 @@ export default function MerchPage() {
                             {product.price} {product.currency}
                           </p>
                           <span className="text-zinc-600 group-hover:text-rewd-red transition-colors font-mono text-xs uppercase">
-                            view →
+                            {t('merch.explore')}
                           </span>
                         </div>
                       </div>
@@ -234,10 +236,10 @@ export default function MerchPage() {
           <div className="border-t border-b border-zinc-800 max-w-3xl mx-auto mt-16 py-12" data-testid="merch-newsletter-card">
             <div className="text-center">
               <p className="text-zinc-600 text-xs font-mono uppercase tracking-widest mb-4">
-                // don't miss drops
+                // {t('merch.newsletter')}
               </p>
               <h2 className="text-xl font-bold mb-6 text-zinc-400 font-mono uppercase" data-testid="merch-newsletter-title">
-                get notified
+                {t('merch.newsletterDesc')}
               </h2>
               
               <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" data-testid="merch-signup-form">
@@ -245,7 +247,7 @@ export default function MerchPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="email"
+                  placeholder={t('merch.email')}
                   className="flex-1 bg-zinc-900 border-zinc-700 text-zinc-300 placeholder:text-zinc-600 font-mono text-sm h-12"
                   required
                   data-testid="input-merch-email"
@@ -256,7 +258,7 @@ export default function MerchPage() {
                   disabled={merchSignupMutation.isPending}
                   data-testid="button-merch-notify"
                 >
-                  {merchSignupMutation.isPending ? "..." : "subscribe"}
+                  {merchSignupMutation.isPending ? "..." : t('merch.joinList')}
                 </Button>
               </form>
             </div>
