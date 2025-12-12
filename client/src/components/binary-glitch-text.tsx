@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 interface BinaryGlitchTextProps {
   text: string;
@@ -18,22 +18,32 @@ export default function BinaryGlitchText({
   'data-testid': testId
 }: BinaryGlitchTextProps) {
   const [displayText, setDisplayText] = useState('');
-  const [animationKey, setAnimationKey] = useState(0);
+  const [isHovering, setIsHovering] = useState(false);
+  const [hasInitialPlayed, setHasInitialPlayed] = useState(false);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
   
   const binaryChars = '01';
   const glitchChars = '01!@#$%^&*<>[]{}|/\\';
   
-  const runAnimation = useCallback(() => {
+  const runAnimation = (onComplete?: () => void) => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+    
     const iterations = 15;
     const intervalTime = duration / iterations;
     let currentIteration = 0;
     
-    const interval = setInterval(() => {
+    intervalRef.current = setInterval(() => {
       currentIteration++;
       
       if (currentIteration >= iterations) {
         setDisplayText(text);
-        clearInterval(interval);
+        if (intervalRef.current) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+        onComplete?.();
         return;
       }
       
@@ -52,27 +62,49 @@ export default function BinaryGlitchText({
       
       setDisplayText(result);
     }, intervalTime);
-    
-    return () => clearInterval(interval);
-  }, [text, duration]);
-  
-  useEffect(() => {
-    const cleanup = runAnimation();
-    return cleanup;
-  }, [runAnimation, animationKey]);
-  
-  const handleMouseEnter = () => {
-    if (hoverLoop) {
-      setAnimationKey(prev => prev + 1);
-    }
   };
+  
+  // Initial animation on mount
+  useEffect(() => {
+    runAnimation(() => setHasInitialPlayed(true));
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, []);
+  
+  // Hover loop effect
+  useEffect(() => {
+    if (!hoverLoop || !hasInitialPlayed) return;
+    
+    if (isHovering) {
+      const loopAnimation = () => {
+        runAnimation(() => {
+          if (isHovering) {
+            setTimeout(loopAnimation, 100);
+          }
+        });
+      };
+      loopAnimation();
+    } else {
+      setDisplayText(text);
+    }
+    
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [isHovering, hoverLoop, hasInitialPlayed, text]);
   
   return (
     <span 
       className={`${className} ${hoverLoop ? 'cursor-pointer' : ''}`}
       style={style}
       data-testid={testId}
-      onMouseEnter={handleMouseEnter}
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
     >
       {displayText}
     </span>
