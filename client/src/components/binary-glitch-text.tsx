@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 interface BinaryGlitchTextProps {
   text: string;
   className?: string;
   style?: React.CSSProperties;
   duration?: number;
+  hoverLoop?: boolean;
   'data-testid'?: string;
 }
 
@@ -13,15 +14,16 @@ export default function BinaryGlitchText({
   className = '',
   style,
   duration = 1500,
+  hoverLoop = true,
   'data-testid': testId
 }: BinaryGlitchTextProps) {
   const [displayText, setDisplayText] = useState('');
-  const [isComplete, setIsComplete] = useState(false);
+  const [animationKey, setAnimationKey] = useState(0);
   
   const binaryChars = '01';
   const glitchChars = '01!@#$%^&*<>[]{}|/\\';
   
-  useEffect(() => {
+  const runAnimation = useCallback(() => {
     const iterations = 15;
     const intervalTime = duration / iterations;
     let currentIteration = 0;
@@ -31,7 +33,6 @@ export default function BinaryGlitchText({
       
       if (currentIteration >= iterations) {
         setDisplayText(text);
-        setIsComplete(true);
         clearInterval(interval);
         return;
       }
@@ -55,11 +56,23 @@ export default function BinaryGlitchText({
     return () => clearInterval(interval);
   }, [text, duration]);
   
+  useEffect(() => {
+    const cleanup = runAnimation();
+    return cleanup;
+  }, [runAnimation, animationKey]);
+  
+  const handleMouseEnter = () => {
+    if (hoverLoop) {
+      setAnimationKey(prev => prev + 1);
+    }
+  };
+  
   return (
     <span 
-      className={className}
+      className={`${className} ${hoverLoop ? 'cursor-pointer' : ''}`}
       style={style}
       data-testid={testId}
+      onMouseEnter={handleMouseEnter}
     >
       {displayText}
     </span>
