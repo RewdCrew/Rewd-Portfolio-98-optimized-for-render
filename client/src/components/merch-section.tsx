@@ -11,9 +11,11 @@ import { LazyImage } from "@/components/lazy-image";
 import { ProductPreviewSkeleton } from "@/components/product-skeleton";
 import { ArrowRight } from "lucide-react";
 import BinaryGlitchText from "@/components/binary-glitch-text";
+import BinaryCelebration from "@/components/binary-celebration";
 
 export default function MerchSection() {
   const [email, setEmail] = useState("");
+  const [showCelebration, setShowCelebration] = useState(false);
   const { toast } = useToast();
 
   // Fetch products from the database
@@ -29,6 +31,7 @@ export default function MerchSection() {
     },
     onSuccess: () => {
       setEmail("");
+      setShowCelebration(true);
       toast({
         title: "Success!",
         description: "You'll be notified when new drops launch!",
@@ -58,6 +61,11 @@ export default function MerchSection() {
 
   return (
     <section id="merch" className="relative py-24 overflow-hidden bg-zinc-950">
+      <BinaryCelebration 
+        trigger={showCelebration} 
+        onComplete={() => setShowCelebration(false)}
+        particleCount={40}
+      />
       {/* Grunge background */}
       <div className="absolute inset-0">
         {/* Dark gradient with gritty feel */}

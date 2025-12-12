@@ -13,10 +13,12 @@ import { LazyImage } from "@/components/lazy-image";
 import { BackToTop } from "@/components/back-to-top";
 import { SEOHead } from "@/components/seo-head";
 import BinaryGlitchText from "@/components/binary-glitch-text";
+import BinaryCelebration from "@/components/binary-celebration";
 
 export default function MerchPage() {
   const [email, setEmail] = useState("");
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
+  const [showCelebration, setShowCelebration] = useState(false);
   const { toast } = useToast();
 
   // Scroll to top when component mounts
@@ -42,6 +44,7 @@ export default function MerchPage() {
     },
     onSuccess: () => {
       setEmail("");
+      setShowCelebration(true);
       toast({
         title: "Success!",
         description: "You'll be notified about new products and offers!",
@@ -71,6 +74,11 @@ export default function MerchPage() {
 
   return (
     <div className="min-h-screen bg-zinc-950">
+      <BinaryCelebration 
+        trigger={showCelebration} 
+        onComplete={() => setShowCelebration(false)}
+        particleCount={40}
+      />
       <SEOHead 
         title="H3X Apparel - wear the void | REWD"
         description="H3X exclusive streetwear. limited drops. worldwide shipping. nothing lasts forever."
