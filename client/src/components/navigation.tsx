@@ -70,19 +70,17 @@ export default function Navigation() {
               {/* Dropdown Menu */}
               {isAboutDropdownOpen && (
                 <div 
-                  className="absolute top-full left-0 mt-2 w-48 bg-rewd-black/95 backdrop-blur-lg border border-white/20 rounded-lg shadow-xl overflow-hidden"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-rewd-black/95 backdrop-blur-lg border border-rewd-red/30 rounded-xl shadow-2xl shadow-black/50 overflow-hidden min-w-[160px]"
                   onMouseLeave={() => setIsAboutDropdownOpen(false)}
                 >
-                  <div className="py-2">
-                    <div className="px-4 py-2 text-xs text-gray-400 uppercase tracking-wider border-b border-white/10">
-                      Home Sections
-                    </div>
-                    {homeSections.map((section) => (
+                  <div className="py-1">
+                    {homeSections.map((section, index) => (
                       <a
                         key={section.href}
                         href={section.href}
                         onClick={() => setIsAboutDropdownOpen(false)}
-                        className="block px-4 py-2.5 text-rewd-white hover:text-rewd-red hover:bg-white/5 transition-all duration-200 font-medium"
+                        className={`block px-5 py-2.5 text-rewd-white hover:text-white hover:bg-rewd-red/80 transition-all duration-200 font-medium text-center
+                          ${index !== homeSections.length - 1 ? 'border-b border-white/5' : ''}`}
                         data-testid={section.testId}
                       >
                         {section.label}
