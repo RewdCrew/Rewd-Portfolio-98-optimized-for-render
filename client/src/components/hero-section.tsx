@@ -7,6 +7,8 @@ export default function HeroSection() {
   const { t } = useLanguage();
   const [mousePosition, setMousePosition] = useState({ x: 0.5, y: 0.5 });
   const [scrollY, setScrollY] = useState(0);
+  const [logoPop, setLogoPop] = useState(false);
+  const typedKeysRef = useRef<string>("");
   const sectionRef = useRef<HTMLElement>(null);
   
   useEffect(() => {
@@ -26,12 +28,29 @@ export default function HeroSection() {
       setScrollY(window.scrollY);
     };
     
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase();
+      if (key.length === 1 && key.match(/[a-z]/)) {
+        typedKeysRef.current += key;
+        if (typedKeysRef.current.length > 4) {
+          typedKeysRef.current = typedKeysRef.current.slice(-4);
+        }
+        if (typedKeysRef.current === "rewd") {
+          setLogoPop(true);
+          typedKeysRef.current = "";
+          setTimeout(() => setLogoPop(false), 500);
+        }
+      }
+    };
+    
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
     
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
 
@@ -136,9 +155,11 @@ export default function HeroSection() {
           <img 
             src="/rewd-logo.png" 
             alt="REWD" 
-            className="h-24 md:h-32 w-auto filter drop-shadow-lg transition-transform duration-300"
+            className={`h-24 md:h-32 w-auto filter drop-shadow-lg transition-all duration-300 ${logoPop ? 'scale-150 drop-shadow-[0_0_30px_rgba(220,38,38,0.8)]' : ''}`}
             style={{
-              transform: `translate(${mouseOffsetX * 0.05}px, ${mouseOffsetY * 0.05}px)`,
+              transform: logoPop 
+                ? 'scale(1.5) translateZ(100px)' 
+                : `translate(${mouseOffsetX * 0.05}px, ${mouseOffsetY * 0.05}px)`,
             }}
           />
         </div>
