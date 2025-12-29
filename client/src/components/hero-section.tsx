@@ -231,10 +231,10 @@ export default function HeroSection() {
             <div 
               className="absolute inset-0 flex justify-center items-center pointer-events-none"
               style={{
-                transform: 'scale(2)',
+                transform: 'scale(1.2)',
               }}
             >
-              <div className="w-48 h-48 rounded-full bg-rewd-red blur-[60px] opacity-60 animate-pulse" />
+              <div className="w-32 h-32 rounded-full bg-rewd-red blur-[40px] opacity-45 animate-pulse" />
             </div>
           )}
           
