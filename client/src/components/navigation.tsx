@@ -1,16 +1,16 @@
-import { useState, useRef, useEffect } from "react";
-import { Menu, X, ChevronDown } from "lucide-react";
-import { Link } from "wouter";
+import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "wouter";
 import LanguageSwitcher from "./language-switcher";
 import ThemeToggle from "./theme-toggle";
 import { useLanguage } from "@/contexts/language-context";
 
 export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
-  const [isMobileAboutOpen, setIsMobileAboutOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [location] = useLocation();
   const { t } = useLanguage();
+  
+  const isHomePage = location === "/" || location === "";
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -18,25 +18,13 @@ export default function Navigation() {
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
-    setIsMobileAboutOpen(false);
   };
 
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsAboutDropdownOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
   const homeSections = [
-    { href: "/#about", label: t('navigation.about'), testId: "nav-about" },
-    { href: "/#portfolio", label: t('navigation.portfolio'), testId: "nav-portfolio" },
-    { href: "/#performances", label: t('navigation.performances'), testId: "nav-performances" },
-    { href: "/#reviews", label: t('navigation.reviews'), testId: "nav-reviews" },
+    { href: "#about", label: t('navigation.about'), testId: "nav-section-about" },
+    { href: "#portfolio", label: t('navigation.portfolio'), testId: "nav-section-portfolio" },
+    { href: "#performances", label: t('navigation.performances'), testId: "nav-section-performances" },
+    { href: "#reviews", label: t('navigation.reviews'), testId: "nav-section-reviews" },
   ];
 
   const linkStyle = {
@@ -44,97 +32,61 @@ export default function Navigation() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 bg-rewd-black/95 backdrop-blur-lg border-b border-white/20 z-50 shadow-xl">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex justify-between items-center">
-          <div className="flex items-center mr-8 flex-shrink-0">
-            <a href="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-              <img src="/rewd-logo.png" alt="REWD Logo" className="h-8 w-auto cursor-pointer object-contain" data-testid="nav-logo" />
-            </a>
-          </div>
-          
-          <div className="hidden md:flex space-x-6 items-center">
-            {/* About Dropdown */}
-            <div className="relative" ref={dropdownRef}>
-              <button
-                onClick={() => setIsAboutDropdownOpen(!isAboutDropdownOpen)}
-                onMouseEnter={() => setIsAboutDropdownOpen(true)}
-                className="flex items-center gap-1 text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap"
-                style={linkStyle}
-                data-testid="nav-about-dropdown"
-              >
-                {t('navigation.about')}
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isAboutDropdownOpen ? 'rotate-180' : ''}`} />
-              </button>
-              
-              {/* Dropdown Menu */}
-              {isAboutDropdownOpen && (
-                <div 
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-rewd-black/95 backdrop-blur-lg border border-rewd-red/30 rounded-xl shadow-2xl shadow-black/50 overflow-hidden min-w-[160px]"
-                  onMouseLeave={() => setIsAboutDropdownOpen(false)}
-                >
-                  <div className="py-1">
-                    {homeSections.map((section, index) => (
-                      <a
-                        key={section.href}
-                        href={section.href}
-                        onClick={() => setIsAboutDropdownOpen(false)}
-                        className={`block px-5 py-2.5 text-rewd-white hover:text-white hover:bg-rewd-red/80 transition-all duration-200 font-medium text-center
-                          ${index !== homeSections.length - 1 ? 'border-b border-white/5' : ''}`}
-                        data-testid={section.testId}
-                      >
-                        {section.label}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
+    <>
+      {/* Main Navigation */}
+      <nav className="fixed top-0 left-0 right-0 bg-rewd-black/95 backdrop-blur-lg border-b border-white/20 z-50 shadow-xl">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex justify-between items-center">
+            <div className="flex items-center mr-8 flex-shrink-0">
+              <a href="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                <img src="/rewd-logo.png" alt="REWD Logo" className="h-8 w-auto cursor-pointer object-contain" data-testid="nav-logo" />
+              </a>
             </div>
-
-            <Link href="/videos" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={linkStyle} data-testid="nav-videos">{t('navigation.videos')}</Link>
-            <Link href="/competitions" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={linkStyle} data-testid="nav-competitions">{t('navigation.competitions')}</Link>
-            <Link href="/press-kit" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={linkStyle} data-testid="nav-press-kit">{t('navigation.pressKit')}</Link>
-            <Link href="/booking" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={linkStyle} data-testid="nav-booking">{t('navigation.booking')}</Link>
-            <Link href="/merch" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={linkStyle} data-testid="nav-merch">{t('navigation.merch')}</Link>
-          </div>
-          
-          <div className="hidden md:flex items-center space-x-2">
-            <ThemeToggle />
-            <LanguageSwitcher />
-          </div>
-          
-          <button 
-            onClick={toggleMobileMenu}
-            className="md:hidden text-rewd-white hover:text-rewd-red transition-all duration-300 drop-shadow-lg"
-            style={linkStyle}
-            data-testid="button-mobile-menu"
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-        
-        {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 space-y-2" data-testid="mobile-menu">
-            {/* Mobile About Accordion */}
-            <div className="border-b border-white/10 pb-2">
-              <button
-                onClick={() => setIsMobileAboutOpen(!isMobileAboutOpen)}
-                className="flex items-center justify-between w-full text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg py-2"
-                style={linkStyle}
-                data-testid="mobile-nav-about-toggle"
+            
+            <div className="hidden md:flex space-x-6 items-center">
+              <a 
+                href="/" 
+                className={`text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap ${isHomePage ? 'text-rewd-red' : ''}`}
+                style={linkStyle} 
+                data-testid="nav-home"
               >
-                <span>{t('navigation.about')}</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isMobileAboutOpen ? 'rotate-180' : ''}`} />
-              </button>
+                Home
+              </a>
+              <Link href="/videos" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={linkStyle} data-testid="nav-videos">{t('navigation.videos')}</Link>
+              <Link href="/competitions" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={linkStyle} data-testid="nav-competitions">{t('navigation.competitions')}</Link>
+              <Link href="/press-kit" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={linkStyle} data-testid="nav-press-kit">{t('navigation.pressKit')}</Link>
+              <Link href="/booking" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={linkStyle} data-testid="nav-booking">{t('navigation.booking')}</Link>
+              <Link href="/merch" className="text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg whitespace-nowrap" style={linkStyle} data-testid="nav-merch">{t('navigation.merch')}</Link>
+            </div>
+            
+            <div className="hidden md:flex items-center space-x-2">
+              <ThemeToggle />
+              <LanguageSwitcher />
+            </div>
+            
+            <button 
+              onClick={toggleMobileMenu}
+              className="md:hidden text-rewd-white hover:text-rewd-red transition-all duration-300 drop-shadow-lg"
+              style={linkStyle}
+              data-testid="button-mobile-menu"
+            >
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+          
+          {isMobileMenuOpen && (
+            <div className="md:hidden mt-4 space-y-2" data-testid="mobile-menu">
+              <a href="/" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg py-2" style={linkStyle} data-testid="mobile-nav-home">Home</a>
               
-              {isMobileAboutOpen && (
-                <div className="pl-4 space-y-2 mt-2 border-l-2 border-rewd-red/50">
+              {/* Mobile Section Links - Only show when on home page */}
+              {isHomePage && (
+                <div className="pl-4 space-y-1 border-l-2 border-rewd-red/30">
                   {homeSections.map((section) => (
                     <a
                       key={section.href}
                       href={section.href}
                       onClick={closeMobileMenu}
-                      className="block text-gray-300 hover:text-rewd-red transition-all duration-300 font-medium py-1.5"
+                      className="block text-gray-400 hover:text-rewd-red transition-all duration-300 text-sm py-1.5"
                       data-testid={`mobile-${section.testId}`}
                     >
                       {section.label}
@@ -142,20 +94,40 @@ export default function Navigation() {
                   ))}
                 </div>
               )}
+              
+              <Link href="/videos" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg py-2" style={linkStyle} data-testid="mobile-nav-videos">{t('navigation.videos')}</Link>
+              <Link href="/competitions" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg py-2" style={linkStyle} data-testid="mobile-nav-competitions">{t('navigation.competitions')}</Link>
+              <Link href="/press-kit" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg py-2" style={linkStyle} data-testid="mobile-nav-press-kit">{t('navigation.pressKit')}</Link>
+              <Link href="/booking" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg py-2" style={linkStyle} data-testid="mobile-nav-booking">{t('navigation.booking')}</Link>
+              <Link href="/merch" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg py-2" style={linkStyle} data-testid="mobile-nav-merch">{t('navigation.merch')}</Link>
+              <div className="pt-4 border-t border-white/20 space-y-4">
+                <ThemeToggle />
+                <LanguageSwitcher />
+              </div>
             </div>
-            
-            <Link href="/videos" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg py-2" style={linkStyle} data-testid="mobile-nav-videos">{t('navigation.videos')}</Link>
-            <Link href="/competitions" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg py-2" style={linkStyle} data-testid="mobile-nav-competitions">{t('navigation.competitions')}</Link>
-            <Link href="/press-kit" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg py-2" style={linkStyle} data-testid="mobile-nav-press-kit">{t('navigation.pressKit')}</Link>
-            <Link href="/booking" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg py-2" style={linkStyle} data-testid="mobile-nav-booking">{t('navigation.booking')}</Link>
-            <Link href="/merch" onClick={closeMobileMenu} className="block text-rewd-white hover:text-rewd-red transition-all duration-300 font-medium drop-shadow-lg py-2" style={linkStyle} data-testid="mobile-nav-merch">{t('navigation.merch')}</Link>
-            <div className="pt-4 border-t border-white/20 space-y-4">
-              <ThemeToggle />
-              <LanguageSwitcher />
+          )}
+        </div>
+      </nav>
+
+      {/* Secondary Section Bar - Only visible on home page */}
+      {isHomePage && (
+        <div className="fixed top-[73px] left-0 right-0 bg-gradient-to-r from-rewd-black via-gray-900 to-rewd-black border-b border-rewd-red/20 z-40 hidden md:block">
+          <div className="container mx-auto px-4">
+            <div className="flex justify-center items-center gap-1 py-2">
+              {homeSections.map((section, index) => (
+                <a
+                  key={section.href}
+                  href={section.href}
+                  className="px-4 py-1.5 text-sm text-gray-400 hover:text-white hover:bg-rewd-red/20 rounded-full transition-all duration-200"
+                  data-testid={section.testId}
+                >
+                  {section.label}
+                </a>
+              ))}
             </div>
           </div>
-        )}
-      </div>
-    </nav>
+        </div>
+      )}
+    </>
   );
 }
