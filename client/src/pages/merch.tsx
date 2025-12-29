@@ -20,9 +20,18 @@ const matrixChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()H3X";
 
 function MatrixRain({ active, onComplete }: { active: boolean; onComplete: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [opacity, setOpacity] = useState(1);
+  const [isVisible, setIsVisible] = useState(false);
   
   useEffect(() => {
-    if (!active || !canvasRef.current) return;
+    if (active) {
+      setIsVisible(true);
+      setOpacity(1);
+    }
+  }, [active]);
+  
+  useEffect(() => {
+    if (!isVisible || !canvasRef.current) return;
     
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
@@ -36,13 +45,15 @@ function MatrixRain({ active, onComplete }: { active: boolean; onComplete: () =>
     const drops: number[] = Array(columns).fill(1);
     
     let frameCount = 0;
-    const maxFrames = 300;
+    const activeFrames = 200;
+    const fadeFrames = 100;
+    const maxFrames = activeFrames + fadeFrames;
+    let animationId: number;
     
     const draw = () => {
       ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
-      ctx.fillStyle = '#c20e1a';
       ctx.font = `${fontSize}px monospace`;
       
       for (let i = 0; i < drops.length; i++) {
@@ -68,24 +79,36 @@ function MatrixRain({ active, onComplete }: { active: boolean; onComplete: () =>
       }
       
       frameCount++;
+      
+      if (frameCount >= activeFrames && frameCount < maxFrames) {
+        const fadeProgress = (frameCount - activeFrames) / fadeFrames;
+        setOpacity(1 - fadeProgress);
+      }
+      
       if (frameCount < maxFrames) {
-        requestAnimationFrame(draw);
+        animationId = requestAnimationFrame(draw);
       } else {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        setIsVisible(false);
+        setOpacity(1);
         onComplete();
       }
     };
     
     draw();
-  }, [active, onComplete]);
+    
+    return () => {
+      if (animationId) cancelAnimationFrame(animationId);
+    };
+  }, [isVisible, onComplete]);
   
-  if (!active) return null;
+  if (!isVisible) return null;
   
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 z-50 pointer-events-none"
-      style={{ background: 'transparent' }}
+      className="fixed inset-0 z-50 pointer-events-none transition-opacity duration-300"
+      style={{ background: 'transparent', opacity }}
     />
   );
 }
