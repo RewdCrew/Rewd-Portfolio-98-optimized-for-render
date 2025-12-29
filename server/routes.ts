@@ -13,6 +13,31 @@ import { sendTestNotification, sendDailyQuestReminder, sendBookingNotification }
 import bcrypt from "bcrypt";
 import type { User } from "@shared/schema";
 
+// Helper to detect Neon database compute limit errors
+function isNeonComputeError(error: any): boolean {
+  const errorMessage = error?.message?.toLowerCase() || '';
+  const errorCode = error?.code || '';
+  
+  return (
+    errorMessage.includes('compute time') ||
+    errorMessage.includes('connection limit') ||
+    errorMessage.includes('too many connections') ||
+    errorMessage.includes('connection refused') ||
+    errorMessage.includes('connection terminated') ||
+    errorMessage.includes('endpoint is disabled') ||
+    errorMessage.includes('project is suspended') ||
+    errorMessage.includes('quota exceeded') ||
+    errorCode === '53300' || // too_many_connections
+    errorCode === '57P01' || // admin_shutdown
+    errorCode === '57P02' || // crash_shutdown
+    errorCode === '57P03'    // cannot_connect_now
+  );
+}
+
+function getNeonErrorMessage(): string {
+  return 'Database temporarily unavailable. The server may have run out of compute resources. Please try again in a few minutes or contact the site administrator.';
+}
+
 // Extend express-session types to include user in session
 declare module "express-session" {
   interface SessionData {
@@ -324,6 +349,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: any) {
       if (error.name === "ZodError") {
         res.status(400).json({ message: "Invalid user data", errors: error.errors });
+      } else if (isNeonComputeError(error)) {
+        res.status(503).json({ message: getNeonErrorMessage() });
       } else {
         console.error('Setup error:', error);
         res.status(500).json({ message: "Failed to create admin" });
@@ -369,7 +396,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       console.error('Login error:', error);
-      res.status(500).json({ message: "Login failed" });
+      if (isNeonComputeError(error)) {
+        res.status(503).json({ message: getNeonErrorMessage() });
+      } else {
+        res.status(500).json({ message: "Login failed" });
+      }
     }
   });
 
@@ -389,7 +420,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       console.error('Get current user error:', error);
-      res.status(500).json({ message: "Failed to get user info" });
+      if (isNeonComputeError(error)) {
+        res.status(503).json({ message: getNeonErrorMessage() });
+      } else {
+        res.status(500).json({ message: "Failed to get user info" });
+      }
     }
   });
 
@@ -430,6 +465,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: any) {
       if (error.name === "ZodError") {
         res.status(400).json({ message: "Invalid user data", errors: error.errors });
+      } else if (isNeonComputeError(error)) {
+        res.status(503).json({ message: getNeonErrorMessage() });
       } else {
         console.error('Register error:', error);
         res.status(500).json({ message: "Failed to create user" });
