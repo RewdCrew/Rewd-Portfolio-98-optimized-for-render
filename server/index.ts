@@ -1,8 +1,9 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
-import { startNotificationScheduler } from "./notification-scheduler";
-import { startRecurringQuestScheduler } from "./recurring-quest-scheduler";
+// Background schedulers disabled to minimize Neon compute usage
+// import { startNotificationScheduler } from "./notification-scheduler";
+// import { startRecurringQuestScheduler } from "./recurring-quest-scheduler";
 
 const app = express();
 app.use(express.json());
@@ -70,10 +71,11 @@ app.use((req, res, next) => {
   }, () => {
     log(`serving on port ${port}`);
     
-    // Start the notification scheduler
-    startNotificationScheduler();
-    
-    // Start the recurring quest scheduler
-    startRecurringQuestScheduler();
+    // Background schedulers disabled to minimize Neon PostgreSQL compute usage
+    // These were polling the database periodically, keeping connections active
+    // To re-enable: uncomment the imports and the lines below
+    // startNotificationScheduler();
+    // startRecurringQuestScheduler();
+    log('Note: Background schedulers disabled to minimize database compute usage');
   });
 })();
