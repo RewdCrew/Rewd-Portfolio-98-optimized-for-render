@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,12 +16,109 @@ import BinaryGlitchText from "@/components/binary-glitch-text";
 import BinaryCelebration from "@/components/binary-celebration";
 import { useLanguage } from "@/contexts/language-context";
 
+const matrixChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()H3X";
+
+function MatrixRain({ active, onComplete }: { active: boolean; onComplete: () => void }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  
+  useEffect(() => {
+    if (!active || !canvasRef.current) return;
+    
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    const fontSize = 14;
+    const columns = Math.floor(canvas.width / fontSize);
+    const drops: number[] = Array(columns).fill(1);
+    
+    let frameCount = 0;
+    const maxFrames = 300;
+    
+    const draw = () => {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+      ctx.fillStyle = '#c20e1a';
+      ctx.font = `${fontSize}px monospace`;
+      
+      for (let i = 0; i < drops.length; i++) {
+        const char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+        const x = i * fontSize;
+        const y = drops[i] * fontSize;
+        
+        const brightness = Math.random();
+        if (brightness > 0.98) {
+          ctx.fillStyle = '#ffffff';
+        } else if (brightness > 0.9) {
+          ctx.fillStyle = '#ff4444';
+        } else {
+          ctx.fillStyle = '#c20e1a';
+        }
+        
+        ctx.fillText(char, x, y);
+        
+        if (y > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+      
+      frameCount++;
+      if (frameCount < maxFrames) {
+        requestAnimationFrame(draw);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        onComplete();
+      }
+    };
+    
+    draw();
+  }, [active, onComplete]);
+  
+  if (!active) return null;
+  
+  return (
+    <canvas
+      ref={canvasRef}
+      className="fixed inset-0 z-50 pointer-events-none"
+      style={{ background: 'transparent' }}
+    />
+  );
+}
+
 export default function MerchPage() {
   const [email, setEmail] = useState("");
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [showCelebration, setShowCelebration] = useState(false);
+  const [showMatrixRain, setShowMatrixRain] = useState(false);
+  const [titleClickCount, setTitleClickCount] = useState(0);
+  const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { toast } = useToast();
   const { t } = useLanguage();
+  
+  const handleTitleClick = () => {
+    setTitleClickCount(prev => prev + 1);
+    
+    if (clickTimeoutRef.current) {
+      clearTimeout(clickTimeoutRef.current);
+    }
+    
+    clickTimeoutRef.current = setTimeout(() => {
+      setTitleClickCount(0);
+    }, 2000);
+    
+    if (titleClickCount + 1 >= 5) {
+      setShowMatrixRain(true);
+      setTitleClickCount(0);
+      if (clickTimeoutRef.current) {
+        clearTimeout(clickTimeoutRef.current);
+      }
+    }
+  };
 
   // Scroll to top when component mounts
   useEffect(() => {
@@ -76,6 +173,10 @@ export default function MerchPage() {
 
   return (
     <div className="min-h-screen bg-zinc-950">
+      <MatrixRain 
+        active={showMatrixRain} 
+        onComplete={() => setShowMatrixRain(false)} 
+      />
       <BinaryCelebration 
         trigger={showCelebration} 
         onComplete={() => setShowCelebration(false)}
@@ -117,7 +218,11 @@ export default function MerchPage() {
                 {t('merch.newDrop')}
               </span>
             </div>
-            <h1 className="text-6xl md:text-8xl font-black mb-4" data-testid="merch-page-title">
+            <h1 
+              className="text-6xl md:text-8xl font-black mb-4 cursor-pointer select-none" 
+              data-testid="merch-page-title"
+              onClick={handleTitleClick}
+            >
               <BinaryGlitchText 
                 text="H3X"
                 className="text-rewd-red"
