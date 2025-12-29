@@ -10,7 +10,7 @@ export default function HeroSection() {
   const [mousePosition, setMousePosition] = useState({ x: 0.5, y: 0.5 });
   const [scrollY, setScrollY] = useState(0);
   const [logoPop, setLogoPop] = useState(false);
-  const [confetti, setConfetti] = useState<Array<{ id: number; x: number; y: number; color: string; rotation: number; scale: number }>>([]);
+  const [confetti, setConfetti] = useState<Array<{ id: number; x: number; y: number; tx: number; ty: number; color: string; rotation: number; scale: number; delay: number }>>([]);
   const [sparkles, setSparkles] = useState<Array<{ id: number; x: number; y: number; delay: number }>>([]);
   const typedKeysRef = useRef<string>("");
   const sectionRef = useRef<HTMLElement>(null);
@@ -18,14 +18,21 @@ export default function HeroSection() {
   const triggerEasterEgg = () => {
     setLogoPop(true);
     
-    const newConfetti = Array.from({ length: 50 }, (_, i) => ({
-      id: Date.now() + i,
-      x: 50 + (Math.random() - 0.5) * 60,
-      y: 30 + (Math.random() - 0.5) * 20,
-      color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
-      rotation: Math.random() * 360,
-      scale: 0.5 + Math.random() * 0.5,
-    }));
+    const newConfetti = Array.from({ length: 50 }, (_, i) => {
+      const angle = (Math.random() * Math.PI * 2);
+      const distance = 80 + Math.random() * 120;
+      return {
+        id: Date.now() + i,
+        x: 50,
+        y: 50,
+        tx: Math.cos(angle) * distance,
+        ty: Math.sin(angle) * distance,
+        color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+        rotation: Math.random() * 360,
+        scale: 0.5 + Math.random() * 0.5,
+        delay: Math.random() * 0.1,
+      };
+    });
     setConfetti(newConfetti);
     
     const newSparkles = Array.from({ length: 12 }, (_, i) => ({
@@ -187,19 +194,22 @@ export default function HeroSection() {
           {confetti.map((piece) => (
             <div
               key={piece.id}
-              className="absolute pointer-events-none animate-confetti-fall"
+              className="absolute pointer-events-none animate-confetti-burst"
               style={{
                 left: `${piece.x}%`,
                 top: `${piece.y}%`,
-                transform: `rotate(${piece.rotation}deg) scale(${piece.scale})`,
-              }}
+                '--tx': `${piece.tx}px`,
+                '--ty': `${piece.ty}px`,
+                animationDelay: `${piece.delay}s`,
+              } as React.CSSProperties}
             >
               <div 
                 className="w-3 h-3"
                 style={{ 
                   backgroundColor: piece.color,
-                  clipPath: Math.random() > 0.5 ? 'polygon(50% 0%, 100% 100%, 0% 100%)' : 'none',
-                  borderRadius: Math.random() > 0.5 ? '50%' : '2px',
+                  clipPath: piece.rotation > 180 ? 'polygon(50% 0%, 100% 100%, 0% 100%)' : 'none',
+                  borderRadius: piece.rotation <= 180 ? '50%' : '2px',
+                  transform: `scale(${piece.scale})`,
                 }}
               />
             </div>

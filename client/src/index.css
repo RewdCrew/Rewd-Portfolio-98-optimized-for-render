@@ -135,14 +135,18 @@
 }
 
 /* Easter egg animations */
-@keyframes confetti-fall {
+@keyframes confetti-burst {
   0% {
     opacity: 1;
-    transform: translateY(0) rotate(0deg) scale(1);
+    transform: translate(0, 0) rotate(0deg) scale(0);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(var(--tx), var(--ty)) rotate(180deg) scale(1.2);
   }
   100% {
     opacity: 0;
-    transform: translateY(200px) rotate(720deg) scale(0.5);
+    transform: translate(calc(var(--tx) * 2), calc(var(--ty) * 2 + 100px)) rotate(720deg) scale(0.3);
   }
 }
 
@@ -161,8 +165,8 @@
   }
 }
 
-.animate-confetti-fall {
-  animation: confetti-fall 1.2s ease-out forwards;
+.animate-confetti-burst {
+  animation: confetti-burst 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
 .animate-sparkle {
