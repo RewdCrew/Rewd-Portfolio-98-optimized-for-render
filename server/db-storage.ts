@@ -1,6 +1,6 @@
 import { drizzle } from 'drizzle-orm/neon-http';
 import { drizzle as drizzleNode } from 'drizzle-orm/node-postgres';
-import { neon } from '@neondatabase/serverless';
+import { neon, neonConfig } from '@neondatabase/serverless';
 import { eq, asc, desc, inArray, sql } from 'drizzle-orm';
 import { randomUUID } from 'crypto';
 import { Pool } from 'pg';
@@ -21,6 +21,46 @@ import {
 } from "@shared/schema";
 import { IStorage } from './storage';
 
+// In-memory cache for read-heavy data
+// TTL: 5 minutes for products/videos/competitions
+const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+
+interface CacheEntry<T> {
+  data: T;
+  expiry: number;
+}
+
+class MemoryCache<T> {
+  private cache: Map<string, CacheEntry<T>> = new Map();
+
+  get(key: string): T | null {
+    const entry = this.cache.get(key);
+    if (!entry) return null;
+    if (Date.now() > entry.expiry) {
+      this.cache.delete(key);
+      return null;
+    }
+    return entry.data;
+  }
+
+  set(key: string, data: T, ttl: number = CACHE_TTL): void {
+    this.cache.set(key, { data, expiry: Date.now() + ttl });
+  }
+
+  invalidate(key: string): void {
+    this.cache.delete(key);
+  }
+
+  invalidateAll(): void {
+    this.cache.clear();
+  }
+}
+
+// Global caches for read-heavy data
+const productsCache = new MemoryCache<Product[]>();
+const videosCache = new MemoryCache<Video[]>();
+const competitionsCache = new MemoryCache<Competition[]>();
+
 export class DbStorage implements IStorage {
   private db;
 
@@ -40,10 +80,10 @@ export class DbStorage implements IStorage {
       const pool = new Pool({
         connectionString: databaseUrl,
         ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
-        max: 20, // Maximum number of clients in the pool
-        idleTimeoutMillis: 30000, // Close idle clients after 30 seconds
-        connectionTimeoutMillis: 10000, // Return an error after 10 seconds if connection could not be established
-        allowExitOnIdle: false, // Keep pool alive
+        max: 2, // Minimize connections
+        idleTimeoutMillis: 10000, // Close idle clients after 10 seconds
+        connectionTimeoutMillis: 5000, // 5 second timeout
+        allowExitOnIdle: true, // Allow pool to close when idle
       });
       
       // Handle pool errors
@@ -53,15 +93,26 @@ export class DbStorage implements IStorage {
       
       this.db = drizzleNode(pool);
     } else if (isNeonPostgres) {
-      // Use Neon client for Neon database
-      console.log('🔗 Using Neon client for Neon database');
-      const sql = neon(databaseUrl);
-      this.db = drizzle(sql);
+      // Use Neon client with stateless HTTP connections
+      console.log('🔗 Using Neon client with stateless HTTP connections');
+      // Disable connection caching for fully stateless operation
+      neonConfig.fetchConnectionCache = false;
+      const sqlClient = neon(databaseUrl, {
+        fetchOptions: {
+          cache: 'no-store',
+        },
+      });
+      this.db = drizzle(sqlClient);
     } else {
-      // Default to Neon client
-      console.log('🔗 Using default Neon client');
-      const sql = neon(databaseUrl);
-      this.db = drizzle(sql);
+      // Default to Neon client with stateless connections
+      console.log('🔗 Using default Neon client with stateless connections');
+      neonConfig.fetchConnectionCache = false;
+      const sqlClient = neon(databaseUrl, {
+        fetchOptions: {
+          cache: 'no-store',
+        },
+      });
+      this.db = drizzle(sqlClient);
     }
     
     // Initialize with sample data if empty
@@ -205,9 +256,19 @@ export class DbStorage implements IStorage {
   }
 
   async getProducts(): Promise<Product[]> {
-    return await this.db.select().from(products)
+    // Check cache first
+    const cached = productsCache.get('products');
+    if (cached) {
+      return cached;
+    }
+    
+    const result = await this.db.select().from(products)
       .where(eq(products.available, true))
       .orderBy(asc(products.sortOrder));
+    
+    // Cache the result
+    productsCache.set('products', result);
+    return result;
   }
 
   async getProduct(id: string): Promise<Product | undefined> {
@@ -220,6 +281,8 @@ export class DbStorage implements IStorage {
       .insert(products)
       .values(insertProduct)
       .returning();
+    // Invalidate cache
+    productsCache.invalidate('products');
     return product;
   }
 
@@ -229,11 +292,15 @@ export class DbStorage implements IStorage {
       .set({ ...updateData, updatedAt: new Date() })
       .where(eq(products.id, id))
       .returning();
+    // Invalidate cache
+    productsCache.invalidate('products');
     return updated;
   }
 
   async deleteProduct(id: string): Promise<boolean> {
     const result = await this.db.delete(products).where(eq(products.id, id));
+    // Invalidate cache
+    productsCache.invalidate('products');
     return result.rowCount !== null && result.rowCount > 0;
   }
 
@@ -270,11 +337,23 @@ export class DbStorage implements IStorage {
 
   // Competition methods
   async getCompetitions(): Promise<Competition[]> {
-    return await this.db.select().from(competitions).orderBy(asc(competitions.sortOrder));
+    // Check cache first
+    const cached = competitionsCache.get('competitions');
+    if (cached) {
+      return cached;
+    }
+    
+    const result = await this.db.select().from(competitions).orderBy(asc(competitions.sortOrder));
+    
+    // Cache the result
+    competitionsCache.set('competitions', result);
+    return result;
   }
 
   async createCompetition(competition: InsertCompetition): Promise<Competition> {
     const result = await this.db.insert(competitions).values(competition).returning();
+    // Invalidate cache
+    competitionsCache.invalidate('competitions');
     return result[0];
   }
 
@@ -283,21 +362,37 @@ export class DbStorage implements IStorage {
       .set(updateData)
       .where(eq(competitions.id, id))
       .returning();
+    // Invalidate cache
+    competitionsCache.invalidate('competitions');
     return result[0];
   }
 
   async deleteCompetition(id: string): Promise<boolean> {
     const result = await this.db.delete(competitions).where(eq(competitions.id, id));
+    // Invalidate cache
+    competitionsCache.invalidate('competitions');
     return result.rowCount !== null && result.rowCount > 0;
   }
 
   // Video methods
   async getVideos(): Promise<Video[]> {
-    return await this.db.select().from(videos).orderBy(asc(videos.sortOrder));
+    // Check cache first
+    const cached = videosCache.get('videos');
+    if (cached) {
+      return cached;
+    }
+    
+    const result = await this.db.select().from(videos).orderBy(asc(videos.sortOrder));
+    
+    // Cache the result
+    videosCache.set('videos', result);
+    return result;
   }
 
   async createVideo(video: InsertVideo): Promise<Video> {
     const result = await this.db.insert(videos).values(video).returning();
+    // Invalidate cache
+    videosCache.invalidate('videos');
     return result[0];
   }
 
@@ -306,11 +401,15 @@ export class DbStorage implements IStorage {
       .set(updateData)
       .where(eq(videos.id, id))
       .returning();
+    // Invalidate cache
+    videosCache.invalidate('videos');
     return result[0];
   }
 
   async deleteVideo(id: string): Promise<boolean> {
     const result = await this.db.delete(videos).where(eq(videos.id, id));
+    // Invalidate cache
+    videosCache.invalidate('videos');
     return result.rowCount !== null && result.rowCount > 0;
   }
 

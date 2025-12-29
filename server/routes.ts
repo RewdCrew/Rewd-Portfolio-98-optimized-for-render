@@ -24,16 +24,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Trust first proxy (required for rate limiting behind load balancers/CDN)
   app.set('trust proxy', 1);
 
-  // Set up PostgreSQL session store (production-ready, scalable)
+  // Set up PostgreSQL session store with minimal connection settings
+  // to reduce Neon compute usage
   const PgStore = connectPgSimple(session);
-  const sessionStore = process.env.DATABASE_URL
+  const sessionPool = process.env.DATABASE_URL
+    ? new Pool({
+        connectionString: process.env.DATABASE_URL,
+        ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+        max: 1, // Minimize connections - only 1 in pool
+        idleTimeoutMillis: 10000, // Close idle connections after 10 seconds
+        connectionTimeoutMillis: 5000, // 5 second connection timeout
+        allowExitOnIdle: true, // Allow pool to close when idle
+      })
+    : undefined;
+  
+  const sessionStore = sessionPool
     ? new PgStore({
-        pool: new Pool({
-          connectionString: process.env.DATABASE_URL,
-          ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
-        }),
+        pool: sessionPool,
         tableName: 'sessions',
         createTableIfMissing: false, // We already create it in initializeDatabase
+        pruneSessionInterval: 60 * 15, // Prune expired sessions every 15 min (default is 15 min)
       })
     : undefined; // Fallback to MemoryStore only if no DATABASE_URL
 
