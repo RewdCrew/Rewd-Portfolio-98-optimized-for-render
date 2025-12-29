@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { neon } from '@neondatabase/serverless';
+import { neon, neonConfig } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
 import { drizzle as drizzleNode } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
@@ -10,34 +10,34 @@ export async function initializeDatabase() {
     return false;
   }
 
+  // Store pool reference for cleanup
+  let pool: Pool | null = null;
+
   try {
     console.log('Initializing database tables...');
-    console.log('Using HTTP-based connection for production...');
+    console.log('Using short-lived connection for initialization...');
     console.log('NODE_ENV:', process.env.NODE_ENV);
     
     // Log DATABASE_URL format (without exposing password)
     const url = process.env.DATABASE_URL;
     const maskedUrl = url.replace(/(:)[^:@]+(@)/, '$1****$2');
     console.log('Database URL format:', maskedUrl);
-    console.log('URL starts with postgresql:', url.startsWith('postgresql://'));
-    console.log('URL contains frankfurt:', url.includes('frankfurt'));
     
     // Detect database type and use appropriate client
     const databaseUrl = process.env.DATABASE_URL;
     const isRenderPostgres = databaseUrl.includes('render.com') || databaseUrl.includes('frankfurt-postgres');
-    const isNeonPostgres = databaseUrl.includes('neon.tech') || databaseUrl.includes('neon.');
     
     let db;
     if (isRenderPostgres) {
-      // Use node-postgres for Render PostgreSQL
+      // Use node-postgres for Render PostgreSQL with minimal settings
       console.log('Creating node-postgres client for Render PostgreSQL...');
-      const pool = new Pool({
+      pool = new Pool({
         connectionString: databaseUrl,
         ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
-        max: 20,
-        idleTimeoutMillis: 30000,
+        max: 1, // Minimal connection for initialization
+        idleTimeoutMillis: 5000, // Close quickly after use
         connectionTimeoutMillis: 10000,
-        allowExitOnIdle: false,
+        allowExitOnIdle: true, // Allow pool to close when idle
       });
       
       pool.on('error', (err) => {
@@ -46,21 +46,22 @@ export async function initializeDatabase() {
       
       db = drizzleNode(pool);
     } else {
-      // Use Neon client for Neon database or default
-      console.log('Creating Neon client...');
+      // Use Neon client with stateless HTTP connection
+      console.log('Creating Neon client with stateless HTTP connection...');
+      // Disable connection caching for stateless operation
+      neonConfig.fetchConnectionCache = false;
       const sql_client = neon(databaseUrl, {
         fetchOptions: {
           cache: 'no-store',
-          timeout: 30000, // 30 second timeout
         },
       });
       db = drizzle(sql_client);
     }
     
-    // Test connection first with timeout
+    // Test connection first
     console.log('Testing database connection...');
     const testResult = await db.execute(sql`SELECT 1 as test`);
-    console.log('Database connection successful, test result:', testResult);
+    console.log('Database connection successful');
     
     // Create tables if they don't exist
     await db.execute(sql`
@@ -426,6 +427,15 @@ export async function initializeDatabase() {
     console.log('Video table ready for real data');
     
     console.log('Database tables initialized successfully');
+    
+    // Close pool connection if using node-postgres (Render)
+    // Neon HTTP connections are stateless and don't need cleanup
+    if (pool) {
+      console.log('Closing initialization pool connection...');
+      await pool.end();
+      console.log('Initialization pool closed');
+    }
+    
     return true;
   } catch (error) {
     console.error('Database initialization failed - Full error details:');
@@ -435,6 +445,16 @@ export async function initializeDatabase() {
     console.error('Error stack:', error instanceof Error ? error.stack : 'No stack trace');
     console.error('Full error object:', JSON.stringify(error, null, 2));
     console.log('Falling back to memory storage');
+    
+    // Clean up pool on error
+    if (pool) {
+      try {
+        await pool.end();
+      } catch (cleanupError) {
+        console.error('Failed to close pool after error:', cleanupError);
+      }
+    }
+    
     return false;
   }
 }
