@@ -244,7 +244,7 @@ export default function HeroSection() {
                 transform: 'scale(1.2)',
               }}
             >
-              <div className="w-32 h-32 rounded-full bg-rewd-red blur-[40px] opacity-25 animate-pulse" />
+              <div className="w-32 h-32 rounded-full bg-rewd-red blur-[40px] opacity-10 animate-pulse" />
             </div>
           )}
           
