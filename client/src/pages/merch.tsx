@@ -23,10 +23,12 @@ function MatrixRain({ active, onComplete }: { active: boolean; onComplete: () =>
   const containerRef = useRef<HTMLDivElement>(null);
   const animationRef = useRef<number | null>(null);
   const hasStartedRef = useRef(false);
+  const isFadingRef = useRef(false);
   
   useEffect(() => {
     if (!active || hasStartedRef.current) return;
     hasStartedRef.current = true;
+    isFadingRef.current = false;
     
     const container = containerRef.current;
     const canvas = canvasRef.current;
@@ -38,6 +40,7 @@ function MatrixRain({ active, onComplete }: { active: boolean; onComplete: () =>
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     container.style.opacity = '1';
+    container.style.transition = '';
     
     const fontSize = 14;
     const columns = Math.floor(canvas.width / fontSize);
@@ -45,6 +48,7 @@ function MatrixRain({ active, onComplete }: { active: boolean; onComplete: () =>
     
     let frameCount = 0;
     const activeFrames = 180;
+    const totalFrames = 270;
     
     const draw = () => {
       ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
@@ -76,16 +80,18 @@ function MatrixRain({ active, onComplete }: { active: boolean; onComplete: () =>
       
       frameCount++;
       
-      if (frameCount < activeFrames) {
-        animationRef.current = requestAnimationFrame(draw);
-      } else {
+      if (frameCount === activeFrames && !isFadingRef.current) {
+        isFadingRef.current = true;
         container.style.transition = 'opacity 1.5s ease-out';
         container.style.opacity = '0';
-        
-        setTimeout(() => {
-          hasStartedRef.current = false;
-          onComplete();
-        }, 1600);
+      }
+      
+      if (frameCount < totalFrames) {
+        animationRef.current = requestAnimationFrame(draw);
+      } else {
+        hasStartedRef.current = false;
+        isFadingRef.current = false;
+        onComplete();
       }
     };
     
