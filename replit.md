@@ -52,10 +52,18 @@ The backend follows a layered architecture with route handlers, storage abstract
 
 ## Data Storage
 - **Primary Database**: PostgreSQL configured via Drizzle ORM
-- **Connection**: Neon Database serverless PostgreSQL
+- **Connection**: Neon Database serverless PostgreSQL via HTTP driver
 - **Schema Management**: Automatic table creation and migrations via `server/initialize-db.ts`
 - **Migration Strategy**: Smart migrations that handle existing data - updates NULL values before enforcing constraints
 - **Tables**: Reviews, merchandise signups, users, products, bookings, videos, competitions, visits (analytics), cart_events (shopping analytics), daily_quests (personal task tracker with progress tracking), push_subscriptions (web push notifications), admin_chat_messages (team communication)
+
+### Database Optimization (Minimize Neon Compute Usage)
+The application is optimized to minimize Neon PostgreSQL compute costs:
+- **Stateless HTTP Connections**: Uses Neon's HTTP driver where each query is an independent HTTP request (no persistent TCP connections)
+- **Background Schedulers Disabled**: Notification and recurring quest schedulers are disabled to prevent polling (located in `server/index.ts`)
+- **Minimal Session Pool**: Session store uses `max:1` connection with 10-second idle timeout and `allowExitOnIdle: true`
+- **In-Memory Caching**: Products, videos, and competitions are cached in memory with 5-minute TTL (invalidated on mutations)
+- **Short-lived Initialization**: Database initialization uses a temporary connection that's closed immediately after setup
 - **Daily Quests Features**: 
   - Target amounts, current progress tracking, completion timestamps
   - Optimistic UI updates for instant feedback

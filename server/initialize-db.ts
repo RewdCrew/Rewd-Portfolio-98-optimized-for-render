@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { neon, neonConfig } from '@neondatabase/serverless';
+import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
 import { drizzle as drizzleNode } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
@@ -47,9 +47,8 @@ export async function initializeDatabase() {
       db = drizzleNode(pool);
     } else {
       // Use Neon client with stateless HTTP connection
+      // Each query is an independent HTTP request - no persistent connections
       console.log('Creating Neon client with stateless HTTP connection...');
-      // Disable connection caching for stateless operation
-      neonConfig.fetchConnectionCache = false;
       const sql_client = neon(databaseUrl, {
         fetchOptions: {
           cache: 'no-store',
