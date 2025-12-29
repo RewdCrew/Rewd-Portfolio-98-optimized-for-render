@@ -20,13 +20,13 @@ const matrixChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()H3X";
 
 function MatrixRain({ active, onComplete }: { active: boolean; onComplete: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [opacity, setOpacity] = useState(1);
   const [isVisible, setIsVisible] = useState(false);
+  const [isFading, setIsFading] = useState(false);
   
   useEffect(() => {
     if (active) {
       setIsVisible(true);
-      setOpacity(1);
+      setIsFading(false);
     }
   }, [active]);
   
@@ -45,9 +45,7 @@ function MatrixRain({ active, onComplete }: { active: boolean; onComplete: () =>
     const drops: number[] = Array(columns).fill(1);
     
     let frameCount = 0;
-    const activeFrames = 200;
-    const fadeFrames = 100;
-    const maxFrames = activeFrames + fadeFrames;
+    const activeFrames = 180;
     let animationId: number;
     
     const draw = () => {
@@ -80,18 +78,16 @@ function MatrixRain({ active, onComplete }: { active: boolean; onComplete: () =>
       
       frameCount++;
       
-      if (frameCount >= activeFrames && frameCount < maxFrames) {
-        const fadeProgress = (frameCount - activeFrames) / fadeFrames;
-        setOpacity(1 - fadeProgress);
-      }
-      
-      if (frameCount < maxFrames) {
+      if (frameCount < activeFrames) {
         animationId = requestAnimationFrame(draw);
       } else {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        setIsVisible(false);
-        setOpacity(1);
-        onComplete();
+        setIsFading(true);
+        setTimeout(() => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          setIsVisible(false);
+          setIsFading(false);
+          onComplete();
+        }, 1500);
       }
     };
     
@@ -107,8 +103,8 @@ function MatrixRain({ active, onComplete }: { active: boolean; onComplete: () =>
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 z-50 pointer-events-none transition-opacity duration-300"
-      style={{ background: 'transparent', opacity }}
+      className={`fixed inset-0 z-50 pointer-events-none transition-opacity duration-[1500ms] ease-out ${isFading ? 'opacity-0' : 'opacity-100'}`}
+      style={{ background: 'transparent' }}
     />
   );
 }
