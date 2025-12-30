@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-export type Language = 'en' | 'sv' | 'es' | 'fr' | 'de' | 'pt' | 'ja' | 'ru' | 'zh';
+export type Language = 'en' | 'sv' | 'es' | 'fr' | 'de' | 'pt' | 'ja' | 'ru' | 'zh' | 'pirate';
 
 interface LanguageContextType {
   language: Language;
@@ -28,12 +28,12 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   useEffect(() => {
     // Load saved language from localStorage
     const savedLang = localStorage.getItem('rewd-language') as Language;
-    if (savedLang && ['en', 'sv', 'es', 'fr', 'de', 'pt', 'ja', 'ru', 'zh'].includes(savedLang)) {
+    if (savedLang && ['en', 'sv', 'es', 'fr', 'de', 'pt', 'ja', 'ru', 'zh', 'pirate'].includes(savedLang)) {
       setLanguageState(savedLang);
     } else {
       // Detect browser language
       const browserLang = navigator.language.split('-')[0] as Language;
-      if (['en', 'sv', 'es', 'fr', 'de', 'pt', 'ja', 'ru', 'zh'].includes(browserLang)) {
+      if (['en', 'sv', 'es', 'fr', 'de', 'pt', 'ja', 'ru', 'zh', 'pirate'].includes(browserLang)) {
         setLanguageState(browserLang);
       }
     }
@@ -1539,6 +1539,226 @@ const translations: Record<Language, Record<string, string>> = {
     'common.close': '关闭',
     'common.next': '下一个',
     'common.previous': '上一个',
+  },
+  
+  pirate: {
+    // Navigation
+    'navigation.about': 'About Me Crew',
+    'navigation.portfolio': 'Me Plunder',
+    'navigation.performances': 'Shanties',
+    'navigation.videos': 'Movin\' Pictures',
+    'navigation.competitions': 'Battles',
+    'navigation.pressKit': 'Wanted Posters',
+    'navigation.booking': 'Hire Me Ship',
+    'navigation.reviews': 'Crew Tales',
+    'navigation.merch': 'Booty',
+    
+    // Hero Section
+    'hero.name': 'Cap\'n Vincent Söder Willhans',
+    'hero.title': 'Arrr! Sweden\'s Finest Beatboxin\' Buccaneer | Vice-Champion 2024',
+    'hero.cta': 'Discover Me Voyage, Yarr!',
+    
+    // About Section
+    'about.title': 'About Cap\'n REWD',
+    'about.subtitle': 'The Voice Behind the Sea Shanty',
+    'about.content': 'Ahoy! Vincent Söder Willhans, known as REWD across the seven seas, be Sweden\'s most fearsome beatboxer and a risin\' star in the international beatboxin\' waters. With his unique style and incredible vocal range, REWD has captivated crews across Europe and beyond, arrr!',
+    'about.achievements.title': 'Me Conquests',
+    'about.achievements.1': 'Swedish Beatbox Champion, Yarr!',
+    'about.achievements.2': 'European Championship Finalist',
+    'about.achievements.3': 'International Plunderer of Trophies',
+    
+    // Portfolio Section
+    'portfolio.title': 'Me Treasure Chest',
+    'portfolio.subtitle': 'A collection of me finest shanties and moments on the high seas',
+    
+    // Reviews Section
+    'reviews.title': 'What Me Crew Says',
+    'reviews.subtitle': 'Tales from landlubbers and event captains alike',
+    'reviews.cta': 'Leave Yer Mark',
+    'reviews.form.name': 'Yer Name, Matey',
+    'reviews.form.rating': 'How Many Doubloons?',
+    'reviews.form.comment': 'Yer Tale',
+    'reviews.form.submit': 'Send It Off!',
+    'reviews.form.success': 'Arrr, thanks fer yer words!',
+    
+    // Merch/Apparel Section
+    'merch.title': 'Official Pirate Booty',
+    'merch.subtitle': 'Get notified when new treasure drops, yarr!',
+    'merch.email.placeholder': 'Yer message in a bottle address',
+    'merch.email.submit': 'Signal Me Ship!',
+    'merch.email.success': 'Arrr! We\'ll send a parrot when new booty arrives.',
+    'merch.newDrop': '// NEW PLUNDER',
+    'merch.apparel': 'BOOTY',
+    'merch.tagline': 'wear the void. sail the chaos.',
+    'merch.comingSoonTagline': 'nothin\' lasts forever. treasure drops comin\'.',
+    'merch.worldwide': 'across the seas',
+    'merch.limited': 'limited loot',
+    'merch.raw': 'raw',
+    'merch.loading': 'hoistin\' the sails...',
+    'merch.soon': '[SOON, YARR]',
+    'merch.firstDrop': 'First Plunder',
+    'merch.firstDropDesc': 'tees. hoodies. pirate essentials.',
+    'merch.signUpPrompt': 'sign up or walk the plank.',
+    'merch.email': 'message bottle',
+    'merch.notify': 'signal',
+    'merch.viewAll': 'View All Booty',
+    'merch.explore': 'explore the loot →',
+    'merch.seoTitle': 'H3X Booty - wear the void | REWD',
+    'merch.seoDescription': 'H3X exclusive pirate gear. limited drops. worldwide shipping across all seven seas.',
+    'merch.noProducts': 'No treasure found in these waters',
+    'merch.newsletter': 'Parrot Post',
+    'merch.newsletterDesc': 'first access. exclusive drops. no scurvy spam.',
+    'merch.joinList': 'join me crew',
+    'merch.backToProducts': '← Back to the treasure',
+    'merch.addToCart': 'Add to Me Chest',
+    'merch.outOfStock': 'Plundered Already!',
+    'merch.selectSize': 'Pick yer size, matey',
+    'merch.productNotFound': 'This treasure be lost to the depths',
+    
+    // Contact Section
+    'contact.title': 'Send a',
+    'contact.titleHighlight': 'Parrot',
+    'contact.workTogether': 'Let\'s Sail Together, Yarr!',
+    'contact.email': 'Message Bottle',
+    'contact.availableFor': 'Available Fer:',
+    'contact.livePerformances': 'Live Shanties',
+    'contact.corporateEvents': 'Merchant Events',
+    'contact.musicCollaborations': 'Sea Shanty Collabs',
+    'contact.competitionJudging': 'Battle Judgin\'',
+    'contact.workshopSessions': 'Teachin\' the Ways',
+    
+    // Footer
+    'footer.tagline': 'Cap\'n Vincent Söder Willhans | Sweden\'s Finest Beatboxin\' Pirate',
+    'footer.getInTouch': 'Send a parrot',
+    'footer.allRightsReserved': 'All rights reserved by the Pirate Code.',
+    
+    // Booking Section
+    'booking.title': 'Hire Me Ship',
+    'booking.subtitle': 'Bring world-class beatboxin\' to yer gathering, arrr!',
+    'booking.form.name': 'Yer Full Name, Sailor',
+    'booking.form.email': 'Message Bottle Address',
+    'booking.form.phone': 'Signal Cannon Number',
+    'booking.form.eventType': 'Type of Gathering',
+    'booking.form.selectEventType': 'What manner of event be this?',
+    'booking.form.selectDuration': 'How long shall I perform?',
+    'booking.form.locationPlaceholder': 'Port, tavern, or coordinates',
+    'booking.form.optional': 'If ye wish',
+    'booking.form.descriptionPlaceholder': 'Tell me more about yer gathering, who be attendin\', and any special requests...',
+    'booking.form.submitting': 'Sendin\' the parrot...',
+    'booking.form.eventDate': 'Date of the Gathering',
+    'booking.form.location': 'Where Be the Event?',
+    'booking.form.duration': 'Performance Length',
+    'booking.form.customDuration': 'Custom Duration (minutes)',
+    'booking.form.customDurationPlaceholder': 'Enter duration in minutes',
+    'booking.form.budget': 'Doubloons (SEK)',
+    'booking.form.description': 'Tell Me About the Event',
+    'booking.form.submit': 'Send Booking Request, Yarr!',
+    'booking.form.success': 'Message sent! I\'ll get back to ye soon, matey.',
+    'booking.form.success.title': 'Arrr! Request Received!',
+    'booking.form.success.description': 'Thanks fer yer interest! I\'ll send a parrot back within 24 hours.',
+    'booking.form.error.title': 'Blimey!',
+    'booking.form.error.description': 'Failed to send. Try again, ye scallywag!',
+    'booking.form.eventTypes.private': 'Private Gathering',
+    'booking.form.eventTypes.corporate': 'Merchant Event',
+    'booking.form.eventTypes.festival': 'Festival/Battle',
+    'booking.form.eventTypes.workshop': 'Teaching Session',
+    'booking.form.eventTypes.recording': 'Recording Session',
+    'booking.form.eventTypes.other': 'Other Adventures',
+    'booking.form.durations.30min': '30 minutes',
+    'booking.form.durations.1hour': '1 hour',
+    'booking.form.durations.1_5hour': '1.5 hours',
+    'booking.form.durations.2hours': '2 hours',
+    'booking.form.durations.3hours': '3 hours',
+    'booking.form.durations.custom': 'Custom',
+    'booking.confirmed.title': 'Booking Confirmed - REWD',
+    'booking.confirmed.subtitle': 'Arrr! Thanks fer bookin\'! I\'ll be in touch soon.',
+    'booking.received.title': 'Message in a Bottle Received!',
+    'booking.received.description': 'Thanks fer wantin\' to hire me ship! Ye\'ll hear back within 24 hours, yarr!',
+    'booking.received.backHome': 'Back to Port',
+    'booking.hero.title': 'Hire Me Ship',
+    'booking.hero.description': 'Ready to elevate yer event with world-class beatboxin\'? Let\'s create an unforgettable voyage together, arrr!',
+    'booking.request.title': 'Request a Booking',
+    'booking.request.description': 'Fill out the form below and I\'ll send a parrot back with a custom quote within 24 hours.',
+    
+    // Event Types
+    'event.private': 'Private Gathering',
+    'event.corporate': 'Merchant Event',
+    'event.festival': 'Festival/Concert',
+    'event.competition': 'Battle/Duel',
+    'event.workshop': 'Workshop/Masterclass',
+    
+    // Press Kit
+    'presskit.title': 'Wanted Posters - Cap\'n REWD',
+    'presskit.subtitle': 'Download high-resolution wanted posters, tales, and technical requirements fer REWD, Sweden\'s finest beatboxin\' pirate.',
+    'presskit.heading': 'Wanted Posters',
+    'presskit.description': 'Professional resources fer journalists, event captains, and industry folk.',
+    'presskit.quickFacts': 'Quick Facts, Matey',
+    'presskit.facts.viceChampion': 'Vice Champion',
+    'presskit.facts.performances': 'Performances',
+    'presskit.facts.yearsProfessional': 'Years Sailin\'',
+    'presskit.facts.style': 'Style',
+    'presskit.facts.styleValue': 'Hip-Hop / EDM',
+    'presskit.tabs.photos': 'Portraits',
+    'presskit.tabs.biography': 'Me Tale',
+    'presskit.tabs.achievements': 'Conquests',
+    'presskit.tabs.technical': 'Ship Requirements',
+    'presskit.photos.title': 'Wanted Posters',
+    'presskit.photos.description': 'High-resolution portraits fer yer use. All portraits be available fer editorial plunderin\'.',
+    'presskit.photos.creditRequired': 'Credit the Artist:',
+    'presskit.photos.creditDescription': 'When usin\' these portraits, credit the artist or walk the plank!',
+    'presskit.photos.photoBy': 'Captured by:',
+    'presskit.photos.download': 'Plunder It',
+    'presskit.bio.title': 'Biography Versions',
+    'presskit.bio.description': 'Choose from different length tales dependin\' on yer needs.',
+    'presskit.bio.short': 'Short Tale (50 words)',
+    'presskit.bio.medium': 'Medium Tale (150 words)',
+    'presskit.bio.long': 'Full Epic (300+ words)',
+    'presskit.bio.copyText': 'Copy to Scroll',
+    'presskit.bio.comingSoon': 'Comin\' soon to these waters',
+    'presskit.achievements.title': 'Battle Results & Treasure',
+    'presskit.achievements.comingSoon': 'Comin\' soon, yarr!',
+    'presskit.technical.title': 'Ship Requirements',
+    'presskit.technical.description': 'Event captains can use this info to ensure optimal performance conditions.',
+    'presskit.technical.categoryTitle': 'Technical Requirements',
+    'presskit.technical.comingSoon': 'Comin\' soon',
+    'presskit.technical.contactTitle': 'Contact fer Technical Matters',
+    'presskit.technical.contactDescription': 'Fer venues with specific limitations or questions, send a parrot at least 48 hours before the event.',
+    'presskit.technical.contactButton': 'Contact the Crew',
+    
+    // Videos
+    'videos.title': 'Movin\' Pictures',
+    'videos.subtitle': 'Watch REWD in action on the high seas',
+    'videos.music': 'SEA SHANTIES',
+    'videos.videos': 'MOVIN\' PICTURES',
+    'videos.count': 'Videos',
+    'videos.viceChampion': 'Vice-Champion',
+    'videos.shows': 'Shows',
+    
+    // Competitions
+    'competitions.title': 'Battle Timeline - Cap\'n REWD\'s Conquests',
+    'competitions.subtitle': 'Explore REWD\'s battle journey across the seven seas. From local tavern battles to international ship duels.',
+    'competitions.champion': 'CHAMPION',
+    'competitions.timeline': 'VOYAGE LOG',
+    'competitions.yearsPro': 'Years Sailin\'',
+    'competitions.viceChampion': 'Vice-Champion',
+    'competitions.competitions': 'Battles',
+    'competitions.battleHistory': 'BATTLE HISTORY',
+    'competitions.archiveComingSoon': 'Battle Archive Comin\' Soon',
+    'competitions.archiveDescription': 'REWD\'s complete voyage log be in preparation. From local tavern battles to international championships, witness the journey of Sweden\'s top beatboxin\' pirate.',
+    'competitions.yearsExperience': 'Years Sailin\' the Seas',
+    'competitions.stayTuned': 'Stay tuned fer the complete voyage log...',
+    
+    // Footer
+    'footer.copyright': '© 2024 REWD - Cap\'n Vincent Söder Willhans. All rights reserved by the Pirate Code.',
+    'footer.credit': 'Wanted posters require attribution when plundered.',
+    
+    // Common
+    'common.loading': 'Hoistin\' the sails...',
+    'common.error': 'Blimey! An error occurred!',
+    'common.retry': 'Try Again, Matey',
+    'common.close': 'Abandon Ship',
+    'common.next': 'Onward!',
+    'common.previous': 'Back the Ship',
   },
 };
 
