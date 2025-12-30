@@ -19,7 +19,6 @@ import PressKitPage from "@/pages/press-kit";
 import CompetitionsPage from "@/pages/competitions";
 import VideosPage from "@/pages/videos";
 import LoadingScreen from "@/components/loading-screen";
-import IdleDetector from "@/components/idle-detector";
 
 function Router() {
   useVisitorTracking();
@@ -66,7 +65,6 @@ function App() {
             <div className={`transition-opacity duration-500 ${isLoading ? 'opacity-0' : 'opacity-100'}`}>
               <Router />
             </div>
-            <IdleDetector />
           </TooltipProvider>
         </QueryClientProvider>
       </LanguageProvider>
