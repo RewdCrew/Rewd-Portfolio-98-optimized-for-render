@@ -1,32 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useLanguage } from "@/contexts/language-context";
 
-const useIntroComplete = () => {
-  const [introComplete, setIntroComplete] = useState(() => {
-    return sessionStorage.getItem('rewd-intro-seen') === 'true';
-  });
-  
-  useEffect(() => {
-    const checkIntro = () => {
-      setIntroComplete(sessionStorage.getItem('rewd-intro-seen') === 'true');
-    };
-    
-    const handleIntroComplete = () => setIntroComplete(true);
-    const handleIntroReplay = () => setIntroComplete(false);
-    
-    window.addEventListener('intro-complete', handleIntroComplete);
-    window.addEventListener('replay-intro', handleIntroReplay);
-    window.addEventListener('storage', checkIntro);
-    
-    return () => {
-      window.removeEventListener('intro-complete', handleIntroComplete);
-      window.removeEventListener('replay-intro', handleIntroReplay);
-      window.removeEventListener('storage', checkIntro);
-    };
-  }, []);
-  
-  return introComplete;
-};
 
 const heroImage = "/assets/DSC_6557_WEBB_1756159207751.jpg";
 
@@ -37,7 +11,6 @@ export default function HeroSection() {
   const [mousePosition, setMousePosition] = useState({ x: 0.5, y: 0.5 });
   const [scrollY, setScrollY] = useState(0);
   const [logoPop, setLogoPop] = useState(false);
-  const introComplete = useIntroComplete();
   const [confetti, setConfetti] = useState<Array<{ id: number; x: number; y: number; tx: number; ty: number; color: string; rotation: number; scale: number; delay: number }>>([]);
   const [sparkles, setSparkles] = useState<Array<{ id: number; x: number; y: number; delay: number }>>([]);
   const typedKeysRef = useRef<string>("");
@@ -288,7 +261,6 @@ export default function HeroSection() {
               filter: logoPop 
                 ? 'drop-shadow(0 0 40px rgba(220,38,38,1)) drop-shadow(0 0 80px rgba(220,38,38,0.6))' 
                 : 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))',
-              opacity: introComplete ? 1 : 0,
             }}
           />
         </div>

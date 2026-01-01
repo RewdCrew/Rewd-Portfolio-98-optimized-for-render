@@ -5,176 +5,64 @@ interface CinematicIntroProps {
 }
 
 export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
-  const [phase, setPhase] = useState<'initial' | 'glow' | 'expand' | 'hold' | 'zoom' | 'fade' | 'done'>('initial');
+  const [stage, setStage] = useState(0);
   
-  const playIntro = useCallback(() => {
-    setPhase('initial');
+  const runIntro = useCallback(() => {
+    setStage(1);
     
-    const glowTimer = setTimeout(() => setPhase('glow'), 100);
-    const expandTimer = setTimeout(() => setPhase('expand'), 600);
-    const holdTimer = setTimeout(() => setPhase('hold'), 1400);
-    const zoomTimer = setTimeout(() => setPhase('zoom'), 2200);
-    const fadeTimer = setTimeout(() => setPhase('fade'), 3400);
-    const doneTimer = setTimeout(() => {
-      setPhase('done');
+    const t1 = setTimeout(() => setStage(2), 100);
+    const t2 = setTimeout(() => setStage(3), 1800);
+    const t3 = setTimeout(() => {
+      setStage(0);
       sessionStorage.setItem('rewd-intro-seen', 'true');
       window.dispatchEvent(new CustomEvent('intro-complete'));
       onComplete();
-    }, 4200);
+    }, 2600);
     
     return () => {
-      clearTimeout(glowTimer);
-      clearTimeout(expandTimer);
-      clearTimeout(holdTimer);
-      clearTimeout(zoomTimer);
-      clearTimeout(fadeTimer);
-      clearTimeout(doneTimer);
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
     };
   }, [onComplete]);
   
   useEffect(() => {
-    const hasSeenIntro = sessionStorage.getItem('rewd-intro-seen');
-    if (hasSeenIntro) {
-      setPhase('done');
+    if (sessionStorage.getItem('rewd-intro-seen')) {
+      setStage(0);
       onComplete();
       return;
     }
-    
-    return playIntro();
-  }, [onComplete, playIntro]);
+    return runIntro();
+  }, [onComplete, runIntro]);
   
   useEffect(() => {
-    const handleReplay = () => {
-      playIntro();
-    };
-    
-    window.addEventListener('replay-intro', handleReplay);
-    return () => window.removeEventListener('replay-intro', handleReplay);
-  }, [playIntro]);
+    const replay = () => runIntro();
+    window.addEventListener('replay-intro', replay);
+    return () => window.removeEventListener('replay-intro', replay);
+  }, [runIntro]);
   
-  if (phase === 'done') return null;
-  
-  const getLogoStyle = () => {
-    switch (phase) {
-      case 'initial':
-        return {
-          transform: 'scale(2.5)',
-          opacity: 0,
-          filter: 'drop-shadow(0 0 0px rgba(220,38,38,0))',
-        };
-      case 'glow':
-        return {
-          transform: 'scale(2.5)',
-          opacity: 1,
-          filter: 'drop-shadow(0 0 60px rgba(220,38,38,1)) drop-shadow(0 0 120px rgba(220,38,38,0.8))',
-        };
-      case 'expand':
-      case 'hold':
-        return {
-          transform: 'scale(2.5)',
-          opacity: 1,
-          filter: 'drop-shadow(0 0 40px rgba(220,38,38,0.8)) drop-shadow(0 0 80px rgba(220,38,38,0.5))',
-        };
-      case 'zoom':
-      case 'fade':
-        return {
-          transform: 'scale(1)',
-          opacity: phase === 'fade' ? 0 : 1,
-          filter: 'drop-shadow(0 0 20px rgba(220,38,38,0.4))',
-        };
-      default:
-        return {};
-    }
-  };
-  
-  const getRedOverlayStyle = () => {
-    const baseStyle = {
-      position: 'absolute' as const,
-      left: '50%',
-      top: '50%',
-      transform: 'translate(-50%, -50%)',
-      borderRadius: '50%',
-      background: 'radial-gradient(circle, rgba(220,38,38,0.9) 0%, rgba(180,28,28,0.8) 30%, rgba(140,20,20,0.6) 60%, transparent 100%)',
-      pointerEvents: 'none' as const,
-    };
-    
-    switch (phase) {
-      case 'initial':
-      case 'glow':
-        return {
-          ...baseStyle,
-          width: '0px',
-          height: '0px',
-          opacity: 0,
-          transition: 'all 0.3s ease-out',
-        };
-      case 'expand':
-        return {
-          ...baseStyle,
-          width: '300vmax',
-          height: '300vmax',
-          opacity: 1,
-          transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
-        };
-      case 'hold':
-        return {
-          ...baseStyle,
-          width: '300vmax',
-          height: '300vmax',
-          opacity: 1,
-          transition: 'all 0.3s ease-out',
-        };
-      case 'zoom':
-      case 'fade':
-        return {
-          ...baseStyle,
-          width: '300vmax',
-          height: '300vmax',
-          opacity: 0,
-          transition: 'opacity 1s ease-out',
-        };
-      default:
-        return baseStyle;
-    }
-  };
-  
-  const getContainerStyle = () => {
-    if (phase === 'fade') {
-      return {
-        opacity: 0,
-        transition: 'opacity 0.8s ease-out',
-      };
-    }
-    return {
-      opacity: 1,
-      transition: 'opacity 0.8s ease-out',
-    };
-  };
+  if (stage === 0) return null;
   
   return (
     <div 
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-rewd-black overflow-hidden"
-      style={getContainerStyle()}
+      className="fixed inset-0 z-[200] bg-black flex items-center justify-center"
+      style={{
+        opacity: stage === 3 ? 0 : 1,
+        transition: 'opacity 0.8s ease-out',
+      }}
     >
-      <div style={getRedOverlayStyle()} />
-      
-      <div
-        className="relative z-10"
+      <img 
+        src="/rewd-logo.png" 
+        alt="REWD"
+        className="w-auto"
         style={{
-          ...getLogoStyle(),
-          transition: phase === 'zoom' 
-            ? 'transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease-out, filter 1s ease-out'
-            : phase === 'fade'
-            ? 'transform 0.5s ease-out, opacity 0.8s ease-out, filter 0.5s ease-out'
-            : 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease-out, filter 0.8s ease-out',
+          height: stage >= 2 ? 'clamp(96px, 10vw, 128px)' : '50vh',
+          filter: stage >= 2 
+            ? 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))'
+            : 'drop-shadow(0 0 80px rgba(220,38,38,0.8)) drop-shadow(0 0 160px rgba(220,38,38,0.5))',
+          transition: 'height 1.5s cubic-bezier(0.22, 1, 0.36, 1), filter 1s ease-out',
         }}
-      >
-        <img 
-          src="/rewd-logo.png" 
-          alt="REWD" 
-          className="h-24 md:h-32 w-auto"
-        />
-      </div>
+      />
     </div>
   );
 }
