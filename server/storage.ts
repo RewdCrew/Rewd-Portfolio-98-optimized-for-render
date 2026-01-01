@@ -38,6 +38,7 @@ export interface IStorage {
   // Merch signup methods
   getMerchSignups(): Promise<MerchSignup[]>;
   createMerchSignup(signup: InsertMerchSignup): Promise<MerchSignup>;
+  deleteMerchSignup(id: string): Promise<boolean>;
   
   // Product methods
   getProducts(): Promise<Product[]>;
@@ -365,12 +366,16 @@ export class MemStorage implements IStorage {
 
     const id = randomUUID();
     const signup: MerchSignup = {
-      ...insertSignup,
       id,
+      email: insertSignup.email,
       createdAt: new Date(),
     };
     this.merchSignups.set(id, signup);
     return signup;
+  }
+
+  async deleteMerchSignup(id: string): Promise<boolean> {
+    return this.merchSignups.delete(id);
   }
 
   async getProducts(): Promise<Product[]> {

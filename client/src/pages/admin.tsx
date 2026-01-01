@@ -1435,6 +1435,28 @@ export default function AdminPage() {
     },
   });
 
+  const deleteEmailMutation = useMutation({
+    mutationFn: async (signupId: string) => {
+      const response = await apiRequest("DELETE", `/api/admin/merch-signups/${signupId}`);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/merch-signups"] });
+      toast({
+        title: "Email removed",
+        description: "The email has been removed from the list.",
+      });
+    },
+    onError: (error) => {
+      console.error('Error deleting email:', error);
+      toast({
+        title: "Error",
+        description: "Failed to remove email",
+        variant: "destructive",
+      });
+    },
+  });
+
   // Auto-mark bookings as read when viewed
   useEffect(() => {
     if (isAuthenticated && bookings.length > 0) {
@@ -2150,20 +2172,36 @@ export default function AdminPage() {
                             {formatDate(signup.createdAt)}
                           </p>
                         </div>
-                        <Button
-                          onClick={() => {
-                            navigator.clipboard.writeText(signup.email);
-                            toast({
-                              title: "Copied!",
-                              description: "Email copied to clipboard",
-                            });
-                          }}
-                          variant="ghost"
-                          size="sm"
-                          data-testid={`copy-email-${index}`}
-                        >
-                          <Copy className="w-4 h-4" />
-                        </Button>
+                        <div className="flex gap-1">
+                          <Button
+                            onClick={() => {
+                              navigator.clipboard.writeText(signup.email);
+                              toast({
+                                title: "Copied!",
+                                description: "Email copied to clipboard",
+                              });
+                            }}
+                            variant="ghost"
+                            size="sm"
+                            data-testid={`copy-email-${index}`}
+                          >
+                            <Copy className="w-4 h-4" />
+                          </Button>
+                          <Button
+                            onClick={() => {
+                              if (confirm(`Remove ${signup.email} from the list?`)) {
+                                deleteEmailMutation.mutate(signup.id);
+                              }
+                            }}
+                            disabled={deleteEmailMutation.isPending}
+                            variant="ghost"
+                            size="sm"
+                            className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                            data-testid={`delete-email-${index}`}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
                       </div>
                     ))}
                   </div>

@@ -253,6 +253,13 @@ export class DbStorage implements IStorage {
     }
   }
 
+  async deleteMerchSignup(id: string): Promise<boolean> {
+    const result = await this.db.delete(merchSignups)
+      .where(eq(merchSignups.id, id))
+      .returning();
+    return result.length > 0;
+  }
+
   async getProducts(): Promise<Product[]> {
     // Check cache first
     const cached = productsCache.get('products');

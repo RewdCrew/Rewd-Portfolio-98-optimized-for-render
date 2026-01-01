@@ -612,6 +612,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin: Delete a merch signup
+  app.delete("/api/admin/merch-signups/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteMerchSignup(id);
+      if (deleted) {
+        res.json({ message: "Email removed successfully" });
+      } else {
+        res.status(404).json({ message: "Email not found" });
+      }
+    } catch (error) {
+      console.error('Error deleting merch signup:', error);
+      res.status(500).json({ message: "Failed to delete email" });
+    }
+  });
+
   // Get all products
   app.get("/api/products", async (req, res) => {
     try {
