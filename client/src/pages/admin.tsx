@@ -13,13 +13,31 @@ import { insertProductSchema, insertDailyQuestSchema } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye, ShoppingCart, Swords, Bell, MessageCircle, Send } from "lucide-react";
+import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye, ShoppingCart, Swords, Bell, MessageCircle, Send, Moon, Sun } from "lucide-react";
+import { useTheme } from "@/contexts/theme-context";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import type { Review, MerchSignup, Product, InsertProduct, Booking, DailyQuest, InsertDailyQuest, User } from "@shared/schema";
 import AdminLogin from "@/components/admin-login";
 
 const APP_VERSION = "2.1.0"; // Updated: URL-based product images for Render.com
+
+function ThemeToggleButton() {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <Button
+      onClick={toggleTheme}
+      variant="outline"
+      data-testid="admin-theme-toggle"
+    >
+      {theme === 'light' ? (
+        <><Moon className="w-4 h-4 mr-2" /> Dark Mode</>
+      ) : (
+        <><Sun className="w-4 h-4 mr-2" /> Light Mode</>
+      )}
+    </Button>
+  );
+}
 
 // Daily Quests Section Component (Solo Leveling-inspired)
 function DailyQuestsSection({ dailyQuests, isLoading, queryClient, toast, currentUserId, isAdmin }: {
@@ -2477,6 +2495,7 @@ export default function AdminPage() {
           >
             Back to Site
           </Button>
+          <ThemeToggleButton />
           <Button
             onClick={handleLogout}
             variant="outline"
