@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import Navigation from "@/components/navigation";
 import HeroSection from "@/components/hero-section";
@@ -12,8 +12,11 @@ import StickyBookButton from "@/components/sticky-book-button";
 import { BackToTop } from "@/components/back-to-top";
 import { SEOHead } from "@/components/seo-head";
 import { Settings } from "lucide-react";
+import CinematicIntro from "@/components/cinematic-intro";
 
 export default function Home() {
+  const [introComplete, setIntroComplete] = useState(false);
+  
   useEffect(() => {
     // Handle hash scrolling when component mounts or hash changes
     const scrollToSection = () => {
@@ -49,6 +52,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background dark:bg-rewd-black">
+      <CinematicIntro onComplete={() => setIntroComplete(true)} />
       <SEOHead 
         title="REWD - Sweden's Top Beatboxer | Professional Beatboxing Services"
         description="Vincent Söder Willhans (REWD) is Sweden's top beatboxer and Vice-Champion 2024. Book professional beatboxing performances for events, competitions, and entertainment."
