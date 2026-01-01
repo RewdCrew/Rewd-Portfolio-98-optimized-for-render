@@ -1325,6 +1325,28 @@ export default function AdminPage() {
     },
   });
 
+  const unapproveMutation = useMutation({
+    mutationFn: async (reviewId: string) => {
+      const response = await apiRequest("POST", `/api/admin/reviews/${reviewId}/unapprove`);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/reviews/pending"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/reviews"] });
+      toast({
+        title: "Review moved to pending",
+        description: "The review has been unpublished.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to unapprove review",
+        variant: "destructive",
+      });
+    },
+  });
+
   const createProductMutation = useMutation({
     mutationFn: async (productData: InsertProduct) => {
       const response = await apiRequest("POST", "/api/admin/products", productData);
@@ -2088,13 +2110,23 @@ export default function AdminPage() {
                       
                       <div className="flex justify-end space-x-2">
                         <Button
+                          onClick={() => unapproveMutation.mutate(review.id)}
+                          disabled={unapproveMutation.isPending}
+                          variant="outline"
+                          className="border-orange-500 text-orange-600 hover:bg-orange-50"
+                          data-testid={`unapprove-button-${review.id}`}
+                        >
+                          <X className="w-4 h-4 mr-2" />
+                          Move to Pending
+                        </Button>
+                        <Button
                           onClick={() => deleteMutation.mutate(review.id)}
                           disabled={deleteMutation.isPending}
                           variant="destructive"
                           data-testid={`delete-approved-button-${review.id}`}
                         >
                           <Trash2 className="w-4 h-4 mr-2" />
-                          Remove from Site
+                          Delete
                         </Button>
                       </div>
                     </CardContent>

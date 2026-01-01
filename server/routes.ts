@@ -586,6 +586,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin: Unapprove a review (move back to pending)
+  app.post("/api/admin/reviews/:id/unapprove", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const unapprovedReview = await storage.unapproveReview(id);
+      if (unapprovedReview) {
+        res.json({ message: "Review moved back to pending", review: unapprovedReview });
+      } else {
+        res.status(404).json({ message: "Review not found" });
+      }
+    } catch (error) {
+      res.status(500).json({ message: "Failed to unapprove review" });
+    }
+  });
+
   // Admin: Delete a review
   app.delete("/api/admin/reviews/:id", async (req, res) => {
     try {

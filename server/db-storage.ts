@@ -230,6 +230,14 @@ export class DbStorage implements IStorage {
     return result[0];
   }
 
+  async unapproveReview(id: string): Promise<Review | undefined> {
+    const result = await this.db.update(reviews)
+      .set({ approved: false })
+      .where(eq(reviews.id, id))
+      .returning();
+    return result[0];
+  }
+
   async deleteReview(id: string): Promise<boolean> {
     const result = await this.db.delete(reviews)
       .where(eq(reviews.id, id))

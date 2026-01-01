@@ -33,6 +33,7 @@ export interface IStorage {
   getPendingReviews(): Promise<Review[]>;
   createReview(review: InsertReview): Promise<Review>;
   approveReview(id: string): Promise<Review | undefined>;
+  unapproveReview(id: string): Promise<Review | undefined>;
   deleteReview(id: string): Promise<boolean>;
   
   // Merch signup methods
@@ -342,6 +343,16 @@ export class MemStorage implements IStorage {
       const approvedReview = { ...review, approved: true };
       this.reviews.set(id, approvedReview);
       return approvedReview;
+    }
+    return undefined;
+  }
+
+  async unapproveReview(id: string): Promise<Review | undefined> {
+    const review = this.reviews.get(id);
+    if (review) {
+      const unapprovedReview = { ...review, approved: false };
+      this.reviews.set(id, unapprovedReview);
+      return unapprovedReview;
     }
     return undefined;
   }
