@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useLayoutEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 interface CinematicIntroProps {
   onComplete: () => void;
@@ -6,46 +6,19 @@ interface CinematicIntroProps {
 
 export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
   const [phase, setPhase] = useState<'initial' | 'glow' | 'expand' | 'hold' | 'zoom' | 'fade' | 'done'>('initial');
-  const [targetPosition, setTargetPosition] = useState({ x: 0, y: 0 });
-  
-  const measureHeroLogo = useCallback(() => {
-    const heroLogo = document.querySelector('[data-hero-logo="true"]');
-    if (heroLogo) {
-      const rect = heroLogo.getBoundingClientRect();
-      const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight / 2;
-      const logoHeight = window.innerWidth >= 768 ? 128 : 96;
-      const logoCenterY = rect.top + rect.height / 2;
-      const logoCenterX = rect.left + rect.width / 2;
-      
-      setTargetPosition({
-        x: logoCenterX - centerX,
-        y: logoCenterY - centerY,
-      });
-    }
-  }, []);
-  
-  useLayoutEffect(() => {
-    measureHeroLogo();
-    window.addEventListener('resize', measureHeroLogo);
-    return () => window.removeEventListener('resize', measureHeroLogo);
-  }, [measureHeroLogo]);
   
   const playIntro = useCallback(() => {
     setPhase('initial');
-    measureHeroLogo();
     
     const glowTimer = setTimeout(() => setPhase('glow'), 100);
     const expandTimer = setTimeout(() => setPhase('expand'), 600);
     const holdTimer = setTimeout(() => setPhase('hold'), 1400);
-    const zoomTimer = setTimeout(() => {
-      measureHeroLogo();
-      setPhase('zoom');
-    }, 2200);
+    const zoomTimer = setTimeout(() => setPhase('zoom'), 2200);
     const fadeTimer = setTimeout(() => setPhase('fade'), 3400);
     const doneTimer = setTimeout(() => {
       setPhase('done');
       sessionStorage.setItem('rewd-intro-seen', 'true');
+      window.dispatchEvent(new CustomEvent('intro-complete'));
       onComplete();
     }, 4200);
     
@@ -57,7 +30,7 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
       clearTimeout(fadeTimer);
       clearTimeout(doneTimer);
     };
-  }, [onComplete, measureHeroLogo]);
+  }, [onComplete]);
   
   useEffect(() => {
     const hasSeenIntro = sessionStorage.getItem('rewd-intro-seen');
@@ -85,34 +58,29 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
     switch (phase) {
       case 'initial':
         return {
-          transform: 'translate3d(0, 0, 0) scale(2.5)',
+          transform: 'scale(2.5)',
           opacity: 0,
           filter: 'drop-shadow(0 0 0px rgba(220,38,38,0))',
         };
       case 'glow':
         return {
-          transform: 'translate3d(0, 0, 0) scale(2.5)',
+          transform: 'scale(2.5)',
           opacity: 1,
           filter: 'drop-shadow(0 0 60px rgba(220,38,38,1)) drop-shadow(0 0 120px rgba(220,38,38,0.8))',
         };
       case 'expand':
       case 'hold':
         return {
-          transform: 'translate3d(0, 0, 0) scale(2.5)',
+          transform: 'scale(2.5)',
           opacity: 1,
           filter: 'drop-shadow(0 0 40px rgba(220,38,38,0.8)) drop-shadow(0 0 80px rgba(220,38,38,0.5))',
         };
       case 'zoom':
-        return {
-          transform: `translate3d(${targetPosition.x}px, ${targetPosition.y}px, 0) scale(1)`,
-          opacity: 1,
-          filter: 'drop-shadow(0 0 20px rgba(220,38,38,0.4))',
-        };
       case 'fade':
         return {
-          transform: `translate3d(${targetPosition.x}px, ${targetPosition.y}px, 0) scale(1)`,
-          opacity: 0,
-          filter: 'drop-shadow(0 0 0px rgba(220,38,38,0))',
+          transform: 'scale(1)',
+          opacity: phase === 'fade' ? 0 : 1,
+          filter: 'drop-shadow(0 0 20px rgba(220,38,38,0.4))',
         };
       default:
         return {};
