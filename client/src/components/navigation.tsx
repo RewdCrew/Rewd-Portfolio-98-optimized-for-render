@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import LanguageSwitcher from "./language-switcher";
@@ -9,39 +9,8 @@ export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [location] = useLocation();
   const { t } = useLanguage();
-  const [logoClickCount, setLogoClickCount] = useState(0);
-  const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   
   const isHomePage = location === "/" || location === "";
-  
-  const handleLogoClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    
-    setLogoClickCount(prev => {
-      const newCount = prev + 1;
-      
-      if (clickTimeoutRef.current) {
-        clearTimeout(clickTimeoutRef.current);
-      }
-      
-      clickTimeoutRef.current = setTimeout(() => {
-        setLogoClickCount(0);
-      }, 2000);
-      
-      if (newCount >= 10) {
-        window.dispatchEvent(new CustomEvent('replay-intro'));
-        setLogoClickCount(0);
-        if (clickTimeoutRef.current) {
-          clearTimeout(clickTimeoutRef.current);
-        }
-        return 0;
-      }
-      
-      return newCount;
-    });
-    
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -60,7 +29,7 @@ export default function Navigation() {
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
           <div className="flex items-center mr-8 flex-shrink-0">
-            <a href="/" onClick={handleLogoClick}>
+            <a href="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
               <img src="/rewd-logo.png" alt="REWD Logo" className="h-8 w-auto cursor-pointer object-contain" data-testid="nav-logo" />
             </a>
           </div>

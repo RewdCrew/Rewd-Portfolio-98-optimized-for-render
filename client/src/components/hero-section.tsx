@@ -252,7 +252,6 @@ export default function HeroSection() {
           <img 
             src="/rewd-logo.png" 
             alt="REWD" 
-            data-hero-logo="true"
             className={`h-24 md:h-32 w-auto filter transition-all ${logoPop ? 'duration-150' : 'duration-300'}`}
             style={{
               transform: logoPop 
