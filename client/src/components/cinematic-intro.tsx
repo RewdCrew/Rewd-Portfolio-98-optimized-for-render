@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 interface CinematicIntroProps {
   onComplete: () => void;
@@ -6,14 +6,10 @@ interface CinematicIntroProps {
 
 export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
   const [phase, setPhase] = useState<'hold' | 'zoom' | 'fade' | 'done'>('hold');
+  const [isReplaying, setIsReplaying] = useState(false);
   
-  useEffect(() => {
-    const hasSeenIntro = sessionStorage.getItem('rewd-intro-seen');
-    if (hasSeenIntro) {
-      setPhase('done');
-      onComplete();
-      return;
-    }
+  const playIntro = useCallback(() => {
+    setPhase('hold');
     
     const holdTimer = setTimeout(() => {
       setPhase('zoom');
@@ -25,6 +21,7 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
     
     const fadeTimer = setTimeout(() => {
       setPhase('done');
+      setIsReplaying(false);
       sessionStorage.setItem('rewd-intro-seen', 'true');
       onComplete();
     }, 2800);
@@ -35,6 +32,27 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
       clearTimeout(fadeTimer);
     };
   }, [onComplete]);
+  
+  useEffect(() => {
+    const hasSeenIntro = sessionStorage.getItem('rewd-intro-seen');
+    if (hasSeenIntro) {
+      setPhase('done');
+      onComplete();
+      return;
+    }
+    
+    return playIntro();
+  }, [onComplete, playIntro]);
+  
+  useEffect(() => {
+    const handleReplay = () => {
+      setIsReplaying(true);
+      playIntro();
+    };
+    
+    window.addEventListener('replay-intro', handleReplay);
+    return () => window.removeEventListener('replay-intro', handleReplay);
+  }, [playIntro]);
   
   if (phase === 'done') return null;
   
