@@ -1159,28 +1159,60 @@ export default function AdminPage() {
   const [currentUserId, setCurrentUserId] = useState<string>("");
   const [currentUsername, setCurrentUsername] = useState<string>("");
 
+  // Function to validate session with the server
+  const validateSession = async () => {
+    try {
+      const res = await fetch('/api/auth/me');
+      if (!res.ok) {
+        // Session expired or invalid - log out
+        console.log('Session invalid, logging out...');
+        localStorage.removeItem('admin_authenticated');
+        setIsAuthenticated(false);
+        setIsAdmin(false);
+        setCurrentUserId('');
+        setCurrentUsername('');
+        return false;
+      }
+      const data = await res.json();
+      if (data.isAdmin !== undefined) {
+        setIsAdmin(data.isAdmin);
+        setCurrentUserId(data.id);
+        setCurrentUsername(data.username || '');
+        console.log('Session validated, user:', data.username);
+      }
+      return true;
+    } catch (err) {
+      console.error('Failed to validate session:', err);
+      localStorage.removeItem('admin_authenticated');
+      setIsAuthenticated(false);
+      return false;
+    }
+  };
+
   // Check authentication status and admin status from API on mount
   useEffect(() => {
     const authStatus = localStorage.getItem('admin_authenticated');
-    setIsAuthenticated(authStatus === 'true');
-
-    // Fetch current user info to check admin status
     if (authStatus === 'true') {
-      fetch('/api/auth/me')
-        .then(res => res.json())
-        .then(data => {
-          if (data.isAdmin !== undefined) {
-            setIsAdmin(data.isAdmin);
-            setCurrentUserId(data.id);
-            setCurrentUsername(data.username || '');
-            console.log('User admin status:', data.isAdmin);
-          }
-        })
-        .catch(err => {
-          console.error('Failed to fetch user info:', err);
-        });
+      setIsAuthenticated(true);
+      validateSession();
     }
   }, []);
+
+  // Revalidate session when window regains focus
+  useEffect(() => {
+    const handleFocus = async () => {
+      if (isAuthenticated) {
+        const isValid = await validateSession();
+        if (isValid) {
+          // Session still valid - refetch all queries
+          queryClient.invalidateQueries();
+        }
+      }
+    };
+
+    window.addEventListener('focus', handleFocus);
+    return () => window.removeEventListener('focus', handleFocus);
+  }, [isAuthenticated, queryClient]);
 
   // ALL HOOKS MUST BE CALLED BEFORE ANY CONDITIONAL RETURNS
   const { data: pendingReviews = [], isLoading, error } = useQuery<Review[]>({
