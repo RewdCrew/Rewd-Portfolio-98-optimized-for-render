@@ -220,7 +220,7 @@
 }
 
 .greyscale,
-.greyscale * {
+.greyscale *:not(::before):not(::after) {
   filter: grayscale(100%) !important;
 }
 
@@ -231,10 +231,36 @@
   filter: grayscale(100%) contrast(1.15) !important;
 }
 
+/* Force greyscale on all red-colored elements */
+.greyscale .bg-rewd-red,
 .greyscale [class*="bg-red"],
 .greyscale [class*="text-red"],
 .greyscale [class*="border-red"] {
   filter: grayscale(100%) !important;
+  background-color: hsl(0, 0%, 45%) !important;
+}
+
+.greyscale .text-rewd-red,
+.greyscale [class*="text-red"] {
+  color: hsl(0, 0%, 70%) !important;
+}
+
+.greyscale .bg-rewd-black {
+  background-color: hsl(0, 0%, 8%) !important;
+}
+
+.greyscale .text-rewd-white,
+.greyscale .bg-rewd-white {
+  color: hsl(0, 0%, 92%) !important;
+}
+
+.greyscale .hover\:bg-red-700:hover {
+  background-color: hsl(0, 0%, 35%) !important;
+}
+
+.greyscale .shadow-rewd-red\/50,
+.greyscale [class*="shadow-red"] {
+  box-shadow: 0 10px 15px -3px rgba(100, 100, 100, 0.3) !important;
 }
 
 .greyscale::before {
@@ -329,10 +355,40 @@
   mix-blend-mode: screen;
 }
 
-.xray * {
+.xray *:not(::before):not(::after) {
   text-shadow: 
     0 0 3px rgba(0, 255, 255, 0.7),
     0 0 6px rgba(0, 200, 255, 0.3) !important;
+}
+
+/* Force x-ray styling on all red-colored elements */
+.xray .bg-rewd-red,
+.xray [class*="bg-red"] {
+  background-color: hsl(180, 100%, 35%) !important;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4) !important;
+}
+
+.xray .text-rewd-red,
+.xray [class*="text-red"] {
+  color: hsl(180, 100%, 70%) !important;
+}
+
+.xray .bg-rewd-black {
+  background-color: hsl(200, 50%, 5%) !important;
+}
+
+.xray .text-rewd-white,
+.xray .bg-rewd-white {
+  color: hsl(180, 100%, 90%) !important;
+}
+
+.xray .hover\:bg-red-700:hover {
+  background-color: hsl(180, 100%, 25%) !important;
+}
+
+.xray .shadow-rewd-red\/50,
+.xray [class*="shadow-red"] {
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.5), 0 0 50px rgba(0, 200, 255, 0.2) !important;
 }
 
 .xray button,
