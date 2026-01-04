@@ -106,8 +106,9 @@ export default function HeroSection() {
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Large red orb - follows mouse */}
         <div 
-          className="absolute w-[600px] h-[600px] rounded-full blur-[120px] opacity-30 transition-transform duration-[2000ms] ease-out"
+          className="absolute w-[600px] h-[600px] rounded-full blur-[120px] opacity-30 transition-transform ease-out"
           style={{
+            transitionDuration: '2000ms',
             background: 'radial-gradient(circle, rgba(220,38,38,0.8) 0%, rgba(220,38,38,0) 70%)',
             left: `calc(${mousePosition.x * 100}% - 300px)`,
             top: `calc(${mousePosition.y * 100}% - 300px + ${parallaxOffset * 0.5}px)`,
@@ -116,8 +117,9 @@ export default function HeroSection() {
         
         {/* Secondary purple orb - inverse mouse movement */}
         <div 
-          className="absolute w-[400px] h-[400px] rounded-full blur-[100px] opacity-20 transition-transform duration-[2500ms] ease-out"
+          className="absolute w-[400px] h-[400px] rounded-full blur-[100px] opacity-20 transition-transform ease-out"
           style={{
+            transitionDuration: '2500ms',
             background: 'radial-gradient(circle, rgba(139,92,246,0.8) 0%, rgba(139,92,246,0) 70%)',
             right: `calc(${mousePosition.x * 100}% - 200px)`,
             bottom: `calc(${mousePosition.y * 100}% - 200px)`,
@@ -126,8 +128,9 @@ export default function HeroSection() {
         
         {/* Accent orange orb - subtle movement */}
         <div 
-          className="absolute w-[300px] h-[300px] rounded-full blur-[80px] opacity-25 transition-transform duration-[3000ms] ease-out"
+          className="absolute w-[300px] h-[300px] rounded-full blur-[80px] opacity-25 transition-transform ease-out"
           style={{
+            transitionDuration: '3000ms',
             background: 'radial-gradient(circle, rgba(249,115,22,0.7) 0%, rgba(249,115,22,0) 70%)',
             left: `calc(20% + ${mouseOffsetX * 0.5}px)`,
             bottom: `calc(10% + ${mouseOffsetY * 0.5}px - ${parallaxOffset * 0.3}px)`,
