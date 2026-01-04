@@ -1,44 +1,79 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-type Theme = 'light' | 'dark';
+type BaseTheme = 'light' | 'dark';
+type SpecialTheme = 'neon' | 'sunset' | 'ocean' | 'forest' | 'synthwave';
+export type Theme = BaseTheme | SpecialTheme;
+
+const SPECIAL_THEMES: SpecialTheme[] = ['neon', 'sunset', 'ocean', 'forest', 'synthwave'];
 
 interface ThemeContextType {
   theme: Theme;
+  baseTheme: BaseTheme;
+  isSpecialTheme: boolean;
   toggleTheme: () => void;
+  cycleSpecialTheme: () => void;
+  resetToBaseTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>('light');
+  const [baseTheme, setBaseTheme] = useState<BaseTheme>('light');
 
   useEffect(() => {
-    // Check localStorage or system preference
     const savedTheme = localStorage.getItem('theme') as Theme | null;
+    const savedBaseTheme = localStorage.getItem('baseTheme') as BaseTheme | null;
     const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const initialTheme = savedTheme || systemTheme;
     
+    const initialBaseTheme = savedBaseTheme || systemTheme;
+    const initialTheme = savedTheme || initialBaseTheme;
+    
+    setBaseTheme(initialBaseTheme);
     setTheme(initialTheme);
     updateDocumentClass(initialTheme);
   }, []);
 
   const updateDocumentClass = (newTheme: Theme) => {
+    const html = document.documentElement;
+    html.classList.remove('dark', 'neon', 'sunset', 'ocean', 'forest', 'synthwave');
+    
     if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+      html.classList.add('dark');
+    } else if (SPECIAL_THEMES.includes(newTheme as SpecialTheme)) {
+      html.classList.add(newTheme);
     }
   };
 
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
+    const newBaseTheme = baseTheme === 'light' ? 'dark' : 'light';
+    setBaseTheme(newBaseTheme);
+    setTheme(newBaseTheme);
+    localStorage.setItem('theme', newBaseTheme);
+    localStorage.setItem('baseTheme', newBaseTheme);
+    updateDocumentClass(newBaseTheme);
+  };
+
+  const cycleSpecialTheme = () => {
+    const currentIndex = SPECIAL_THEMES.indexOf(theme as SpecialTheme);
+    const nextIndex = (currentIndex + 1) % SPECIAL_THEMES.length;
+    const newTheme = SPECIAL_THEMES[nextIndex];
+    
     setTheme(newTheme);
     localStorage.setItem('theme', newTheme);
     updateDocumentClass(newTheme);
   };
 
+  const resetToBaseTheme = () => {
+    setTheme(baseTheme);
+    localStorage.setItem('theme', baseTheme);
+    updateDocumentClass(baseTheme);
+  };
+
+  const isSpecialTheme = SPECIAL_THEMES.includes(theme as SpecialTheme);
+
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, baseTheme, isSpecialTheme, toggleTheme, cycleSpecialTheme, resetToBaseTheme }}>
       {children}
     </ThemeContext.Provider>
   );

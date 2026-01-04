@@ -13,8 +13,8 @@ import { insertProductSchema, insertDailyQuestSchema } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye, ShoppingCart, Swords, Bell, MessageCircle, Send, Moon, Sun } from "lucide-react";
-import { useTheme } from "@/contexts/theme-context";
+import { Star, Check, X, Trash2, LogOut, Mail, Copy, Plus, Edit2, Package, BarChart3, Globe, Users, Eye, ShoppingCart, Swords, Bell, MessageCircle, Send, Moon, Sun, Zap, Sunset, Waves, TreePine, Sparkles } from "lucide-react";
+import { useTheme, Theme } from "@/contexts/theme-context";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import type { Review, MerchSignup, Product, InsertProduct, Booking, DailyQuest, InsertDailyQuest, User } from "@shared/schema";
@@ -22,19 +22,64 @@ import AdminLogin from "@/components/admin-login";
 
 const APP_VERSION = "2.1.0"; // Updated: URL-based product images for Render.com
 
+const themeConfig: Record<Theme, { icon: JSX.Element; label: string }> = {
+  light: { icon: <Moon className="w-4 h-4 mr-2" />, label: 'Dark Mode' },
+  dark: { icon: <Sun className="w-4 h-4 mr-2" />, label: 'Light Mode' },
+  neon: { icon: <Zap className="w-4 h-4 mr-2 text-pink-400" />, label: 'Neon Mode' },
+  sunset: { icon: <Sunset className="w-4 h-4 mr-2 text-orange-400" />, label: 'Sunset Mode' },
+  ocean: { icon: <Waves className="w-4 h-4 mr-2 text-cyan-400" />, label: 'Ocean Mode' },
+  forest: { icon: <TreePine className="w-4 h-4 mr-2 text-green-400" />, label: 'Forest Mode' },
+  synthwave: { icon: <Sparkles className="w-4 h-4 mr-2 text-purple-400" />, label: 'Synthwave Mode' },
+};
+
 function ThemeToggleButton() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, isSpecialTheme, toggleTheme, cycleSpecialTheme, resetToBaseTheme } = useTheme();
+  const pressTimer = React.useRef<NodeJS.Timeout | null>(null);
+  const isLongPress = React.useRef(false);
+
+  const handleMouseDown = () => {
+    isLongPress.current = false;
+    pressTimer.current = setTimeout(() => {
+      isLongPress.current = true;
+      cycleSpecialTheme();
+    }, 500);
+  };
+
+  const handleMouseUp = () => {
+    if (pressTimer.current) {
+      clearTimeout(pressTimer.current);
+      pressTimer.current = null;
+    }
+    if (!isLongPress.current) {
+      if (isSpecialTheme) {
+        resetToBaseTheme();
+      } else {
+        toggleTheme();
+      }
+    }
+    isLongPress.current = false;
+  };
+
+  const handleMouseLeave = () => {
+    if (pressTimer.current) {
+      clearTimeout(pressTimer.current);
+      pressTimer.current = null;
+    }
+  };
+
+  const config = themeConfig[theme];
+
   return (
     <Button
-      onClick={toggleTheme}
+      onMouseDown={handleMouseDown}
+      onMouseUp={handleMouseUp}
+      onMouseLeave={handleMouseLeave}
+      onTouchStart={handleMouseDown}
+      onTouchEnd={handleMouseUp}
       variant="outline"
       data-testid="admin-theme-toggle"
     >
-      {theme === 'light' ? (
-        <><Moon className="w-4 h-4 mr-2" /> Dark Mode</>
-      ) : (
-        <><Sun className="w-4 h-4 mr-2" /> Light Mode</>
-      )}
+      {config.icon} {config.label}
     </Button>
   );
 }
