@@ -71,7 +71,7 @@ const translations: Record<Language, Record<string, string>> = {
     
     // Hero Section
     'hero.name': 'Vincent Söder Willhans',
-    'hero.title': "Swedish Beatbox Vice-Champ 2024",
+    'hero.title': "Swedish Beatbox Vice-Champion 2024",
     'hero.cta': 'Discover His Journey',
     
     // About Section
@@ -144,7 +144,7 @@ const translations: Record<Language, Record<string, string>> = {
     'contact.workshopSessions': 'Workshop Sessions',
     
     // Footer
-    'footer.tagline': 'Swedish Beatbox Vice-Champ 2024',
+    'footer.tagline': 'Swedish Beatbox Vice-Champion 2024',
     'footer.getInTouch': 'Get in touch',
     'footer.allRightsReserved': 'All rights reserved.',
     
