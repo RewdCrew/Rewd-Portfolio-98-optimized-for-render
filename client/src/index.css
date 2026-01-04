@@ -220,8 +220,15 @@
 }
 
 .greyscale,
-.greyscale *:not(::before):not(::after) {
+.greyscale * {
   filter: grayscale(100%) !important;
+}
+
+.greyscale::before,
+.greyscale::after,
+.greyscale *::before,
+.greyscale *::after {
+  filter: none !important;
 }
 
 .greyscale img,
@@ -355,10 +362,18 @@
   mix-blend-mode: screen;
 }
 
-.xray *:not(::before):not(::after) {
+.xray,
+.xray * {
   text-shadow: 
     0 0 3px rgba(0, 255, 255, 0.7),
     0 0 6px rgba(0, 200, 255, 0.3) !important;
+}
+
+.xray::before,
+.xray::after,
+.xray *::before,
+.xray *::after {
+  text-shadow: none !important;
 }
 
 /* Force x-ray styling on all red-colored elements */
