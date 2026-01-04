@@ -118,15 +118,17 @@
   box-shadow: 0 0 20px rgba(255, 0, 200, 0.5) !important;
 }
 
-/* Neon filter - shift reds to pink/magenta (exclude nav/footer) */
-.neon *:not(nav):not(nav *):not(footer):not(footer *) {
+/* Neon filter - shift reds to pink/magenta (exclude nav/footer/logo) */
+.neon *:not(nav):not(nav *):not(footer):not(footer *):not([data-testid="rewd-logo"]):not([data-testid="rewd-logo"] *) {
   filter: hue-rotate(300deg) saturate(1.5) !important;
 }
 
 .neon nav,
 .neon nav *,
 .neon footer,
-.neon footer * {
+.neon footer *,
+.neon [data-testid="rewd-logo"],
+.neon [data-testid="rewd-logo"] * {
   filter: none !important;
 }
 
@@ -188,15 +190,17 @@
   box-shadow: 0 0 20px rgba(255, 150, 50, 0.5) !important;
 }
 
-/* Sunset filter - shift reds to orange (exclude nav/footer) */
-.sunset *:not(nav):not(nav *):not(footer):not(footer *) {
+/* Sunset filter - shift reds to orange (exclude nav/footer/logo) */
+.sunset *:not(nav):not(nav *):not(footer):not(footer *):not([data-testid="rewd-logo"]):not([data-testid="rewd-logo"] *) {
   filter: hue-rotate(30deg) saturate(1.2) !important;
 }
 
 .sunset nav,
 .sunset nav *,
 .sunset footer,
-.sunset footer * {
+.sunset footer *,
+.sunset [data-testid="rewd-logo"],
+.sunset [data-testid="rewd-logo"] * {
   filter: none !important;
 }
 
@@ -258,15 +262,17 @@
   box-shadow: 0 0 20px rgba(0, 200, 255, 0.5) !important;
 }
 
-/* Ocean filter - shift reds to cyan/teal (exclude nav/footer) */
-.ocean *:not(nav):not(nav *):not(footer):not(footer *) {
+/* Ocean filter - shift reds to cyan/teal (exclude nav/footer/logo) */
+.ocean *:not(nav):not(nav *):not(footer):not(footer *):not([data-testid="rewd-logo"]):not([data-testid="rewd-logo"] *) {
   filter: hue-rotate(180deg) saturate(1.3) !important;
 }
 
 .ocean nav,
 .ocean nav *,
 .ocean footer,
-.ocean footer * {
+.ocean footer *,
+.ocean [data-testid="rewd-logo"],
+.ocean [data-testid="rewd-logo"] * {
   filter: none !important;
 }
 
@@ -328,15 +334,17 @@
   box-shadow: 0 0 20px rgba(50, 200, 50, 0.5) !important;
 }
 
-/* Forest filter - shift reds to green (exclude nav/footer) */
-.forest *:not(nav):not(nav *):not(footer):not(footer *) {
+/* Forest filter - shift reds to green (exclude nav/footer/logo) */
+.forest *:not(nav):not(nav *):not(footer):not(footer *):not([data-testid="rewd-logo"]):not([data-testid="rewd-logo"] *) {
   filter: hue-rotate(120deg) saturate(1.1) !important;
 }
 
 .forest nav,
 .forest nav *,
 .forest footer,
-.forest footer * {
+.forest footer *,
+.forest [data-testid="rewd-logo"],
+.forest [data-testid="rewd-logo"] * {
   filter: none !important;
 }
 
@@ -398,15 +406,17 @@
   box-shadow: 0 0 20px rgba(200, 50, 255, 0.5) !important;
 }
 
-/* Synthwave filter - shift reds to purple (exclude nav/footer) */
-.synthwave *:not(nav):not(nav *):not(footer):not(footer *) {
+/* Synthwave filter - shift reds to purple (exclude nav/footer/logo) */
+.synthwave *:not(nav):not(nav *):not(footer):not(footer *):not([data-testid="rewd-logo"]):not([data-testid="rewd-logo"] *) {
   filter: hue-rotate(270deg) saturate(1.4) !important;
 }
 
 .synthwave nav,
 .synthwave nav *,
 .synthwave footer,
-.synthwave footer * {
+.synthwave footer *,
+.synthwave [data-testid="rewd-logo"],
+.synthwave [data-testid="rewd-logo"] * {
   filter: none !important;
 }
 
@@ -449,9 +459,13 @@
   --rewd-white: hsl(0, 0%, 95%) !important;
 }
 
-.greyscale,
-.greyscale * {
+.greyscale *:not([data-testid="rewd-logo"]):not([data-testid="rewd-logo"] *) {
   filter: grayscale(100%) !important;
+}
+
+.greyscale [data-testid="rewd-logo"],
+.greyscale [data-testid="rewd-logo"] * {
+  filter: none !important;
 }
 
 .greyscale::before,
@@ -592,13 +606,22 @@
   mix-blend-mode: screen;
 }
 
-/* X-ray filter - shift all colors to cyan and apply glow */
-.xray,
-.xray * {
+/* X-ray filter - shift all colors to cyan and apply glow (exclude nav/footer/logo) */
+.xray *:not(nav):not(nav *):not(footer):not(footer *):not([data-testid="rewd-logo"]):not([data-testid="rewd-logo"] *) {
   filter: hue-rotate(180deg) saturate(1.5) !important;
   text-shadow: 
     0 0 3px rgba(0, 255, 255, 0.7),
     0 0 6px rgba(0, 200, 255, 0.3) !important;
+}
+
+.xray nav,
+.xray nav *,
+.xray footer,
+.xray footer *,
+.xray [data-testid="rewd-logo"],
+.xray [data-testid="rewd-logo"] * {
+  filter: none !important;
+  text-shadow: none !important;
 }
 
 .xray::before,
