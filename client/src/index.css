@@ -118,6 +118,25 @@
   box-shadow: 0 0 20px rgba(255, 0, 200, 0.5) !important;
 }
 
+/* Neon filter - shift reds to pink/magenta */
+.neon,
+.neon * {
+  filter: hue-rotate(300deg) saturate(1.5) !important;
+}
+
+.neon::before,
+.neon::after,
+.neon *::before,
+.neon *::after {
+  filter: none !important;
+}
+
+.neon img,
+.neon video,
+.neon iframe {
+  filter: hue-rotate(300deg) saturate(1.3) brightness(1.1) !important;
+}
+
 /* Easter Egg: Sunset Theme - Warm orange/pink */
 .sunset {
   --background: hsl(20, 30%, 8%);
@@ -161,6 +180,25 @@
 .sunset .shadow-rewd-red\/50,
 .sunset [class*="shadow-red"] {
   box-shadow: 0 0 20px rgba(255, 150, 50, 0.5) !important;
+}
+
+/* Sunset filter - shift reds to orange */
+.sunset,
+.sunset * {
+  filter: hue-rotate(30deg) saturate(1.2) !important;
+}
+
+.sunset::before,
+.sunset::after,
+.sunset *::before,
+.sunset *::after {
+  filter: none !important;
+}
+
+.sunset img,
+.sunset video,
+.sunset iframe {
+  filter: hue-rotate(30deg) saturate(1.1) sepia(0.2) !important;
 }
 
 /* Easter Egg: Ocean Theme - Deep blue/teal */
@@ -208,6 +246,25 @@
   box-shadow: 0 0 20px rgba(0, 200, 255, 0.5) !important;
 }
 
+/* Ocean filter - shift reds to cyan/teal */
+.ocean,
+.ocean * {
+  filter: hue-rotate(180deg) saturate(1.3) !important;
+}
+
+.ocean::before,
+.ocean::after,
+.ocean *::before,
+.ocean *::after {
+  filter: none !important;
+}
+
+.ocean img,
+.ocean video,
+.ocean iframe {
+  filter: hue-rotate(180deg) saturate(1.2) brightness(1.05) !important;
+}
+
 /* Easter Egg: Forest Theme - Deep greens */
 .forest {
   --background: hsl(140, 40%, 5%);
@@ -253,6 +310,25 @@
   box-shadow: 0 0 20px rgba(50, 200, 50, 0.5) !important;
 }
 
+/* Forest filter - shift reds to green */
+.forest,
+.forest * {
+  filter: hue-rotate(120deg) saturate(1.1) !important;
+}
+
+.forest::before,
+.forest::after,
+.forest *::before,
+.forest *::after {
+  filter: none !important;
+}
+
+.forest img,
+.forest video,
+.forest iframe {
+  filter: hue-rotate(120deg) saturate(1.0) brightness(1.05) !important;
+}
+
 /* Easter Egg: Synthwave Theme - Retro purple/pink */
 .synthwave {
   --background: hsl(260, 50%, 8%);
@@ -296,6 +372,25 @@
 .synthwave .shadow-rewd-red\/50,
 .synthwave [class*="shadow-red"] {
   box-shadow: 0 0 20px rgba(200, 50, 255, 0.5) !important;
+}
+
+/* Synthwave filter - shift reds to purple */
+.synthwave,
+.synthwave * {
+  filter: hue-rotate(270deg) saturate(1.4) !important;
+}
+
+.synthwave::before,
+.synthwave::after,
+.synthwave *::before,
+.synthwave *::after {
+  filter: none !important;
+}
+
+.synthwave img,
+.synthwave video,
+.synthwave iframe {
+  filter: hue-rotate(270deg) saturate(1.3) brightness(1.1) !important;
 }
 
 /* Easter Egg: Greyscale Theme - Old movie black & white */
