@@ -95,6 +95,27 @@
   --input: hsl(270, 30%, 15%);
   --ring: hsl(320, 100%, 50%);
   --rewd-red: hsl(320, 100%, 50%);
+  --rewd-black: hsl(270, 50%, 5%);
+  --rewd-white: hsl(300, 100%, 95%);
+}
+
+.neon .bg-rewd-red,
+.neon [class*="bg-red"] {
+  background-color: hsl(320, 100%, 50%) !important;
+}
+
+.neon .text-rewd-red,
+.neon [class*="text-red"] {
+  color: hsl(320, 100%, 65%) !important;
+}
+
+.neon .hover\:bg-red-700:hover {
+  background-color: hsl(320, 100%, 40%) !important;
+}
+
+.neon .shadow-rewd-red\/50,
+.neon [class*="shadow-red"] {
+  box-shadow: 0 0 20px rgba(255, 0, 200, 0.5) !important;
 }
 
 /* Easter Egg: Sunset Theme - Warm orange/pink */
@@ -119,6 +140,27 @@
   --input: hsl(20, 20%, 18%);
   --ring: hsl(25, 100%, 55%);
   --rewd-red: hsl(25, 100%, 55%);
+  --rewd-black: hsl(20, 30%, 5%);
+  --rewd-white: hsl(40, 100%, 95%);
+}
+
+.sunset .bg-rewd-red,
+.sunset [class*="bg-red"] {
+  background-color: hsl(25, 100%, 55%) !important;
+}
+
+.sunset .text-rewd-red,
+.sunset [class*="text-red"] {
+  color: hsl(30, 100%, 65%) !important;
+}
+
+.sunset .hover\:bg-red-700:hover {
+  background-color: hsl(20, 100%, 45%) !important;
+}
+
+.sunset .shadow-rewd-red\/50,
+.sunset [class*="shadow-red"] {
+  box-shadow: 0 0 20px rgba(255, 150, 50, 0.5) !important;
 }
 
 /* Easter Egg: Ocean Theme - Deep blue/teal */
@@ -143,6 +185,27 @@
   --input: hsl(200, 40%, 15%);
   --ring: hsl(190, 100%, 45%);
   --rewd-red: hsl(190, 100%, 45%);
+  --rewd-black: hsl(200, 60%, 3%);
+  --rewd-white: hsl(185, 100%, 95%);
+}
+
+.ocean .bg-rewd-red,
+.ocean [class*="bg-red"] {
+  background-color: hsl(190, 100%, 45%) !important;
+}
+
+.ocean .text-rewd-red,
+.ocean [class*="text-red"] {
+  color: hsl(185, 100%, 60%) !important;
+}
+
+.ocean .hover\:bg-red-700:hover {
+  background-color: hsl(190, 100%, 35%) !important;
+}
+
+.ocean .shadow-rewd-red\/50,
+.ocean [class*="shadow-red"] {
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.5) !important;
 }
 
 /* Easter Egg: Forest Theme - Deep greens */
@@ -167,6 +230,27 @@
   --input: hsl(140, 30%, 15%);
   --ring: hsl(120, 70%, 40%);
   --rewd-red: hsl(120, 70%, 40%);
+  --rewd-black: hsl(140, 40%, 3%);
+  --rewd-white: hsl(100, 60%, 95%);
+}
+
+.forest .bg-rewd-red,
+.forest [class*="bg-red"] {
+  background-color: hsl(120, 70%, 40%) !important;
+}
+
+.forest .text-rewd-red,
+.forest [class*="text-red"] {
+  color: hsl(100, 70%, 55%) !important;
+}
+
+.forest .hover\:bg-red-700:hover {
+  background-color: hsl(120, 70%, 30%) !important;
+}
+
+.forest .shadow-rewd-red\/50,
+.forest [class*="shadow-red"] {
+  box-shadow: 0 0 20px rgba(50, 200, 50, 0.5) !important;
 }
 
 /* Easter Egg: Synthwave Theme - Retro purple/pink */
@@ -191,6 +275,27 @@
   --input: hsl(260, 30%, 18%);
   --ring: hsl(280, 100%, 60%);
   --rewd-red: hsl(280, 100%, 60%);
+  --rewd-black: hsl(260, 50%, 5%);
+  --rewd-white: hsl(280, 100%, 95%);
+}
+
+.synthwave .bg-rewd-red,
+.synthwave [class*="bg-red"] {
+  background-color: hsl(280, 100%, 60%) !important;
+}
+
+.synthwave .text-rewd-red,
+.synthwave [class*="text-red"] {
+  color: hsl(290, 100%, 70%) !important;
+}
+
+.synthwave .hover\:bg-red-700:hover {
+  background-color: hsl(280, 100%, 50%) !important;
+}
+
+.synthwave .shadow-rewd-red\/50,
+.synthwave [class*="shadow-red"] {
+  box-shadow: 0 0 20px rgba(200, 50, 255, 0.5) !important;
 }
 
 /* Easter Egg: Greyscale Theme - Old movie black & white */
