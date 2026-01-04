@@ -77,7 +77,7 @@ const translations: Record<Language, Record<string, string>> = {
     // About Section
     'about.title': 'About REWD',
     'about.subtitle': 'The Voice Behind the Beat',
-    'about.content': 'Vincent Söder Willhans, known as REWD, is a Swedish beatboxer and a rising star in the international beatboxing scene. With his unique style and incredible vocal range, REWD has captivated audiences across Europe and beyond.',
+    'about.content': 'Vincent Söder Willhans, known as REWD, is Sweden\'s premier beatboxer and a rising star in the international beatboxing scene. With his unique style and incredible vocal range, REWD has captivated audiences across Europe and beyond.',
     'about.achievements.title': 'Achievements',
     'about.achievements.1': 'Swedish Beatbox Champion',
     'about.achievements.2': 'European Championship Finalist',
@@ -144,7 +144,7 @@ const translations: Record<Language, Record<string, string>> = {
     'contact.workshopSessions': 'Workshop Sessions',
     
     // Footer
-    'footer.tagline': 'Vincent Söder Willhans | Swedish Beatboxer',
+    'footer.tagline': 'Vincent Söder Willhans | Sweden\'s Top Beatboxer',
     'footer.getInTouch': 'Get in touch',
     'footer.allRightsReserved': 'All rights reserved.',
     

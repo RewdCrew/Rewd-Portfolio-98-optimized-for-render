@@ -13,8 +13,8 @@ interface SEOHeadProps {
 const BASE_URL = "https://www.rewd.se";
 
 export function SEOHead({ 
-  title = "REWD - Swedish Beatboxer | Professional Beatboxing Services",
-  description = "Vincent Söder Willhans (REWD) is a Swedish beatboxer and Vice-Champion 2024. Book professional beatboxing performances for events, competitions, and entertainment.",
+  title = "REWD - Sweden's Top Beatboxer | Professional Beatboxing Services",
+  description = "Vincent Söder Willhans (REWD) is Sweden's top beatboxer and Vice-Champion 2024. Book professional beatboxing performances for events, competitions, and entertainment.",
   image = `${BASE_URL}/og-image.jpg`,
   url = BASE_URL,
   type = 'website',
@@ -103,7 +103,7 @@ function injectStructuredData() {
     "@type": "Person",
     "name": "Vincent Söder Willhans",
     "alternateName": "REWD",
-    "description": "Swedish beatboxer and Vice-Champion 2024. Professional beatboxing artist available for performances, events, and entertainment.",
+    "description": "Sweden's top beatboxer and Vice-Champion 2024. Professional beatboxing artist available for performances, events, and entertainment.",
     "url": BASE_URL,
     "image": `${BASE_URL}/og-image.jpg`,
     "sameAs": [
@@ -127,7 +127,7 @@ function injectStructuredData() {
     "@type": "WebSite",
     "name": "REWD - Professional Beatboxer",
     "url": BASE_URL,
-    "description": "Official website of REWD (Vincent Söder Willhans), Swedish beatboxer.",
+    "description": "Official website of REWD (Vincent Söder Willhans), Sweden's top beatboxer.",
     "inLanguage": ["en", "sv", "es", "fr", "de", "it", "pt", "zh", "ja"],
     "potentialAction": {
       "@type": "SearchAction",

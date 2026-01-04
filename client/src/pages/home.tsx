@@ -51,8 +51,8 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background dark:bg-rewd-black">
       <SEOHead 
-        title="REWD - Swedish Beatboxer | Professional Beatboxing Services"
-        description="Vincent Söder Willhans (REWD) is a Swedish beatboxer and Vice-Champion 2024. Book professional beatboxing performances for events, competitions, and entertainment."
+        title="REWD - Sweden's Top Beatboxer | Professional Beatboxing Services"
+        description="Vincent Söder Willhans (REWD) is Sweden's top beatboxer and Vice-Champion 2024. Book professional beatboxing performances for events, competitions, and entertainment."
       />
       <Navigation />
       <HeroSection />
