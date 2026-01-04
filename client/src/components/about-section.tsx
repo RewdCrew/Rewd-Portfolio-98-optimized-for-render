@@ -19,7 +19,7 @@ export default function AboutSection() {
               About
             </h2>
             <div className="text-lg leading-relaxed space-y-6 text-foreground" data-testid="about-content">
-              <p><strong className="text-rewd-red">Rewd</strong> is one of Sweden's top beatboxers. He has gathered millions of views across social media.</p>
+              <p><strong className="text-rewd-red">Rewd</strong> is a Swedish beatboxer. He has gathered millions of views across social media.</p>
               
               <p>For the past seven years, he has been performing live on stage, sharing the spotlight with various artists, such as <strong>Dogge Doggelito</strong> and <strong>Trainspotters</strong>.</p>
               
