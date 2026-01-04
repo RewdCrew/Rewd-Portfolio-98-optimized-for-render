@@ -1,10 +1,10 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 type BaseTheme = 'light' | 'dark';
-type SpecialTheme = 'neon' | 'sunset' | 'ocean' | 'forest' | 'synthwave';
+type SpecialTheme = 'neon' | 'sunset' | 'ocean' | 'forest' | 'synthwave' | 'greyscale' | 'xray';
 export type Theme = BaseTheme | SpecialTheme;
 
-const SPECIAL_THEMES: SpecialTheme[] = ['neon', 'sunset', 'ocean', 'forest', 'synthwave'];
+const SPECIAL_THEMES: SpecialTheme[] = ['neon', 'sunset', 'ocean', 'forest', 'synthwave', 'greyscale', 'xray'];
 
 interface ThemeContextType {
   theme: Theme;
@@ -36,7 +36,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const updateDocumentClass = (newTheme: Theme) => {
     const html = document.documentElement;
-    html.classList.remove('dark', 'neon', 'sunset', 'ocean', 'forest', 'synthwave');
+    html.classList.remove('dark', 'neon', 'sunset', 'ocean', 'forest', 'synthwave', 'greyscale', 'xray');
     
     if (newTheme === 'dark') {
       html.classList.add('dark');

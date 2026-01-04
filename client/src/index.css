@@ -193,6 +193,106 @@
   --rewd-red: hsl(280, 100%, 60%);
 }
 
+/* Easter Egg: Greyscale Theme - Old movie black & white */
+.greyscale {
+  --background: hsl(0, 0%, 8%);
+  --foreground: hsl(0, 0%, 90%);
+  --card: hsl(0, 0%, 12%);
+  --card-foreground: hsl(0, 0%, 92%);
+  --popover: hsl(0, 0%, 12%);
+  --popover-foreground: hsl(0, 0%, 92%);
+  --primary: hsl(0, 0%, 70%);
+  --primary-foreground: hsl(0, 0%, 5%);
+  --secondary: hsl(0, 0%, 50%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(0, 0%, 18%);
+  --muted-foreground: hsl(0, 0%, 55%);
+  --accent: hsl(0, 0%, 25%);
+  --accent-foreground: hsl(0, 0%, 95%);
+  --destructive: hsl(0, 0%, 40%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 25%);
+  --input: hsl(0, 0%, 18%);
+  --ring: hsl(0, 0%, 70%);
+  --rewd-red: hsl(0, 0%, 60%);
+}
+
+.greyscale img,
+.greyscale video,
+.greyscale iframe {
+  filter: grayscale(100%) contrast(1.1);
+}
+
+.greyscale::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.03) 0px,
+    rgba(0, 0, 0, 0.03) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  animation: film-grain 0.1s steps(1) infinite;
+}
+
+@keyframes film-grain {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.35; }
+}
+
+/* Easter Egg: X-ray Theme - See through with bones */
+.xray {
+  --background: hsl(200, 30%, 5%);
+  --foreground: hsl(180, 100%, 85%);
+  --card: hsl(200, 30%, 8%);
+  --card-foreground: hsl(180, 100%, 90%);
+  --popover: hsl(200, 30%, 8%);
+  --popover-foreground: hsl(180, 100%, 90%);
+  --primary: hsl(180, 100%, 50%);
+  --primary-foreground: hsl(0, 0%, 0%);
+  --secondary: hsl(200, 80%, 60%);
+  --secondary-foreground: hsl(0, 0%, 0%);
+  --muted: hsl(200, 20%, 12%);
+  --muted-foreground: hsl(180, 50%, 50%);
+  --accent: hsl(170, 100%, 40%);
+  --accent-foreground: hsl(0, 0%, 0%);
+  --destructive: hsl(0, 0%, 70%);
+  --destructive-foreground: hsl(0, 0%, 0%);
+  --border: hsl(180, 60%, 25%);
+  --input: hsl(200, 20%, 12%);
+  --ring: hsl(180, 100%, 50%);
+  --rewd-red: hsl(180, 100%, 50%);
+}
+
+.xray img,
+.xray video {
+  filter: invert(1) hue-rotate(180deg) contrast(1.2) brightness(0.9);
+  opacity: 0.85;
+}
+
+.xray .bg-background,
+.xray .bg-card {
+  background-image: 
+    radial-gradient(ellipse at center, transparent 40%, rgba(0, 255, 255, 0.03) 100%);
+}
+
+.xray * {
+  text-shadow: 0 0 2px rgba(0, 255, 255, 0.5);
+}
+
+.xray button,
+.xray a,
+.xray .card {
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.2), inset 0 0 4px rgba(0, 255, 255, 0.1);
+}
+
 @layer base {
   * {
     @apply border-border;

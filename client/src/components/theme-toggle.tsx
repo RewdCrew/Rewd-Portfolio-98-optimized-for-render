@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Moon, Sun, Sparkles, Sunset, Waves, TreePine, Zap } from 'lucide-react';
+import { Moon, Sun, Sparkles, Sunset, Waves, TreePine, Zap, Film, ScanLine } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTheme, Theme } from '@/contexts/theme-context';
 
@@ -13,6 +13,8 @@ const themeIcons: Record<Theme, JSX.Element> = {
   ocean: <Waves className="h-4 w-4 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] text-cyan-400" />,
   forest: <TreePine className="h-4 w-4 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] text-green-400" />,
   synthwave: <Sparkles className="h-4 w-4 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] text-purple-400" />,
+  greyscale: <Film className="h-4 w-4 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] text-gray-400" />,
+  xray: <ScanLine className="h-4 w-4 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] text-cyan-300" />,
 };
 
 const themeNames: Record<Theme, string> = {
@@ -23,6 +25,8 @@ const themeNames: Record<Theme, string> = {
   ocean: 'Ocean',
   forest: 'Forest',
   synthwave: 'Synthwave',
+  greyscale: 'B&W Film',
+  xray: 'X-Ray',
 };
 
 export default function ThemeToggle() {

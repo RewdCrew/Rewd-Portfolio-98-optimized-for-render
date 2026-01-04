@@ -30,6 +30,8 @@ const themeConfig: Record<Theme, { icon: JSX.Element; label: string }> = {
   ocean: { icon: <Waves className="w-4 h-4 mr-2 text-cyan-400" />, label: 'Ocean Mode' },
   forest: { icon: <TreePine className="w-4 h-4 mr-2 text-green-400" />, label: 'Forest Mode' },
   synthwave: { icon: <Sparkles className="w-4 h-4 mr-2 text-purple-400" />, label: 'Synthwave Mode' },
+  greyscale: { icon: <span className="w-4 h-4 mr-2 text-gray-400">🎬</span>, label: 'B&W Film' },
+  xray: { icon: <span className="w-4 h-4 mr-2 text-cyan-300">☠️</span>, label: 'X-Ray Mode' },
 };
 
 function ThemeToggleButton() {
