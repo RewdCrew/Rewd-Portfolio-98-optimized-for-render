@@ -28,32 +28,55 @@ function PirateLootEasterEgg() {
   };
   
   return (
-    <div className="fixed bottom-4 right-4 z-40">
+    <div className="flex justify-end pr-8 pb-4 -mt-8">
       <div className="relative">
         {showBubble && (
           <div 
-            className="absolute bottom-full right-0 mb-2 px-4 py-3 bg-amber-100 border-2 border-amber-800 rounded-lg shadow-lg text-amber-900 font-bold text-sm whitespace-nowrap animate-bounce"
+            className="absolute bottom-full right-0 mb-3 px-4 py-3 bg-amber-100 border-2 border-amber-800 rounded-lg shadow-lg text-amber-900 font-bold text-sm whitespace-nowrap"
             style={{
-              filter: 'drop-shadow(2px 2px 0 rgba(0,0,0,0.3))',
+              animation: 'bounce 0.5s ease-in-out',
             }}
           >
-            <div className="absolute -bottom-2 right-4 w-0 h-0 border-l-8 border-r-8 border-t-8 border-transparent border-t-amber-100" />
-            <div className="absolute -bottom-3 right-4 w-0 h-0 border-l-8 border-r-8 border-t-8 border-transparent border-t-amber-800" style={{ transform: 'translateY(-2px)' }} />
+            <div 
+              className="absolute -bottom-2 right-6 w-0 h-0"
+              style={{
+                borderLeft: '8px solid transparent',
+                borderRight: '8px solid transparent',
+                borderTop: '8px solid #92400e',
+              }}
+            />
+            <div 
+              className="absolute -bottom-1.5 right-6 w-0 h-0"
+              style={{
+                borderLeft: '8px solid transparent',
+                borderRight: '8px solid transparent',
+                borderTop: '8px solid #fef3c7',
+              }}
+            />
             Argh! Dont touch me loot, boyo!
           </div>
         )}
         <button
           onClick={handleClick}
-          className="cursor-pointer hover:scale-110 transition-transform active:scale-95 select-none flex items-end gap-1"
-          style={{
-            filter: 'drop-shadow(2px 2px 2px rgba(0,0,0,0.5))',
-          }}
+          className="cursor-pointer hover:scale-105 transition-transform active:scale-95 select-none"
           data-testid="pirate-loot-easter-egg"
           title="Shiny treasure..."
         >
-          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-yellow-600 border-2 border-amber-700 flex items-center justify-center text-amber-800 font-bold text-xs shadow-inner">$</div>
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-yellow-600 border-2 border-amber-700 flex items-center justify-center text-amber-800 font-bold text-sm shadow-inner">$</div>
-          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-yellow-600 border-2 border-amber-700 flex items-center justify-center text-amber-800 font-bold text-xs shadow-inner">$</div>
+          <svg width="48" height="32" viewBox="0 0 48 32" className="drop-shadow-md">
+            <defs>
+              <linearGradient id="coinGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#fcd34d" />
+                <stop offset="50%" stopColor="#f59e0b" />
+                <stop offset="100%" stopColor="#b45309" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="12" cy="24" rx="10" ry="6" fill="url(#coinGold)" stroke="#92400e" strokeWidth="1" />
+            <ellipse cx="24" cy="22" rx="10" ry="6" fill="url(#coinGold)" stroke="#92400e" strokeWidth="1" />
+            <ellipse cx="36" cy="24" rx="10" ry="6" fill="url(#coinGold)" stroke="#92400e" strokeWidth="1" />
+            <ellipse cx="18" cy="18" rx="10" ry="6" fill="url(#coinGold)" stroke="#92400e" strokeWidth="1" />
+            <ellipse cx="30" cy="18" rx="10" ry="6" fill="url(#coinGold)" stroke="#92400e" strokeWidth="1" />
+            <ellipse cx="24" cy="12" rx="10" ry="6" fill="url(#coinGold)" stroke="#92400e" strokeWidth="1" />
+          </svg>
         </button>
       </div>
     </div>
@@ -446,8 +469,8 @@ export default function MerchPage() {
         </div>
       </main>
       
-      <BackToTop />
       <PirateLootEasterEgg />
+      <BackToTop />
       <Footer />
     </div>
   );
