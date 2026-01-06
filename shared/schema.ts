@@ -301,3 +301,51 @@ export const insertAdminChatMessageSchema = createInsertSchema(adminChatMessages
 
 export type InsertAdminChatMessage = z.infer<typeof insertAdminChatMessageSchema>;
 export type AdminChatMessage = typeof adminChatMessages.$inferSelect;
+
+// Promo codes table
+export const promoCodes = pgTable("promo_codes", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  code: text("code").notNull().unique(),
+  discountPercent: integer("discount_percent").notNull(), // e.g., 10 for 10% off
+  maxUses: integer("max_uses"), // null = unlimited
+  currentUses: integer("current_uses").default(0).notNull(),
+  active: boolean("active").default(true).notNull(),
+  expiresAt: timestamp("expires_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertPromoCodeSchema = createInsertSchema(promoCodes).omit({
+  id: true,
+  currentUses: true,
+  createdAt: true,
+});
+
+export type InsertPromoCode = z.infer<typeof insertPromoCodeSchema>;
+export type PromoCode = typeof promoCodes.$inferSelect;
+
+// Online lesson bookings
+export const onlineLessonBookings = pgTable("online_lesson_bookings", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone"),
+  preferredDate: timestamp("preferred_date").notNull(),
+  message: text("message"),
+  promoCode: text("promo_code"),
+  originalPrice: decimal("original_price", { precision: 10, scale: 2 }).notNull(),
+  finalPrice: decimal("final_price", { precision: 10, scale: 2 }).notNull(),
+  discountApplied: integer("discount_applied").default(0).notNull(), // percentage
+  status: text("status").notNull().default("pending"), // pending, confirmed, completed, cancelled
+  isRead: boolean("is_read").default(false).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertOnlineLessonBookingSchema = createInsertSchema(onlineLessonBookings).omit({
+  id: true,
+  status: true,
+  isRead: true,
+  createdAt: true,
+});
+
+export type InsertOnlineLessonBooking = z.infer<typeof insertOnlineLessonBookingSchema>;
+export type OnlineLessonBooking = typeof onlineLessonBookings.$inferSelect;
