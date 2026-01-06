@@ -44,14 +44,16 @@ function PirateLootEasterEgg() {
         )}
         <button
           onClick={handleClick}
-          className="text-4xl cursor-pointer hover:scale-110 transition-transform active:scale-95 select-none"
+          className="cursor-pointer hover:scale-110 transition-transform active:scale-95 select-none flex items-end gap-1"
           style={{
             filter: 'drop-shadow(2px 2px 2px rgba(0,0,0,0.5))',
           }}
           data-testid="pirate-loot-easter-egg"
           title="Shiny treasure..."
         >
-          🪙💰🪙
+          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-yellow-600 border-2 border-amber-700 flex items-center justify-center text-amber-800 font-bold text-xs shadow-inner">$</div>
+          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-yellow-600 border-2 border-amber-700 flex items-center justify-center text-amber-800 font-bold text-sm shadow-inner">$</div>
+          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-yellow-600 border-2 border-amber-700 flex items-center justify-center text-amber-800 font-bold text-xs shadow-inner">$</div>
         </button>
       </div>
     </div>
