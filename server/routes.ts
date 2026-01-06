@@ -6,7 +6,9 @@ import { Pool } from "pg";
 import rateLimit from "express-rate-limit";
 import { nanoid } from "nanoid";
 import { storage, useDbStorage } from "./storage";
-import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema, insertDailyQuestSchema, updateDailyQuestSchema, insertPushSubscriptionSchema, insertUserSchema } from "@shared/schema";
+import { insertReviewSchema, insertMerchSignupSchema, insertProductSchema, insertBookingSchema, insertCompetitionSchema, insertVideoSchema, insertVisitSchema, insertCartEventSchema, insertDailyQuestSchema, updateDailyQuestSchema, insertPushSubscriptionSchema, insertUserSchema, insertOnlineLessonBookingSchema, promoCodes, onlineLessonBookings } from "@shared/schema";
+import { db } from "./db";
+import { eq, and, gt, or, isNull } from "drizzle-orm";
 import { initializeDatabase } from "./initialize-db";
 import { ObjectStorageService } from "./objectStorage";
 import { sendTestNotification, sendDailyQuestReminder, sendBookingNotification } from "./push-notifications";
@@ -929,6 +931,162 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error deleting booking:', error);
       res.status(500).json({ message: "Failed to delete booking" });
+    }
+  });
+
+  // ============ PROMO CODES ============
+  
+  // Validate a promo code
+  app.post("/api/promo-codes/validate", async (req, res) => {
+    try {
+      const { code } = req.body;
+      if (!code) {
+        return res.status(400).json({ valid: false, message: "Promo code is required" });
+      }
+      
+      const promoCode = await db.query.promoCodes.findFirst({
+        where: and(
+          eq(promoCodes.code, code.toUpperCase()),
+          eq(promoCodes.active, true),
+          or(
+            isNull(promoCodes.maxUses),
+            gt(promoCodes.maxUses, promoCodes.currentUses)
+          ),
+          or(
+            isNull(promoCodes.expiresAt),
+            gt(promoCodes.expiresAt, new Date())
+          )
+        ),
+      });
+      
+      if (promoCode) {
+        res.json({ 
+          valid: true, 
+          discountPercent: promoCode.discountPercent,
+          message: `${promoCode.discountPercent}% discount applied!`
+        });
+      } else {
+        res.json({ valid: false, message: "Invalid or expired promo code" });
+      }
+    } catch (error) {
+      console.error('Error validating promo code:', error);
+      res.status(500).json({ valid: false, message: "Failed to validate promo code" });
+    }
+  });
+
+  // ============ ONLINE LESSON BOOKINGS ============
+  
+  // Get all online lesson bookings (admin)
+  app.get("/api/online-lessons", async (req, res) => {
+    try {
+      const lessons = await db.query.onlineLessonBookings.findMany({
+        orderBy: (bookings, { desc }) => [desc(bookings.createdAt)],
+      });
+      res.json(lessons);
+    } catch (error) {
+      console.error('Error fetching online lessons:', error);
+      res.status(500).json({ message: "Failed to fetch online lessons" });
+    }
+  });
+  
+  // Create online lesson booking
+  app.post("/api/online-lessons", async (req, res) => {
+    try {
+      const { promoCode, ...bookingData } = req.body;
+      
+      // Base price for online lesson: 25 EUR
+      const ONLINE_LESSON_PRICE = 25;
+      let discountPercent = 0;
+      let finalPrice = ONLINE_LESSON_PRICE;
+      
+      // Validate promo code if provided
+      if (promoCode) {
+        const validPromo = await db.query.promoCodes.findFirst({
+          where: and(
+            eq(promoCodes.code, promoCode.toUpperCase()),
+            eq(promoCodes.active, true),
+            or(
+              isNull(promoCodes.maxUses),
+              gt(promoCodes.maxUses, promoCodes.currentUses)
+            ),
+            or(
+              isNull(promoCodes.expiresAt),
+              gt(promoCodes.expiresAt, new Date())
+            )
+          ),
+        });
+        
+        if (validPromo) {
+          discountPercent = validPromo.discountPercent;
+          finalPrice = ONLINE_LESSON_PRICE * (1 - discountPercent / 100);
+          
+          // Increment promo code usage
+          await db.update(promoCodes)
+            .set({ currentUses: validPromo.currentUses + 1 })
+            .where(eq(promoCodes.id, validPromo.id));
+        }
+      }
+      
+      const lessonData = {
+        name: bookingData.name,
+        email: bookingData.email,
+        phone: bookingData.phone || null,
+        preferredDate: new Date(bookingData.preferredDate),
+        message: bookingData.message || null,
+        promoCode: promoCode?.toUpperCase() || null,
+        originalPrice: ONLINE_LESSON_PRICE.toFixed(2),
+        finalPrice: finalPrice.toFixed(2),
+        discountApplied: discountPercent,
+      };
+      
+      const [lesson] = await db.insert(onlineLessonBookings).values(lessonData).returning();
+      
+      res.status(201).json(lesson);
+    } catch (error: any) {
+      console.error('Error creating online lesson booking:', error);
+      res.status(500).json({ message: "Failed to create booking" });
+    }
+  });
+  
+  // Update online lesson status (admin)
+  app.patch("/api/online-lessons/:id/status", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { status } = req.body;
+      
+      const [updated] = await db.update(onlineLessonBookings)
+        .set({ status })
+        .where(eq(onlineLessonBookings.id, id))
+        .returning();
+      
+      if (updated) {
+        res.json(updated);
+      } else {
+        res.status(404).json({ message: "Online lesson booking not found" });
+      }
+    } catch (error) {
+      console.error('Error updating online lesson status:', error);
+      res.status(500).json({ message: "Failed to update status" });
+    }
+  });
+  
+  // Delete online lesson booking (admin)
+  app.delete("/api/online-lessons/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      
+      const [deleted] = await db.delete(onlineLessonBookings)
+        .where(eq(onlineLessonBookings.id, id))
+        .returning();
+      
+      if (deleted) {
+        res.json({ message: "Online lesson booking deleted successfully" });
+      } else {
+        res.status(404).json({ message: "Online lesson booking not found" });
+      }
+    } catch (error) {
+      console.error('Error deleting online lesson:', error);
+      res.status(500).json({ message: "Failed to delete online lesson booking" });
     }
   });
 
