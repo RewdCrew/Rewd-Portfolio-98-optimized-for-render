@@ -34,8 +34,9 @@ export default function ThemeToggle() {
   const [showTooltip, setShowTooltip] = useState(false);
   const pressTimer = useRef<NodeJS.Timeout | null>(null);
   const isLongPress = useRef(false);
+  const isTouchDevice = useRef(false);
 
-  const handleMouseDown = () => {
+  const startPress = () => {
     isLongPress.current = false;
     pressTimer.current = setTimeout(() => {
       isLongPress.current = true;
@@ -45,7 +46,7 @@ export default function ThemeToggle() {
     }, LONG_PRESS_DURATION);
   };
 
-  const handleMouseUp = () => {
+  const endPress = () => {
     if (pressTimer.current) {
       clearTimeout(pressTimer.current);
       pressTimer.current = null;
@@ -61,11 +62,36 @@ export default function ThemeToggle() {
     isLongPress.current = false;
   };
 
-  const handleMouseLeave = () => {
+  const cancelPress = () => {
     if (pressTimer.current) {
       clearTimeout(pressTimer.current);
       pressTimer.current = null;
     }
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    isTouchDevice.current = true;
+    startPress();
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    e.preventDefault();
+    endPress();
+  };
+
+  const handleMouseDown = () => {
+    if (isTouchDevice.current) return;
+    startPress();
+  };
+
+  const handleMouseUp = () => {
+    if (isTouchDevice.current) return;
+    endPress();
+  };
+
+  const handleMouseLeave = () => {
+    if (isTouchDevice.current) return;
+    cancelPress();
   };
 
   return (
@@ -76,9 +102,9 @@ export default function ThemeToggle() {
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseLeave}
-        onTouchStart={handleMouseDown}
-        onTouchEnd={handleMouseUp}
-        className="text-rewd-white hover:text-rewd-red transition-colors [text-shadow:_0_1px_3px_rgb(0_0_0_/_60%),_0_0_8px_rgb(0_0_0_/_40%)]"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="text-rewd-white hover:text-rewd-red transition-colors [text-shadow:_0_1px_3px_rgb(0_0_0_/_60%),_0_0_8px_rgb(0_0_0_/_40%)] select-none touch-manipulation"
         data-testid="theme-toggle"
       >
         {themeIcons[theme]}
