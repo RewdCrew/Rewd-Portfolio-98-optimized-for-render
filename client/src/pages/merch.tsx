@@ -31,40 +31,20 @@ function PirateLootEasterEgg() {
     <div className="absolute bottom-6 right-6 z-10">
       <div className="relative">
         {showBubble && (
-          <div 
-            className="absolute bottom-full right-0 mb-3 px-3 py-2 bg-zinc-900/95 backdrop-blur-sm border border-zinc-700 rounded shadow-xl text-zinc-200 font-mono text-xs tracking-wide whitespace-nowrap"
-          >
-            <div 
-              className="absolute -bottom-1.5 right-4 w-3 h-3 bg-zinc-900/95 border-r border-b border-zinc-700 rotate-45"
-            />
+          <div className="absolute bottom-full right-0 mb-4 px-4 py-2.5 bg-zinc-800 border border-zinc-600 rounded-md shadow-2xl text-zinc-100 font-mono text-sm whitespace-nowrap">
             Argh! Dont touch me loot, boyo!
+            <div className="absolute top-full right-5 w-0 h-0 border-l-[6px] border-r-[6px] border-t-[6px] border-transparent border-t-zinc-800" />
           </div>
         )}
         <button
           onClick={handleClick}
-          className="group cursor-pointer select-none transition-all duration-300 hover:scale-[1.03] active:scale-95"
+          className="group cursor-pointer select-none transition-transform duration-200 hover:scale-105 active:scale-95"
           data-testid="pirate-loot-easter-egg"
         >
-          <div className="relative p-2 rounded-lg bg-zinc-900/60 backdrop-blur-sm border border-zinc-800/60 shadow-lg">
-            <div className="relative w-10 h-6">
-              <div 
-                className="absolute bottom-0 left-0 w-5 h-2 rounded-full shadow-inner group-hover:shadow-[0_0_8px_rgba(180,140,60,0.3)] transition-shadow"
-                style={{ background: 'linear-gradient(135deg, #c9a227 0%, #8b6914 50%, #5c4810 100%)' }}
-              />
-              <div 
-                className="absolute bottom-0.5 left-2.5 w-5 h-2 rounded-full shadow-inner group-hover:shadow-[0_0_8px_rgba(180,140,60,0.3)] transition-shadow"
-                style={{ background: 'linear-gradient(135deg, #d4af37 0%, #9a7b1a 50%, #6b5512 100%)' }}
-              />
-              <div 
-                className="absolute bottom-1 left-1 w-5 h-2 rounded-full shadow-inner group-hover:shadow-[0_0_8px_rgba(180,140,60,0.3)] transition-shadow"
-                style={{ background: 'linear-gradient(135deg, #c9a227 0%, #8b6914 50%, #5c4810 100%)' }}
-              />
-              <div 
-                className="absolute bottom-1.5 left-3 w-4 h-1.5 rounded-full shadow-inner group-hover:shadow-[0_0_8px_rgba(180,140,60,0.4)] transition-shadow"
-                style={{ background: 'linear-gradient(135deg, #d4af37 0%, #a08520 50%, #705c15 100%)' }}
-              />
-            </div>
-            <div className="absolute inset-0 rounded-lg bg-gradient-to-tr from-red-900/20 to-transparent pointer-events-none" />
+          <div className="flex items-end gap-0.5 opacity-70 group-hover:opacity-100 transition-opacity">
+            <div className="w-4 h-4 rounded-full bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-700 shadow-md" />
+            <div className="w-5 h-5 rounded-full bg-gradient-to-br from-yellow-400 via-amber-500 to-amber-800 shadow-md -ml-2" />
+            <div className="w-4 h-4 rounded-full bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-700 shadow-md -ml-2" />
           </div>
         </button>
       </div>
