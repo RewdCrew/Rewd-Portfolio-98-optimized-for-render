@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Lock, Eye, EyeOff, User } from 'lucide-react';
+import { Lock, Eye, EyeOff, User, Home } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 
@@ -118,6 +118,17 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
               data-testid="admin-login-submit"
             >
               {isLoading ? "Logging in..." : "Login"}
+            </Button>
+            
+            <Button
+              type="button"
+              variant="ghost"
+              className="w-full text-muted-foreground hover:text-foreground"
+              onClick={() => window.location.href = '/'}
+              data-testid="back-to-home-button"
+            >
+              <Home className="w-4 h-4 mr-2" />
+              Back to Home
             </Button>
           </form>
         </CardContent>
