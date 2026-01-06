@@ -28,11 +28,11 @@ function PirateLootEasterEgg() {
   };
   
   return (
-    <div className="flex justify-end pr-8 pb-4 -mt-8">
+    <div className="absolute bottom-4 right-4">
       <div className="relative">
         {showBubble && (
           <div 
-            className="absolute bottom-full right-0 mb-3 px-4 py-3 bg-amber-100 border-2 border-amber-800 rounded-lg shadow-lg text-amber-900 font-bold text-sm whitespace-nowrap"
+            className="absolute bottom-full right-0 mb-3 px-4 py-3 bg-amber-100 border-2 border-amber-800 rounded-lg shadow-lg text-amber-900 font-bold text-sm whitespace-nowrap z-10"
             style={{
               animation: 'bounce 0.5s ease-in-out',
             }}
@@ -469,9 +469,11 @@ export default function MerchPage() {
         </div>
       </main>
       
-      <PirateLootEasterEgg />
       <BackToTop />
-      <Footer />
+      <div className="relative">
+        <PirateLootEasterEgg />
+        <Footer />
+      </div>
     </div>
   );
 }
