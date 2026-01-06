@@ -16,6 +16,48 @@ import BinaryGlitchText from "@/components/binary-glitch-text";
 import BinaryCelebration from "@/components/binary-celebration";
 import { useLanguage } from "@/contexts/language-context";
 
+function PirateLootEasterEgg() {
+  const [showBubble, setShowBubble] = useState(false);
+  const { language } = useLanguage();
+  
+  if (language !== 'pirate') return null;
+  
+  const handleClick = () => {
+    setShowBubble(true);
+    setTimeout(() => setShowBubble(false), 3000);
+  };
+  
+  return (
+    <div className="fixed bottom-4 right-4 z-40">
+      <div className="relative">
+        {showBubble && (
+          <div 
+            className="absolute bottom-full right-0 mb-2 px-4 py-3 bg-amber-100 border-2 border-amber-800 rounded-lg shadow-lg text-amber-900 font-bold text-sm whitespace-nowrap animate-bounce"
+            style={{
+              filter: 'drop-shadow(2px 2px 0 rgba(0,0,0,0.3))',
+            }}
+          >
+            <div className="absolute -bottom-2 right-4 w-0 h-0 border-l-8 border-r-8 border-t-8 border-transparent border-t-amber-100" />
+            <div className="absolute -bottom-3 right-4 w-0 h-0 border-l-8 border-r-8 border-t-8 border-transparent border-t-amber-800" style={{ transform: 'translateY(-2px)' }} />
+            Argh! Dont touch me loot, boyo!
+          </div>
+        )}
+        <button
+          onClick={handleClick}
+          className="text-4xl cursor-pointer hover:scale-110 transition-transform active:scale-95 select-none"
+          style={{
+            filter: 'drop-shadow(2px 2px 2px rgba(0,0,0,0.5))',
+          }}
+          data-testid="pirate-loot-easter-egg"
+          title="Shiny treasure..."
+        >
+          🪙💰🪙
+        </button>
+      </div>
+    </div>
+  );
+}
+
 const matrixChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()H3X";
 
 function MatrixRain({ active, onComplete }: { active: boolean; onComplete: () => void }) {
@@ -403,6 +445,7 @@ export default function MerchPage() {
       </main>
       
       <BackToTop />
+      <PirateLootEasterEgg />
       <Footer />
     </div>
   );
