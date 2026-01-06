@@ -28,55 +28,44 @@ function PirateLootEasterEgg() {
   };
   
   return (
-    <div className="absolute bottom-4 right-4">
+    <div className="absolute bottom-6 right-6 z-10">
       <div className="relative">
         {showBubble && (
           <div 
-            className="absolute bottom-full right-0 mb-3 px-4 py-3 bg-amber-100 border-2 border-amber-800 rounded-lg shadow-lg text-amber-900 font-bold text-sm whitespace-nowrap z-10"
-            style={{
-              animation: 'bounce 0.5s ease-in-out',
-            }}
+            className="absolute bottom-full right-0 mb-3 px-3 py-2 bg-zinc-900/95 backdrop-blur-sm border border-zinc-700 rounded shadow-xl text-zinc-200 font-mono text-xs tracking-wide whitespace-nowrap"
           >
             <div 
-              className="absolute -bottom-2 right-6 w-0 h-0"
-              style={{
-                borderLeft: '8px solid transparent',
-                borderRight: '8px solid transparent',
-                borderTop: '8px solid #92400e',
-              }}
-            />
-            <div 
-              className="absolute -bottom-1.5 right-6 w-0 h-0"
-              style={{
-                borderLeft: '8px solid transparent',
-                borderRight: '8px solid transparent',
-                borderTop: '8px solid #fef3c7',
-              }}
+              className="absolute -bottom-1.5 right-4 w-3 h-3 bg-zinc-900/95 border-r border-b border-zinc-700 rotate-45"
             />
             Argh! Dont touch me loot, boyo!
           </div>
         )}
         <button
           onClick={handleClick}
-          className="cursor-pointer hover:scale-105 transition-transform active:scale-95 select-none"
+          className="group cursor-pointer select-none transition-all duration-300 hover:scale-[1.03] active:scale-95"
           data-testid="pirate-loot-easter-egg"
-          title="Shiny treasure..."
         >
-          <svg width="48" height="32" viewBox="0 0 48 32" className="drop-shadow-md">
-            <defs>
-              <linearGradient id="coinGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#fcd34d" />
-                <stop offset="50%" stopColor="#f59e0b" />
-                <stop offset="100%" stopColor="#b45309" />
-              </linearGradient>
-            </defs>
-            <ellipse cx="12" cy="24" rx="10" ry="6" fill="url(#coinGold)" stroke="#92400e" strokeWidth="1" />
-            <ellipse cx="24" cy="22" rx="10" ry="6" fill="url(#coinGold)" stroke="#92400e" strokeWidth="1" />
-            <ellipse cx="36" cy="24" rx="10" ry="6" fill="url(#coinGold)" stroke="#92400e" strokeWidth="1" />
-            <ellipse cx="18" cy="18" rx="10" ry="6" fill="url(#coinGold)" stroke="#92400e" strokeWidth="1" />
-            <ellipse cx="30" cy="18" rx="10" ry="6" fill="url(#coinGold)" stroke="#92400e" strokeWidth="1" />
-            <ellipse cx="24" cy="12" rx="10" ry="6" fill="url(#coinGold)" stroke="#92400e" strokeWidth="1" />
-          </svg>
+          <div className="relative p-2 rounded-lg bg-zinc-900/60 backdrop-blur-sm border border-zinc-800/60 shadow-lg">
+            <div className="relative w-10 h-6">
+              <div 
+                className="absolute bottom-0 left-0 w-5 h-2 rounded-full shadow-inner group-hover:shadow-[0_0_8px_rgba(180,140,60,0.3)] transition-shadow"
+                style={{ background: 'linear-gradient(135deg, #c9a227 0%, #8b6914 50%, #5c4810 100%)' }}
+              />
+              <div 
+                className="absolute bottom-0.5 left-2.5 w-5 h-2 rounded-full shadow-inner group-hover:shadow-[0_0_8px_rgba(180,140,60,0.3)] transition-shadow"
+                style={{ background: 'linear-gradient(135deg, #d4af37 0%, #9a7b1a 50%, #6b5512 100%)' }}
+              />
+              <div 
+                className="absolute bottom-1 left-1 w-5 h-2 rounded-full shadow-inner group-hover:shadow-[0_0_8px_rgba(180,140,60,0.3)] transition-shadow"
+                style={{ background: 'linear-gradient(135deg, #c9a227 0%, #8b6914 50%, #5c4810 100%)' }}
+              />
+              <div 
+                className="absolute bottom-1.5 left-3 w-4 h-1.5 rounded-full shadow-inner group-hover:shadow-[0_0_8px_rgba(180,140,60,0.4)] transition-shadow"
+                style={{ background: 'linear-gradient(135deg, #d4af37 0%, #a08520 50%, #705c15 100%)' }}
+              />
+            </div>
+            <div className="absolute inset-0 rounded-lg bg-gradient-to-tr from-red-900/20 to-transparent pointer-events-none" />
+          </div>
         </button>
       </div>
     </div>
